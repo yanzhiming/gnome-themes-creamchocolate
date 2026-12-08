@@ -7,10 +7,9 @@
 1. 运行 `./install.sh`，将两套主题安装到 `${XDG_DATA_HOME:-$HOME/.local/share}/themes`。
 2. 启用 GNOME 扩展 **User Themes**。在 **GNOME 优化 → 外观** 中，把 **Shell** 和 **旧版应用程序** 设为 `Cream-Chocolate` 或 `Cream-Chocolate-Dark`。
 3. 运行 `systemctl --user daemon-reload` 和 `systemctl --user enable --now cream-chocolate.service`。此后切换 GNOME 的浅深色模式时，会在已选用的这两套 Shell 和 GTK 主题之间切换。
+4. 在 GNOME 扩展中启用 **Cream & Chocolate Grid**。应用抽屉和展开的文件夹会沿图标行列显示细格线，鼠标移入或移出图标时，整格高亮会淡入淡出。刚安装或更新扩展后，重新登录即可加载新版。如果装过其他绘制应用网格格线的扩展，应保持停用，避免重复绘制并覆盖配色。
 
-### 应用抽屉格线
-
-格线和整格悬浮过渡由独立扩展提供。扩展支持调整格线长度和颜色，安装和设置详见扩展仓库。[Cream & Chocolate Grid](https://cnb.cool/yanzhiming/gnome-extensions/creamchocolate-grid)
+在 **GNOME 扩展 → Cream & Chocolate Grid → 设置** 中可调整格线延伸长度和颜色。默认延伸 8 像素，颜色跟随主题。两项可各自恢复默认值。
 
 ### GDM 登录界面
 
@@ -59,4 +58,4 @@ Fedora 的 GNOME 51 登录界面可以另外安装亮色奶油主题。运行 `s
 - GNOME Shell 用 St 读取 CSS。要查某个组件的类名，在 GNOME 中按 `Alt+F2`，输入 `lg`，用 Looking Glass 的检查器选中组件。还可以按版本查看 GNOME 的默认调色和组件样式。[St ThemeNode](https://gnome.pages.gitlab.gnome.org/gnome-shell/st/class.ThemeNode.html) · [Looking Glass](https://github.com/GNOME/gnome-shell/blob/main/docs/looking-glass.md) · [GNOME Shell 51.1 组件样式](https://github.com/GNOME/gnome-shell/tree/51.1/data/theme/gnome-shell-sass/widgets)
 - GTK 3 通过命名颜色和控件选择器配置，GTK 4 会读取用户样式，libadwaita 提供窗口、标题栏、侧栏、弹出层和强调色等 CSS 变量。[GTK 3 CSS](https://docs.gtk.org/gtk3/css-overview.html) · [GTK 4 样式加载](https://docs.gtk.org/gtk4/class.CssProvider.html) · [libadwaita CSS 变量](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html)
 
-Shell 样式基于 Chisel。项目采用 GPL-3.0-or-later 许可。[许可全文](LICENSE)
+项目采用 GPL-3.0-or-later 许可。

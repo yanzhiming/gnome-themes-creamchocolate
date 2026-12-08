@@ -1,0 +1,112 @@
+Cream & Chocolate：给 GNOME 51 的奶油巧克力主题
+
+米黄是奶油，深棕是巧克力。亮暗两套配色，从 GNOME Shell 一直铺到 GTK 3、GTK 4 和 libadwaita，再配两个小扩展：一个给应用抽屉画格线，一个把第三方图标的大小统一起来。
+
+
+一、为什么做这套主题
+
+GNOME 51 默认的 Adwaita 很耐看，但看久了总想给桌面加一点温度。Cream & Chocolate 没打算做高饱和的换肤，只是把奶油米黄和巧克力棕铺到桌面、窗口、控件和应用抽屉里：亮色不刺眼，暗色不发灰，选中态用一点淡淡的杏色提亮。
+
+
+二、先看效果
+
+亮色
+
+【图 1：亮色应用抽屉】screenshots/light-app-grid.png
+【图 2：亮色桌面与快捷设置】screenshots/light-desktop-quick-settings.png
+【图 3：亮色概览】screenshots/light-overview-settings.png
+
+深色
+
+【图 4：深色应用抽屉】screenshots/dark-app-grid.png
+【图 5：深色桌面与快捷设置】screenshots/dark-desktop-quick-settings.png
+【图 6：深色概览】screenshots/dark-overview.png
+
+截图环境：Fedora 45 / GNOME Shell 51.1。
+
+
+三、主题里有什么
+
+1. 三种颜色，亮暗对调
+
+奶油    #F8F3E8   亮色主背景、暗色正文
+巧克力  #302822   暗色主背景、亮色正文
+淡选中  #E2CCB0   选中项、开启的开关与强调色基准
+
+分隔线、格线、悬停和按下色都由这三种基色通过透明度或混色派生；深色主题的选中背景会把淡选中色混进巧克力，避免在暗背景上太跳。
+
+2. 覆盖范围
+
+· GNOME Shell：顶栏、概览、应用抽屉、Dash、搜索、日历与通知、快捷设置、系统对话框、切换器
+· GTK 3 / GTK 4 / libadwaita：窗口、标题栏、侧栏、按钮、输入框、开关等
+· 普通按钮和未展开的应用文件夹默认透明底，只保留悬停、按下和键盘焦点反馈
+· 可选 Fedora GDM 亮色登录界面；libadwaita 应用通过一条 @import 跟随浅深色
+
+3. 跟随系统切换
+
+配套的 cream-chocolate.service 会监听 GNOME 的浅深色设置，在已选用的 Cream-Chocolate 和 Cream-Chocolate-Dark 两套 Shell 与 GTK 主题之间切换。安装后启用一次即可。
+
+
+四、两个配套扩展
+
+1. Cream & Chocolate Grid
+
+给应用抽屉和展开的文件夹画细格线，外圈格子和中间格子等宽等高，抽屉两侧保留留白。鼠标移入移出时，整格高亮淡入淡出，而不是生硬的色块跳变。
+
+格线延伸长度可设为 0–24 像素，默认 8 像素；颜色默认跟随主题，也可以自定义颜色和透明度，修改后立即生效。安装主题后启用即可。如果装过其他应用网格格线扩展，记得先停用，避免重复绘制和覆盖配色。
+
+2. icon-normalizer
+
+它不只服务于这套主题，但和主题很搭。应用网格里的图标忽大忽小，通常不是画布尺寸不对，而是图案占画布的比例不一致。实测 qoder-cn 为 78%、trae-cn 为 81%、chatgpt 为 83%、onlyoffice 为 100%，而系统图标基准在 87–97%。
+
+这个扩展把第三方图标的图案统一到目标占比（默认 88%）并居中，系统自带应用完全不动。支持 PNG 与 SVG，结果写入用户级图标目录，不需要 sudo；设置面板里可以改占比、手动扫描、一键恢复原始图标。支持 GNOME Shell 45–51。
+
+
+五、快速开始
+
+主题与格线扩展需要 GNOME Shell 51、User Themes 扩展和 glib-compile-schemas。
+
+    git clone https://cnb.cool/yanzhiming/gnome-themes/creamchocolate.git
+    cd creamchocolate
+    ./install.sh
+
+在「扩展」里启用 User Themes，在「GNOME 优化（Tweaks）→ 外观」中把 Shell 和旧版应用程序设为 Cream-Chocolate 或 Cream-Chocolate-Dark。然后启用切换服务：
+
+    systemctl --user daemon-reload
+    systemctl --user enable --now cream-chocolate.service
+
+安装格线扩展：
+
+    git clone https://cnb.cool/yanzhiming/gnome-extensions/creamchocolate-grid.git
+    cd creamchocolate-grid
+    ./install.sh
+
+重新登录，在「扩展」中启用 Cream & Chocolate Grid，格线长度和颜色在扩展的「设置」里调整。
+
+安装图标归一化扩展：
+
+    git clone https://cnb.cool/yanzhiming/gnome-extensions/icon-normalizer \
+      ~/.local/share/gnome-shell/extensions/icon-normalizer@yanzhiming.com
+    cd ~/.local/share/gnome-shell/extensions/icon-normalizer@yanzhiming.com
+    ./build.sh
+
+重新登录后启用：
+
+    gnome-extensions enable icon-normalizer@yanzhiming.com
+
+libadwaita 应用如果需要跟随主题，在 ~/.config/gtk-4.0/gtk.css 的普通规则之前加一行，并把路径换成实际安装目录：
+
+    @import url("/home/用户名/.local/share/themes/Cream-Chocolate/gtk-4.0/adaptive.css");
+
+完全退出并重新打开应用后生效。GDM 登录界面、目录结构和调色位置等完整说明在主题仓库的 README 里。
+
+
+六、链接
+
+主题：https://cnb.cool/yanzhiming/gnome-themes/creamchocolate
+应用抽屉格线：https://cnb.cool/yanzhiming/gnome-extensions/creamchocolate-grid
+图标大小归一化：https://cnb.cool/yanzhiming/gnome-extensions/icon-normalizer
+
+主题与格线扩展采用 GPL-3.0-or-later 许可；icon-normalizer 采用 Apache-2.0 许可。
+
+如果在使用中遇到颜色不协调、某些界面漏改，或者想换一组基色，欢迎在仓库里提 issue。
