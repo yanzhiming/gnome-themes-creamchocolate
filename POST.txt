@@ -69,7 +69,9 @@ GNOME 51 默认的 Adwaita 很耐看，但看久了总想给桌面加一点温�
 
 六、仓库
 
-https://cnb.cool/yanzhiming/gnome-themes/creamchocolate
+主题：https://cnb.cool/yanzhiming/gnome-themes/creamchocolate
+应用抽屉格线：https://cnb.cool/yanzhiming/gnome-extensions/creamchocolate-grid
+图标大小归一化：https://cnb.cool/yanzhiming/gnome-extensions/icon-normalizer
 
 主题、格线扩展与图标归一化扩展均采用 Apache-2.0 许可。
 
