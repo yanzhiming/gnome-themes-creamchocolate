@@ -98,11 +98,59 @@ libadwaita 其余硬编码只有 `_avatar.scss` 头像色板、`_inspector.scss:
 
 回归检查：GTK 3 的 switch/check/radio × normal/hover/disabled/backdrop 重跑 `swfull.py`，两套主题都仍是调色板内颜色（浅 `#ece7dc`/`#e2ccb0`/`#302822`/`#888179`，深 `#3c342e`/`#695c4f`/`#f8f3e8`/`#a09a91`），没有漏回 Adwaita 蓝或灰。
 
-Shell 侧 18 条原生泄漏（dash `.overview-icon` 各状态的 `color`、`.grid-search-result`、`#panel .panel-button.clock-display` 的 `color` 与 hover `box-shadow`、`.button`/`.icon-button`/`.button.flat`/`.icon-button.flat` 的底色与前景、`:insensitive` 文字）逐条核对已全部被生成的 CSS 覆盖。Shell 本身没法在本机像素级取色（合成器下抓不到根窗口），这部分只做了选择器+属性的覆盖核对。
+Shell 侧 18 条原生泄漏（dash `.overview-icon` 各状态的 `color`、`.grid-search-result`、`#panel .panel-button.clock-display` 的 `color` 与 hover `box-shadow`、`.button`/`.icon-button`/`.button.flat`/`.icon-button.flat` 的底色与前景、`:insensitive` 文字）逐条核对已全部被生成的 CSS 覆盖。Shell 本身没法在本机像素级取色（合成器下抓不到根窗口，`org.gnome.Shell.Screenshot` 也返回 `Screenshot is not allowed`），这部分只做了选择器+属性的覆盖核对。
+
+**补修：折叠通知 hover 文本重叠**（提交后又发现的一个问题）
+
+用户报「折叠的通知 hover 会出现文本重叠」。原因是 `.message` 的 hover/active/focus 底色用了半透明的 `$hover` / `$pressed`，而折叠通知组靠上面那条的不透明底色遮住后面几条。已改成按各层底色（`$card` / `$surface` / `$inset`）预先算成的实色，顺带补上自带主题有、本主题漏掉的 `:active:hover` / `:focus:hover` / `:active:focus` 三个组合态。
+
+实测（`/tmp/probe/stackrepro.py`，两条消息叠放、下面那条偏移 14px，离屏渲染）：修复前上面那条范围内有 1775 个深色文字像素（下面那条的标题和正文透了出来，与用户截图一致），修复后只剩 665 个（上面那条自己的文字）。新实色与原半透明叠加结果逐像素一致（`$card` 上 `#E2DDD2`、`$surface` 上 `#E4DFD4`、`$inset` 上 `#DBD6CB`），hover 观感不变。两套主题生成的 `.message` 规则里已无任何半透明 `background-color`。
 
 ### 3. README 已同步（本轮顺手改完）
 
 `install.sh` 现在会自动安装并启用 `cream-chocolate.service`，也会把 libadwaita 需要的 `@import` 写进 `~/.config/gtk-4.0/gtk.css`（已存在则前置插入）。README 的第 3 步和“libadwaita 应用”一节已改成对应说明。
+
+### 4. Ptyxis（GNOME 终端）窗口主题色丢失 —— 已定位，**不是主题的问题，CSS 无解**
+
+用户报「gnome 终端应用窗口的主题颜色丢失了」。Fedora 43+ 的「GNOME 终端」是 **Ptyxis**（`ptyxis-50.1-6.fc45`，GTK 4.24 + libadwaita）。它**故意不跟 GTK 主题**，自己接管整个窗口外观：
+
+1. **默认色板里写死了 Adwaita 的颜色。** `org.gnome.Ptyxis.Profile` 的 `palette` 默认值是 `'gnome'`，而内置的 `gnome.palette`（从 `/usr/bin/ptyxis` 里 `strings` 出来的）就是：
+
+   ```
+   [Palette]  Name=GNOME  Primary=true  UseSystemAccent=true
+   [Dark]  Foreground=#ffffff  Background=#1c1c1f  TitlebarBackground=#2e2e32
+           TitlebarForeground=#ffffff  Cursor=#ffffff  Color0=#241f31 ...
+   [Light] Foreground=#1d1d20  Background=#ffffff  TitlebarBackground=#ffffff
+           TitlebarForeground=#333333 ...
+   ```
+
+   实测 Ptyxis 窗口就是 `#1c1c1f`（终端区）和 `#2e2e32`（标题栏），**完全对上**。
+
+2. **注入的 CSS 优先级高于用户 CSS，且不走变量。** `strings` 出来的模板全是直接写死颜色：
+
+   ```
+   window.%s { color: %s; background-color: alpha(%s, %s); }
+   window.%s .window-contents > revealer windowhandle { color: %s; background-color: %s; }
+   window.%s .window-contents revealer.raised.top-bar { background-color: %s; color: %s; }
+   window.%s .window-contents popover > contents { color: %s; background-color: alpha(%s, %s); }
+   window.%s { --accent-fg-color: %s; --accent-bg-color: mix(%s,%s,.15); }
+   ```
+
+   （`%s` 是按色板名生成的 class。）
+
+**三个实验证明 CSS 无解**（别再重走）：
+
+| 实验 | 结果 |
+| --- | --- |
+| 往 `gtk-4.0/gtk.css` 写 `:root { --window-bg-color: #FF00FF }` | 普通 Adw 应用整个窗口变洋红，**Ptyxis 不变** |
+| 改成更高特异性的 `window:not(.a):not(.b) .window-contents > revealer windowhandle`（0-3-3，压过 Ptyxis 的 0-2-3） | **Ptyxis 仍不变** —— 说明它的 provider 优先级 > USER(800)，特异性救不了 |
+| 写一条不存在的属性，看 GTK 会不会报解析警告 | **报了** `Theme parser error: gtk.css:1:10-38: No property named "..."` —— Ptyxis **确实读了**用户 CSS，只是压不过自己注入的 |
+
+补充坑：GTK 的 CSS 解析器**不支持 `!important`**，`window { background-color: #FF00FF !important; }` 会被整条丢弃；而裸 `window`（0-0-1）也打不过 libadwaita 的 `.background`（0-1-0）。做「验证用户 CSS 有没有生效」的探针时**必须用 `:root` 变量覆盖或 `.xxx` 类**，别用 `!important` 或裸 `window`，否则会误判成「用户 CSS 没被加载」。
+
+**唯一的解法是给 Ptyxis 做色板**（`~/.local/share/org.gnome.Ptyxis/palettes/*.palette`，或 `ptyxis --import-palette`），格式同 `gnome.palette`，`[Light]` / `[Dark]` 两段跟随它自己的 `interface-style` 切换。用户已决定**不动 Ptyxis、只写文档**，所以本主题不附带色板文件，README 里已写明原因和手动步骤。
+
+要生成色板时可直接取主题的值：浅色 `$surface=#F8F3E8` / `$text=#302822` / `$card=#F6F1E6`；深色 `$surface=#302822` / `$text=#F8F3E8` / `$card=#362E28`。ANSI 16 色用户选定「保留 GNOME 默认色相，只调明度饱和度」。
 
 ## 二、本轮已完成并实测通过的问题
 
@@ -123,6 +171,8 @@ Shell 侧 18 条原生泄漏（dash `.overview-icon` 各状态的 `color`、`.gr
 
 ## 三、关键结论（别再重复排查）
 
+- **Ptyxis（Fedora 43+ 的「GNOME 终端」）的窗口外观由它自己的色板决定，GTK 主题管不到**，且 CSS 层面无解（它的 provider 优先级高于 USER）。详见上面「4. Ptyxis」。同理，做「用户 CSS 有没有生效」的探针时**必须用 `:root` 变量覆盖或类选择器** —— GTK 不支持 `!important`（整条丢弃），裸 `window`（0-0-1）也打不过 libadwaita 的 `.background`（0-1-0），用这两种写法会误判成「用户 CSS 没被加载」。
+
 - **libadwaita 应用不读主题目录里的 GTK 4 样式**。libadwaita 把 `gtk-theme-name` 固定成 `Adwaita-empty`，实际生效链路只有一条：`~/.config/gtk-4.0/gtk.css` → `themes/Cream-Chocolate/gtk-4.0/adaptive.css` → `user-colors.css`（浅色）或 `@media (prefers-color-scheme: dark)` 下的深色版 `user-colors.css`。级联顺序实测为：主题 `gtk.css` < libadwaita 样式表 < 用户 CSS。
 - **libadwaita 变量的语义不一样**：`--headerbar-border-color` 是不透明基色，使用处再乘 `--border-opacity`；而 `--sidebar-border-color`、`--secondary-sidebar-border-color`、各种 `*-shade-color`、`--scrollbar-outline-color` 是**原样使用**，必须自带 alpha。给它们写纯色就会出现黑线。
 - **不要用通用控件选择器盖掉 libadwaita 的结构规则**：`toolbarview > .top-bar headerbar` 的内联标题栏（透明底、无阴影）、`.navigation-sidebar` 的透明背景、`.sidebar-pane` 的 `inset -1px 0` 阴影、`listview/list` 的 `--view-bg-color`。这就是 `_gtk-controls.scss` 里 `@mixin colors($libadwaita: false)` 守卫存在的原因。
@@ -138,6 +188,7 @@ Shell 侧 18 条原生泄漏（dash `.overview-icon` 各状态的 `color`、`.gr
 - **普通 GTK 4 应用装了 `~/.config/gtk-4.0/gtk.css` 后，`gtk-theme-name` 就不再决定配色了。** 想取“原生 Default 基线”必须临时把 `~/.config/gtk-4.0/gtk.css` 移走，否则测出来的基线其实是本主题的。
 - **`Gtk.Widget.do_get_css_name` 在 PyGObject 里覆盖不了**（实测返回的仍是 `box`），没法用伪装 CSS 节点的方式单独测某个选择器；真实 tooltip 窗口在本机也弹不出来（XTest 在 XWayland 下发不进 motion 事件，`trigger_tooltip_query` 需要指针真的在控件上）。这类规则只能靠“选择器与特异性一致 + 用户 CSS 优先级更高”加同类实测来证明。
 - **`xgrab.py` 没给 `XFlush`/`XSync` 设 argtypes**，ctypes 会把 64 位指针截成 `c_int` 直接段错误。要用 XTest（`libXtst.so.6`）必须自己设 `argtypes`。
+- **叠在一起的 Shell 控件，底色必须是不透明的。** 折叠的通知组把同一条来源的多条消息叠成一摞（`:second-in-stack` / `:lower-in-stack`），上面那条靠自己的不透明底色把后面几条遮住，只露出一条边。`$hover` / `$pressed` 是半透明叠加色（`rgba(text, .10 / .14)`），一旦用在 `.message` 上，hover 时底色只剩 10% 不透明，后面几条消息的标题、正文和关闭按钮会直接透出来跟上面那条叠成重影。修法是按各层自己的底色把叠加结果预先算成实色（`p.mix(p.$text, $base, 10%)`，与原半透明叠加结果逐像素一致）。单层卡片（`.events-button`、`.world-clocks-button`、`.weather-button`、`.quick-toggle-menu`、`.datemenu-today-button`）不受影响，继续用半透明。
 
 ## 四、构建、安装与验证
 

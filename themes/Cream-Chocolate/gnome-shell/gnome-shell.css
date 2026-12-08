@@ -414,7 +414,6 @@
 /* 通知、事件、时钟、天气与快捷设置菜单卡片的悬浮和按下反馈。
    默认主题给这些卡片的是 st-darken 4% / 9%，这里统一成主题的悬停色。
    必须写在 :second-in-stack / :lower-in-stack 之后：同优先级时后写的生效。 */
-.message:hover,
 .quick-toggle-menu:hover,
 .events-button:hover,
 .world-clocks-button:hover,
@@ -423,7 +422,6 @@
   background-color: rgba(48, 40, 34, 0.1);
   color: #302822;
 }
-.message:active,
 .quick-toggle-menu:active,
 .events-button:active,
 .world-clocks-button:active,
@@ -432,7 +430,6 @@
   background-color: rgba(48, 40, 34, 0.14);
   color: #302822;
 }
-.message:focus,
 .quick-toggle-menu:focus,
 .events-button:focus,
 .world-clocks-button:focus,
@@ -441,13 +438,96 @@
   background-color: rgba(48, 40, 34, 0.1);
   box-shadow: inset 0 0 0 2px rgb(89, 78, 67);
 }
-.message:insensitive,
 .quick-toggle-menu:insensitive,
 .events-button:insensitive,
 .world-clocks-button:insensitive,
 .weather-button:insensitive,
 .datemenu-today-button:insensitive {
   color: rgb(136, 129, 121);
+}
+
+/* .message 的悬浮/按下/聚焦底色必须是**不透明**的，不能用 $hover / $pressed。
+   折叠的通知组会把同一条来源的多条消息叠成一摞（:second-in-stack /
+   :lower-in-stack），上面那条靠自己的不透明底色把后面几条遮住，只露出一条边。
+   $hover / $pressed 是半透明叠加色（rgba(text, .10 / .14)），一旦用在 .message 上，
+   hover 时底色只剩 10% 不透明，后面几条消息的标题、正文和关闭按钮就会直接透出来，
+   跟上面那条叠成重影。
+   所以这里按各层自己的底色，把叠加结果预先算成实色。 */
+.message:hover, .message:active, .message:focus,
+.message:second-in-stack:hover,
+.message:second-in-stack:active,
+.message:second-in-stack:focus,
+.message:lower-in-stack:hover,
+.message:lower-in-stack:active,
+.message:lower-in-stack:focus {
+  color: #302822;
+}
+.message:insensitive,
+.message:second-in-stack:insensitive,
+.message:lower-in-stack:insensitive {
+  color: rgb(136, 129, 121);
+}
+.message:focus,
+.message:second-in-stack:focus,
+.message:lower-in-stack:focus {
+  box-shadow: inset 0 0 0 2px rgb(89, 78, 67);
+}
+
+.message:hover {
+  background-color: rgb(226, 221, 210);
+}
+.message:active {
+  background-color: rgb(218, 213, 203);
+}
+.message:active:hover {
+  background-color: rgb(210, 205, 195);
+}
+.message:focus {
+  background-color: rgb(226, 221, 210);
+}
+.message:focus:hover {
+  background-color: rgb(218, 213, 203);
+}
+.message:active:focus {
+  background-color: rgb(212, 206, 196);
+}
+
+.message:second-in-stack:hover {
+  background-color: rgb(228, 223, 212);
+}
+.message:second-in-stack:active {
+  background-color: rgb(220, 215, 204);
+}
+.message:second-in-stack:active:hover {
+  background-color: rgb(212, 206, 196);
+}
+.message:second-in-stack:focus {
+  background-color: rgb(228, 223, 212);
+}
+.message:second-in-stack:focus:hover {
+  background-color: rgb(220, 215, 204);
+}
+.message:second-in-stack:active:focus {
+  background-color: rgb(213, 208, 197);
+}
+
+.message:lower-in-stack:hover {
+  background-color: rgb(219, 214, 203);
+}
+.message:lower-in-stack:active {
+  background-color: rgb(211, 206, 196);
+}
+.message:lower-in-stack:active:hover {
+  background-color: rgb(204, 198, 188);
+}
+.message:lower-in-stack:focus {
+  background-color: rgb(219, 214, 203);
+}
+.message:lower-in-stack:focus:hover {
+  background-color: rgb(211, 206, 196);
+}
+.message:lower-in-stack:active:focus {
+  background-color: rgb(205, 200, 190);
 }
 
 .message-list {

@@ -273,7 +273,6 @@
 /* 通知、事件、时钟、天气与快捷设置菜单卡片的悬浮和按下反馈。
    默认主题给这些卡片的是 st-darken 4% / 9%，这里统一成主题的悬停色。
    必须写在 :second-in-stack / :lower-in-stack 之后：同优先级时后写的生效。 */
-.message,
 .quick-toggle-menu,
 .events-button,
 .world-clocks-button,
@@ -284,6 +283,33 @@
   &:focus { background-color: p.$hover; box-shadow: inset 0 0 0 2px p.$accent; }
   &:insensitive { color: p.$disabled; }
 }
+
+/* .message 的悬浮/按下/聚焦底色必须是**不透明**的，不能用 $hover / $pressed。
+   折叠的通知组会把同一条来源的多条消息叠成一摞（:second-in-stack /
+   :lower-in-stack），上面那条靠自己的不透明底色把后面几条遮住，只露出一条边。
+   $hover / $pressed 是半透明叠加色（rgba(text, .10 / .14)），一旦用在 .message 上，
+   hover 时底色只剩 10% 不透明，后面几条消息的标题、正文和关闭按钮就会直接透出来，
+   跟上面那条叠成重影。
+   所以这里按各层自己的底色，把叠加结果预先算成实色。 */
+@mixin opaque-message-states($base) {
+  &:hover { background-color: p.mix(p.$text, $base, 10%); }
+  &:active { background-color: p.mix(p.$text, $base, 14%); }
+  &:active:hover { background-color: p.mix(p.$text, $base, 18%); }
+  &:focus { background-color: p.mix(p.$text, $base, 10%); }
+  &:focus:hover { background-color: p.mix(p.$text, $base, 14%); }
+  &:active:focus { background-color: p.mix(p.$accent, p.mix(p.$text, $base, 14%), 5%); }
+}
+
+.message,
+.message:second-in-stack,
+.message:lower-in-stack {
+  &:hover, &:active, &:focus { color: p.$text; }
+  &:insensitive { color: p.$disabled; }
+  &:focus { box-shadow: inset 0 0 0 2px p.$accent; }
+}
+.message { @include opaque-message-states(p.$card); }
+.message:second-in-stack { @include opaque-message-states(p.$surface); }
+.message:lower-in-stack { @include opaque-message-states(p.$inset); }
 
 .message-list { border-color: p.$line; }
 .message .message-title { color: p.$text; }

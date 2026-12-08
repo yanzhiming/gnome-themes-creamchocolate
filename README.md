@@ -47,6 +47,49 @@ Fedora 的 GNOME 51 登录界面可以另外安装亮色奶油主题。运行 `s
 
 这条导入也会影响能读取该用户配置的普通 GTK 4 应用。恢复时移除这条导入。Flatpak 应用使用沙盒中的 GTK 用户配置和可见路径。
 
+### Ptyxis（GNOME 终端）
+
+Ptyxis（Fedora 43 起默认的「GNOME 终端」）的窗口外观**不跟 GTK 主题**，本主题也改不了它。它用自己的色板接管标题栏、标签栏、弹出菜单和终端背景：
+
+- 默认色板 `gnome` 里写死了 Adwaita 的颜色（深色段 `Background=#1c1c1f`、`TitlebarBackground=#2e2e32`）。
+- 这些颜色由 Ptyxis 用 `GtkCssProvider` 注入，优先级**高于**用户 CSS，且直接写 `background-color`，不走 `--window-bg-color` 这类变量。
+
+所以无论主题怎么写 `~/.config/gtk-4.0/gtk.css`，Ptyxis 窗口都不会变色。要让它用奶油/巧克力色，只能给它做一个色板：
+
+```bash
+# 写好色板文件后导入
+ptyxis --import-palette Cream-Chocolate.palette
+```
+
+色板格式与内置的 `gnome.palette` 相同，`[Light]` / `[Dark]` 两段会跟随 Ptyxis 自己的明暗设置切换：
+
+```ini
+[Palette]
+Name=Cream & Chocolate
+Primary=true
+UseSystemAccent=true
+
+[Light]
+Foreground=#302822
+Background=#F8F3E8
+TitlebarBackground=#F8F3E8
+TitlebarForeground=#302822
+Cursor=#302822
+Color0=#302822
+...
+
+[Dark]
+Foreground=#F8F3E8
+Background=#302822
+TitlebarBackground=#302822
+TitlebarForeground=#F8F3E8
+Cursor=#F8F3E8
+Color0=#241f31
+...
+```
+
+色板放在 `~/.local/share/org.gnome.Ptyxis/palettes/`，或在 终端 → 首选项 → 外观 里选。本主题不附带色板文件。
+
 ## 配色表
 
 在 [`src/_palette.scss`](src/_palette.scss) 中修改三种基础色。两套主题对调米黄和巧克力作为背景与正文。分隔线、抽屉格线、悬停和按钮按下色通过透明度或混色派生。深色主题的选中背景将淡选中色混入巧克力，以便在深色背景下保持柔和。
