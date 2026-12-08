@@ -1,0 +1,503 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+@use 'sass:color';
+@use 'palette' as p;
+
+/* 顶栏与概览 */
+#panel {
+  background-color: p.$surface;
+  box-shadow: none;
+}
+
+#panel .panel-button,
+#panel:overview .panel-button {
+  color: p.$text;
+  &:hover, &:focus { box-shadow: inset 0 0 0 100px p.$hover; }
+  &:active, &:checked, &:active:hover, &:checked:hover {
+    box-shadow: inset 0 0 0 100px p.$pressed;
+  }
+
+  &.screen-recording-indicator, &.screen-sharing-indicator { color: p.$cream; }
+
+  &.clock-display {
+    &:hover .clock, &:focus .clock { box-shadow: inset 0 0 0 100px p.$hover; }
+    &:active .clock, &:checked .clock, &:active .clock:hover, &:checked .clock:hover {
+      box-shadow: inset 0 0 0 100px p.$pressed;
+    }
+  }
+}
+
+#panel #panelActivities .workspace-dot,
+#panel:overview #panelActivities .workspace-dot {
+  background-color: p.$text;
+}
+
+#overviewGroup { background-color: p.$surface; }
+
+.apps-scroll-view {
+  background-color: transparent;
+  background-image: none;
+
+  .overview-tile { transition-duration: 160ms; }
+}
+
+.cream-chocolate-app-grid {
+  color: p.$grid-line;
+  transition-duration: 160ms;
+  -cell-hover-color: p.$hover;
+  -cell-pressed-color: p.$pressed;
+}
+
+.cream-chocolate-full-cell-hover .apps-scroll-view .overview-tile {
+  border-radius: 0;
+  &:hover, &:hover:active { background-color: transparent; }
+}
+
+/* 应用网格、文件夹、Dash 与工作区 */
+.app-folder-dialog {
+  background-color: p.$card;
+  border: 1px solid p.$line;
+  border-radius: 18px;
+  box-shadow: none;
+  color: p.$text;
+
+  .apps-scroll-view { background-color: transparent; }
+}
+
+#dash .dash-background {
+  background-color: p.$surface;
+  box-shadow: none;
+}
+
+.apps-scroll-view .overview-tile,
+.app-folder-dialog .overview-tile,
+#searchResults .grid-search-result,
+#searchResults .search-provider-icon,
+#searchResults .list-search-result {
+  background-color: transparent;
+  color: p.$text;
+  &:hover { background-color: p.$hover; }
+  &:active, &:checked, &:selected { background-color: p.$pressed; }
+  &:focus { box-shadow: inset 0 0 0 2px p.$accent; }
+}
+
+#dash .dash-item-container {
+  .overview-tile, .show-apps {
+    .overview-icon {
+      background-color: transparent;
+      color: p.$text;
+    }
+    &:hover .overview-icon { background-color: p.$hover; }
+    &:active .overview-icon, &:checked .overview-icon { background-color: p.$pressed; }
+    &:focus .overview-icon { box-shadow: inset 0 0 0 2px p.$accent; }
+  }
+}
+
+.app-grid-running-dot,
+#dash .app-grid-running-dot {
+  background-color: p.$accent;
+}
+
+#dash .dash-separator { background-color: p.$line; }
+
+.page-indicator {
+  // GNOME 用缩放和透明度区分当前页与其他页。
+  .page-indicator-icon { background-color: p.$accent; }
+  &:hover .page-indicator-icon,
+  &:focus .page-indicator-icon { background-color: p.$text; }
+}
+
+.page-navigation-hint {
+  &.dnd { background-color: p.$control; }
+  &.next:ltr, &.previous:rtl { background-gradient-start: p.$tint; }
+  &.previous:ltr, &.next:rtl { background-gradient-end: p.$tint; }
+}
+
+.workspace-thumbnails .workspace-thumbnail { background-color: p.$inset; }
+.workspace-thumbnail-indicator { border-color: p.$accent; }
+
+.system-action-icon {
+  background-color: p.$control;
+  color: p.$text;
+}
+
+/* 搜索与文本输入 */
+#overviewGroup .search-statustext,
+#searchResults .list-search-result-description,
+#searchResults .list-search-provider-details {
+  color: p.$secondary;
+}
+
+.search-section-content {
+  background-color: p.$card;
+  border-color: p.$line;
+  color: p.$text;
+}
+
+.search-entry,
+.app-folder-dialog .folder-name-container .folder-name-entry,
+.modal-dialog StEntry {
+  background-color: p.$control;
+  color: p.$text;
+  caret-color: p.$text;
+  selection-background-color: p.$selection;
+  selected-color: p.$on-selection;
+
+  &:hover { background-color: p.$hover; }
+  &:focus { box-shadow: inset 0 0 0 2px p.$accent; }
+
+  StLabel.hint-text, .search-entry-icon { color: p.$secondary; }
+}
+
+/* 弹出菜单、输入法候选与分隔线 */
+.popup-menu,
+.popup-menu-content,
+.candidate-popup-content {
+  color: p.$text;
+}
+
+.popup-menu-content,
+.candidate-popup-content {
+  background-color: p.$surface;
+  border-color: p.$line;
+}
+
+.popup-sub-menu {
+  background-color: p.$inset;
+  color: p.$text;
+}
+
+.popup-menu-item,
+.popup-sub-menu .popup-menu-item {
+  color: p.$text;
+  &:hover, &:selected, &:focus {
+    background-color: p.$hover;
+    box-shadow: none !important;
+    color: p.$text;
+  }
+  &:active, &:checked { background-color: p.$pressed; color: p.$text; }
+  &:insensitive { color: p.$disabled; }
+}
+
+.candidate-box {
+  color: p.$text;
+  &:hover { background-color: p.$hover; color: p.$text; }
+  &:active, &:checked { background-color: p.$pressed; color: p.$text; }
+  &:focus { box-shadow: inset 0 0 0 2px p.$accent; }
+  &:insensitive { color: p.$disabled; }
+  &:selected { background-color: p.$selection; color: p.$on-selection; }
+}
+
+.popup-inactive-menu-item { color: p.$text; }
+.popup-inactive-menu-item:insensitive { color: p.$disabled; }
+.candidate-index { color: p.$secondary; }
+
+.popup-separator-menu-item .popup-separator-menu-item-separator,
+.popup-sub-menu .popup-separator-menu-item .popup-separator-menu-item-separator {
+  background-color: p.$line;
+}
+
+/* 日历、通知与卡片 */
+.calendar, .datemenu-today-button {
+  background-color: transparent;
+  box-shadow: none;
+  color: p.$text;
+  border-color: transparent;
+}
+
+.events-button,
+.world-clocks-button,
+.weather-button,
+.message,
+.quick-toggle-menu {
+  background-color: p.$card;
+  color: p.$text;
+  border-color: p.$line;
+}
+
+.events-button,
+.world-clocks-button,
+.weather-button,
+.datemenu-today-button {
+  &:hover { background-color: p.$surface; }
+  &:active { background-color: p.$inset; }
+  &:focus { box-shadow: inset 0 0 0 2px p.$accent; }
+}
+
+.message:second-in-stack { background-color: p.$surface; }
+.message:lower-in-stack { background-color: p.$inset; border-color: p.$line; }
+.message-list { border-color: p.$line; }
+.message .message-title { color: p.$text; }
+
+.message .message-header,
+.message .message-header .event-time,
+.message .message-body,
+.message-list .message-list-placeholder,
+.datemenu-today-button .day-label,
+.events-button .events-box .events-title,
+.events-button .events-box .event-placeholder,
+.events-button .events-box .event-time,
+.world-clocks-button .world-clocks-header,
+.world-clocks-button .world-clocks-grid,
+.weather-button .weather-header,
+.weather-button .weather-forecast-time {
+  color: p.$secondary;
+}
+
+.message .message-themed-icon { background-color: p.$control; }
+.url-highlighter { link-color: p.$accent; }
+
+.calendar {
+  .calendar-month-header .calendar-month-label {
+    background-color: transparent;
+    color: p.$text !important;
+    &:hover { background-color: p.$hover; }
+    &:focus {
+      background-color: p.$hover;
+      box-shadow: inset 0 0 0 2px p.$accent;
+    }
+  }
+  .calendar-week-number { background-color: transparent; color: p.$secondary; }
+  .calendar-day-heading, .calendar-day {
+    background-color: transparent;
+    color: p.$text;
+    &:hover { background-color: p.$hover; }
+    &:active, &:selected, &:checked { background-color: p.$pressed; }
+    &:focus { box-shadow: inset 0 0 0 2px p.$accent; }
+  }
+  .calendar-day.calendar-weekend,
+  .calendar-day.calendar-other-month { color: p.$secondary; }
+  .calendar-day.calendar-day-with-events {
+    background-image: url("resource:///org/gnome/shell/theme/#{if(sass(p.$variant == 'cream'): 'calendar-today-light'; else: 'calendar-today')}.svg");
+  }
+}
+
+/* 快捷设置、开关与滑块 */
+.quick-settings .quick-toggle,
+.quick-toggle-has-menu .quick-toggle-menu-button,
+.quick-settings .icon-button,
+.quick-slider .icon-button {
+  background-color: p.$control;
+  color: p.$text;
+  &:hover, &:focus {
+    background-color: p.$hover;
+    box-shadow: none !important;
+  }
+  &:active { background-color: p.$pressed; }
+  &:insensitive { background-color: p.$tint; color: p.$disabled; }
+}
+
+.calendar .calendar-month-header .pager-button,
+.candidate-popup-content .candidate-page-button,
+.message .message-header .message-close-button,
+.message .message-header .message-expand-button,
+.message-notification-group .message-collapse-button,
+.message-list-controls .message-list-clear-button,
+.notification-button,
+.app-folder-dialog .icon-button,
+.app-folder-dialog .page-navigation-arrow,
+.page-navigation-arrow {
+  background-color: transparent;
+  color: p.$text;
+
+  &:hover { background-color: p.$hover; }
+  &:active { background-color: p.$pressed; }
+  &:focus { box-shadow: inset 0 0 0 2px p.$accent; }
+  &:insensitive { color: p.$disabled; }
+}
+
+.page-navigation-arrow > StIcon { color: p.$text; }
+.quick-toggle .quick-toggle-subtitle { color: p.$secondary; }
+.quick-toggle:checked .quick-toggle-subtitle { color: p.$on-selection; }
+.quick-toggle-has-menu .quick-toggle-separator { background-color: p.$line; }
+.quick-toggle-has-menu:checked .quick-toggle-separator { background-color: p.$selection-line; }
+
+.quick-settings .quick-toggle:checked,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked,
+.quick-settings .icon-button:checked {
+  background-color: p.$selection;
+  color: p.$on-selection;
+  &:hover, &:focus { background-color: p.$selection-hover; }
+  &:active { background-color: p.$selection-pressed; }
+}
+
+.quick-toggle-menu .header .icon {
+  background-color: p.$control;
+  color: p.$text;
+  &.active { background-color: p.$selection; color: p.$on-selection; }
+}
+
+.calendar .calendar-day.calendar-today,
+.toggle-switch:checked {
+  background-color: p.$selection;
+  color: p.$on-selection;
+
+  &:hover { background-color: p.$selection-hover; }
+  &:active { background-color: p.$selection-pressed; }
+  &:focus { box-shadow: inset 0 0 0 2px p.$on-selection; }
+}
+
+.calendar .calendar-day.calendar-today {
+  color: p.$on-selection !important;
+
+  &.calendar-day-with-events {
+    background-image: url("resource:///org/gnome/shell/theme/#{if(sass(p.$variant == 'cream'): 'calendar-today-light'; else: 'calendar-today')}.svg") !important;
+  }
+}
+
+.toggle-switch {
+  background-color: p.$track;
+  color: p.$text;
+  &:hover { background-color: p.$hover; }
+  .handle { background-color: p.$text; }
+  &:checked .handle { background-color: p.$on-selection; }
+}
+
+.slider, .slider:hover {
+  -barlevel-background-color: p.$track;
+  -barlevel-active-background-color: p.$accent;
+  color: p.$text;
+}
+
+.quick-slider .slider-bin:focus { box-shadow: inset 0 0 0 2px p.$accent; }
+
+/* 系统对话框、屏上提示、截图与切换器 */
+.modal-dialog,
+.osd-window,
+.osd-monitor-label,
+.osd-break-countdown-label,
+.switcher-list,
+.workspace-switcher,
+.screenshot-ui-panel,
+.window-caption,
+.dash-label,
+.screenshot-ui-tooltip {
+  background-color: p.$card;
+  border-color: p.$line;
+  color: p.$text;
+}
+
+.modal-dialog .message-dialog-description { color: p.$secondary; }
+.modal-dialog .modal-dialog-button {
+  background-color: transparent;
+  color: p.$text;
+  &:hover { background-color: p.$hover; }
+  &:active { background-color: p.$pressed; }
+  &:focus { box-shadow: inset 0 0 0 2px p.$accent; }
+  &:insensitive { color: p.$disabled; }
+  &:default {
+    background-color: p.$selection;
+    color: p.$on-selection;
+    &:hover { background-color: p.$selection-hover; }
+    &:active { background-color: p.$selection-pressed; }
+    &:focus { box-shadow: inset 0 0 0 2px p.$on-selection; }
+  }
+}
+
+.osd-window .level {
+  -barlevel-background-color: p.$track;
+  -barlevel-active-background-color: p.$accent;
+}
+
+.switcher-list .item-box {
+  color: p.$text;
+  &:selected { background-color: p.$control; box-shadow: inset 0 0 0 2px p.$accent; }
+}
+.switcher-list .separator { background-color: p.$line; }
+.switcher-arrow { color: p.$secondary; border-color: p.$secondary; }
+.switcher-arrow:highlighted { color: p.$accent; border-color: p.$accent; }
+.ws-switcher-indicator { background-color: p.$track; }
+.ws-switcher-indicator:active { background-color: p.$accent; }
+
+.window-close,
+.screenshot-ui-close-button {
+  background-color: p.$card;
+  color: p.$text;
+  &:hover { background-color: p.$surface; }
+  &:active { background-color: p.$inset; }
+}
+
+/* 截图与录屏 */
+.screenshot-ui-type-button,
+.screenshot-ui-show-pointer-button {
+  background-color: p.$control;
+}
+
+.screenshot-ui-type-button,
+.screenshot-ui-show-pointer-button,
+.screenshot-ui-shot-cast-button {
+  color: p.$text;
+  &:hover, &:focus { background-color: p.$hover; }
+  &:active { background-color: p.$pressed; }
+  &:focus { box-shadow: inset 0 0 0 2px p.$accent !important; }
+  &:checked {
+    background-color: p.$selection;
+    color: p.$on-selection;
+    &:hover, &:focus { background-color: p.$selection-hover; }
+    &:active { background-color: p.$selection-pressed; }
+  }
+  &:insensitive { color: p.$disabled; }
+}
+
+.screenshot-ui-shot-cast-container { background-color: p.$control; }
+.screenshot-ui-capture-button {
+  border-color: p.$accent;
+  .screenshot-ui-capture-button-circle { background-color: p.$selection; }
+  &:hover .screenshot-ui-capture-button-circle,
+  &:focus .screenshot-ui-capture-button-circle { background-color: p.$selection-hover; }
+  &:active .screenshot-ui-capture-button-circle { background-color: p.$selection-pressed; }
+
+  &:cast {
+    .screenshot-ui-capture-button-circle { background-color: p.$accent; }
+    &:hover .screenshot-ui-capture-button-circle,
+    &:focus .screenshot-ui-capture-button-circle {
+      background-color: p.mix(p.$accent, p.$surface, 88%);
+    }
+    &:active .screenshot-ui-capture-button-circle {
+      background-color: p.mix(p.$accent, p.$surface, 74%);
+    }
+  }
+}
+
+.screenshot-ui-area-indicator-shade,
+.screenshot-ui-screen-selector:hover {
+  background-color: color.change(p.$chocolate, $alpha: .32);
+}
+
+.screenshot-ui-area-selector .screenshot-ui-area-indicator-shade,
+.screenshot-ui-screen-selector {
+  background-color: color.change(p.$chocolate, $alpha: .52);
+}
+
+.screenshot-ui-screen-selector {
+  &:active { background-color: color.change(p.$chocolate, $alpha: .68); }
+  &:checked {
+    background-color: transparent;
+    border-color: p.$highlight;
+    box-shadow: inset 0 0 0 1px p.$chocolate;
+  }
+}
+
+.screenshot-ui-area-selector .screenshot-ui-area-indicator-selection {
+  border-color: p.$highlight;
+  box-shadow: inset 0 0 0 1px p.$chocolate;
+}
+
+.screenshot-ui-area-selector-handle { background-color: p.$highlight; }
+
+.screenshot-ui-window-selector { background-color: p.$surface; }
+.screenshot-ui-window-selector-window {
+  &:hover .screenshot-ui-window-selector-window-border {
+    border-color: p.$selection;
+  }
+
+  &:checked {
+    .screenshot-ui-window-selector-window-border {
+      border-color: p.$accent;
+      background-color: p.$hover;
+    }
+    .screenshot-ui-window-selector-check {
+      background-color: p.$selection;
+      color: p.$on-selection;
+    }
+  }
+}

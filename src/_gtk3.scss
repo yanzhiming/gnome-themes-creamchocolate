@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+@use 'palette' as p;
+@use 'gtk-controls';
+
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained#{if(sass(p.$variant == 'chocolate'): '-dark'; else: '')}.css");
+
+/* 传统 GTK 应用读取的命名颜色 */
+@define-color theme_bg_color #{p.$surface};
+@define-color theme_fg_color #{p.$text};
+@define-color theme_base_color #{p.$card};
+@define-color theme_text_color #{p.$text};
+@define-color theme_selected_bg_color #{p.$selection};
+@define-color theme_selected_fg_color #{p.$on-selection};
+@define-color theme_unfocused_bg_color #{p.$surface};
+@define-color theme_unfocused_fg_color #{p.$text};
+@define-color theme_unfocused_base_color #{p.$card};
+@define-color theme_unfocused_text_color #{p.$text};
+@define-color theme_unfocused_selected_bg_color #{p.$selection};
+@define-color theme_unfocused_selected_fg_color #{p.$on-selection};
+@define-color insensitive_fg_color #{p.$disabled};
+@define-color insensitive_bg_color #{p.$surface};
+@define-color insensitive_base_color #{p.$card};
+@define-color borders #{p.$line};
+@define-color unfocused_borders #{p.$line};
+@define-color link_color #{p.$accent};
+
+@include gtk-controls.colors;
+
+/* GTK 3 的键盘焦点样式 */
+button:focus,
+switch:focus,
+checkbutton:focus,
+row:focus { outline-color: p.$accent; }
+button.suggested-action:focus { outline-color: p.$on-selection; }

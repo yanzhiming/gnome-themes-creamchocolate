@@ -1,0 +1,324 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-dark.css");
+@define-color accent_color #E2CCB0;
+@define-color accent_bg_color rgb(105, 92, 79);
+@define-color accent_fg_color #F8F3E8;
+@define-color theme_bg_color #302822;
+@define-color theme_fg_color #F8F3E8;
+@define-color theme_base_color rgb(54, 46, 40);
+@define-color theme_text_color #F8F3E8;
+@define-color theme_selected_bg_color rgb(105, 92, 79);
+@define-color theme_selected_fg_color #F8F3E8;
+:root {
+  --accent-color: #E2CCB0;
+  --accent-bg-color: rgb(105, 92, 79);
+  --accent-fg-color: #F8F3E8;
+  --window-bg-color: #302822;
+  --window-fg-color: #F8F3E8;
+  --view-bg-color: rgb(54, 46, 40);
+  --view-fg-color: #F8F3E8;
+  --headerbar-bg-color: #302822;
+  --headerbar-backdrop-color: #302822;
+  --headerbar-fg-color: #F8F3E8;
+  --sidebar-bg-color: rgb(62, 54, 48);
+  --sidebar-backdrop-color: rgb(62, 54, 48);
+  --sidebar-fg-color: #F8F3E8;
+  --secondary-sidebar-bg-color: #302822;
+  --secondary-sidebar-backdrop-color: #302822;
+  --secondary-sidebar-fg-color: #F8F3E8;
+  --card-bg-color: rgb(54, 46, 40);
+  --card-fg-color: #F8F3E8;
+  --dialog-bg-color: rgb(54, 46, 40);
+  --dialog-fg-color: #F8F3E8;
+  --popover-bg-color: rgb(54, 46, 40);
+  --popover-fg-color: #F8F3E8;
+  --overview-bg-color: #302822;
+  --overview-fg-color: #F8F3E8;
+  --thumbnail-bg-color: rgb(54, 46, 40);
+  --thumbnail-fg-color: #F8F3E8;
+  --active-toggle-bg-color: rgb(105, 92, 79);
+  --active-toggle-fg-color: #F8F3E8;
+}
+
+/* 窗口、工具栏、侧栏与内容区 */
+.background {
+  background-color: #302822;
+  color: #F8F3E8;
+}
+
+headerbar:not(.flat),
+.titlebar:not(.flat),
+toolbar,
+actionbar > revealer > box,
+searchbar > revealer > box {
+  background-color: #302822;
+  background-image: none;
+  border-color: rgba(248, 243, 232, 0.14);
+  color: #F8F3E8;
+}
+
+.sidebar,
+placessidebar,
+placessidebar list {
+  background-color: rgb(62, 54, 48);
+  border-color: rgba(248, 243, 232, 0.14);
+  color: #F8F3E8;
+}
+
+.view, iconview, textview, list, listview {
+  background-color: rgb(54, 46, 40);
+  color: #F8F3E8;
+}
+
+textview > text {
+  background-color: transparent;
+  color: #F8F3E8;
+}
+
+.card, list.boxed-list {
+  background-color: rgb(54, 46, 40);
+  color: #F8F3E8;
+}
+
+menu, .menu, popover.background, popover > contents, popover > arrow {
+  background-color: rgb(54, 46, 40);
+  background-image: none;
+  border-color: rgba(248, 243, 232, 0.14);
+  color: #F8F3E8;
+}
+
+separator {
+  background-color: rgba(248, 243, 232, 0.14);
+}
+
+/* 按钮、输入框、开关与选区 */
+button:not(.suggested-action):not(.destructive-action) {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: none;
+  color: #F8F3E8;
+  text-shadow: none;
+}
+
+entry, spinbutton {
+  background-color: rgba(248, 243, 232, 0.06);
+  background-image: none;
+  border-color: rgba(248, 243, 232, 0.14);
+  box-shadow: none;
+  color: #F8F3E8;
+  text-shadow: none;
+}
+
+button:not(.suggested-action):not(.destructive-action):hover,
+entry:hover,
+spinbutton:hover,
+menuitem:hover,
+row.activatable:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+  background-image: none;
+  color: #F8F3E8;
+}
+
+button:not(.suggested-action):not(.destructive-action):active,
+button:not(.suggested-action):not(.destructive-action):checked {
+  background-color: rgba(248, 243, 232, 0.14);
+  background-image: none;
+  color: #F8F3E8;
+}
+
+button:not(.suggested-action):not(.destructive-action):disabled,
+entry:disabled, spinbutton:disabled {
+  color: rgb(160, 154, 145);
+}
+
+button.titlebutton,
+windowcontrols > button {
+  border-radius: 8px;
+}
+
+button.titlebutton > image, button.titlebutton:hover > image, button.titlebutton:active > image, button.titlebutton:checked > image,
+windowcontrols > button > image,
+windowcontrols > button:hover > image,
+windowcontrols > button:active > image,
+windowcontrols > button:checked > image {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+entry:focus, entry:focus-within, spinbutton:focus-within {
+  border-color: #E2CCB0;
+  outline-color: #E2CCB0;
+  caret-color: #E2CCB0;
+}
+
+entry selection, textview text selection, label selection,
+row:selected, row:selected:hover, treeview.view:selected, iconview:selected, .view:selected,
+button.suggested-action {
+  background-color: rgb(105, 92, 79);
+  background-image: none;
+  color: #F8F3E8;
+  text-shadow: none;
+}
+
+button.suggested-action {
+  border-color: rgb(105, 92, 79);
+}
+
+button.suggested-action:hover {
+  background-color: rgb(112, 100, 87);
+}
+
+button.suggested-action:active {
+  background-color: rgb(119, 107, 94);
+}
+
+check, radio, switch {
+  background-color: rgba(248, 243, 232, 0.06);
+  background-image: none;
+  border-color: rgba(248, 243, 232, 0.2);
+  color: #F8F3E8;
+}
+
+check:hover, radio:hover, switch:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+  background-image: none;
+}
+
+check:checked, radio:checked, switch:checked,
+check:indeterminate, radio:indeterminate {
+  background-color: rgb(105, 92, 79);
+  background-image: none;
+  border-color: rgb(105, 92, 79);
+  color: #F8F3E8;
+}
+
+check:checked:hover, radio:checked:hover, switch:checked:hover,
+check:indeterminate:hover, radio:indeterminate:hover {
+  background-color: rgb(112, 100, 87);
+  background-image: none;
+}
+
+switch > slider {
+  background-color: #F8F3E8;
+  background-image: none;
+  border-color: transparent;
+}
+
+switch:checked > slider, switch:checked:hover > slider {
+  background-color: #F8F3E8;
+  background-image: none;
+  border-color: transparent;
+}
+
+notebook > header {
+  background-color: rgb(62, 54, 48);
+  border-color: rgba(248, 243, 232, 0.14);
+}
+
+notebook > header.top > tabs > tab:checked {
+  box-shadow: inset 0 -3px #E2CCB0;
+}
+
+notebook > header.bottom > tabs > tab:checked {
+  box-shadow: inset 0 3px #E2CCB0;
+}
+
+notebook > header.left > tabs > tab:checked {
+  box-shadow: inset 3px 0 #E2CCB0;
+}
+
+notebook > header.right > tabs > tab:checked {
+  box-shadow: inset -3px 0 #E2CCB0;
+}
+
+scale > trough, progressbar > trough {
+  background-color: rgba(248, 243, 232, 0.2);
+}
+
+scale > trough > highlight, progressbar > trough > progress {
+  background-color: #E2CCB0;
+  background-image: none;
+  border-color: #E2CCB0;
+}
+
+scrollbar slider {
+  background-color: rgba(248, 243, 232, 0.2);
+}
+
+scrollbar slider:hover {
+  background-color: rgb(192, 186, 177);
+}
+
+link, button.link {
+  color: #E2CCB0;
+}
+
+popover.background {
+  background-color: transparent;
+}
+
+/* AdwComboRow 的当前值用内嵌列表显示，露出整行的状态背景。 */
+row.combo listview.inline,
+row.combo listview.inline > row {
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+
+row.combo.has-open-popup {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+
+listview > row.activatable:active {
+  background-color: rgba(248, 243, 232, 0.14);
+}
+
+listview > row:selected:active {
+  background-color: rgb(119, 107, 94);
+  color: #F8F3E8;
+}
+
+/* 缩放等分段选项的底色和选中状态。 */
+toggle-group:not(.flat):not(.osd):not(:disabled) {
+  background-color: rgba(248, 243, 232, 0.06);
+}
+
+toggle-group:not(.flat):not(.osd) > toggle:checked:hover {
+  background-color: rgb(112, 100, 87);
+}
+
+toggle-group:not(.flat):not(.osd) > toggle:checked:active {
+  background-color: rgb(119, 107, 94);
+}
+
+row.action:hover toggle-group:not(.flat):not(.osd):not(:disabled) {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+
+row.spin spinbutton,
+row.spin spinbutton > text {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+button:focus:focus-visible,
+checkbutton:focus:focus-visible,
+switch:focus:focus-visible,
+scale:focus:focus-visible,
+row:focus:focus-visible,
+.boxed-list > row:focus:focus-visible,
+stacksidebar row:focus:focus-visible {
+  outline-color: #E2CCB0;
+}
+
+button.suggested-action:focus:focus-visible {
+  outline-color: #F8F3E8;
+}
+
+entry > text > placeholder {
+  color: rgb(192, 186, 177);
+}

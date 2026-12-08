@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+@use 'palette' as p;
+@use 'gtk-controls';
+
+@define-color accent_color #{p.$accent};
+@define-color accent_bg_color #{p.$selection};
+@define-color accent_fg_color #{p.$on-selection};
+@define-color theme_bg_color #{p.$surface};
+@define-color theme_fg_color #{p.$text};
+@define-color theme_base_color #{p.$card};
+@define-color theme_text_color #{p.$text};
+@define-color theme_selected_bg_color #{p.$selection};
+@define-color theme_selected_fg_color #{p.$on-selection};
+
+:root {
+  --accent-color: #{p.$accent};
+  --accent-bg-color: #{p.$selection};
+  --accent-fg-color: #{p.$on-selection};
+  --window-bg-color: #{p.$surface};
+  --window-fg-color: #{p.$text};
+  --view-bg-color: #{p.$card};
+  --view-fg-color: #{p.$text};
+
+  --headerbar-bg-color: #{p.$surface};
+  --headerbar-backdrop-color: #{p.$surface};
+  --headerbar-fg-color: #{p.$text};
+  --sidebar-bg-color: #{p.$inset};
+  --sidebar-backdrop-color: #{p.$inset};
+  --sidebar-fg-color: #{p.$text};
+  --secondary-sidebar-bg-color: #{p.$surface};
+  --secondary-sidebar-backdrop-color: #{p.$surface};
+  --secondary-sidebar-fg-color: #{p.$text};
+
+  --card-bg-color: #{p.$card};
+  --card-fg-color: #{p.$text};
+  --dialog-bg-color: #{p.$card};
+  --dialog-fg-color: #{p.$text};
+  --popover-bg-color: #{p.$card};
+  --popover-fg-color: #{p.$text};
+  --overview-bg-color: #{p.$surface};
+  --overview-fg-color: #{p.$text};
+  --thumbnail-bg-color: #{p.$card};
+  --thumbnail-fg-color: #{p.$text};
+  --active-toggle-bg-color: #{p.$selection};
+  --active-toggle-fg-color: #{p.$on-selection};
+}
+
+@include gtk-controls.colors;
+
+popover.background { background-color: transparent; }
+
+/* AdwComboRow 的当前值用内嵌列表显示，露出整行的状态背景。 */
+row.combo listview.inline,
+row.combo listview.inline > row {
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+
+row.combo.has-open-popup { background-color: p.$hover; }
+
+listview > row.activatable:active { background-color: p.$pressed; }
+listview > row:selected:active { background-color: p.$selection-pressed; color: p.$on-selection; }
+
+/* 缩放等分段选项的底色和选中状态。 */
+toggle-group:not(.flat):not(.osd) {
+  &:not(:disabled) { background-color: p.$control; }
+  > toggle:checked:hover { background-color: p.$selection-hover; }
+  > toggle:checked:active { background-color: p.$selection-pressed; }
+}
+
+row.action:hover toggle-group:not(.flat):not(.osd):not(:disabled) {
+  background-color: p.$hover;
+}
+
+row.spin spinbutton,
+row.spin spinbutton > text {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+button:focus:focus-visible,
+checkbutton:focus:focus-visible,
+switch:focus:focus-visible,
+scale:focus:focus-visible,
+row:focus:focus-visible,
+.boxed-list > row:focus:focus-visible,
+stacksidebar row:focus:focus-visible {
+  outline-color: p.$accent;
+}
+
+button.suggested-action:focus:focus-visible { outline-color: p.$on-selection; }
+
+entry > text > placeholder { color: p.$secondary; }

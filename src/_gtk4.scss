@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+@use 'palette' as p;
+@use 'sass:meta';
+
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-#{if(sass(p.$variant == 'chocolate'): 'dark'; else: 'light')}.css");
+@include meta.load-css('gtk4-colors');

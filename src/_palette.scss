@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+@use 'sass:color';
+@use 'sass:math';
+
+$variant: 'cream' !default;
+
+// 其他界面色均由这三种基础色混合或叠加得到。
+$cream: #F8F3E8;
+$chocolate: #302822;
+$highlight: #E2CCB0;
+$is-dark: $variant == 'chocolate';
+
+@function mix($foreground, $background, $weight) {
+  $mixed: color.mix($foreground, $background, $weight);
+  @return rgb(
+    math.round(color.channel($mixed, 'red', $space: rgb)),
+    math.round(color.channel($mixed, 'green', $space: rgb)),
+    math.round(color.channel($mixed, 'blue', $space: rgb))
+  );
+}
+
+$surface: if(sass($is-dark): $chocolate; else: $cream);
+$text: if(sass($is-dark): $cream; else: $chocolate);
+$card: mix($text, $surface, if(sass($is-dark): 3%; else: 1%));
+$inset: mix($text, $surface, if(sass($is-dark): 7%; else: 5%));
+$secondary: mix($text, $surface, 72%);
+$disabled: mix($text, $surface, 56%);
+$accent: if(sass($is-dark): $highlight; else: mix($chocolate, $highlight, 77%));
+$selection: if(sass($is-dark): mix($highlight, $chocolate, 32%); else: $highlight);
+$on-selection: $text;
+$selection-hover: mix($text, $selection, 5%);
+$selection-pressed: mix($text, $selection, 10%);
+$selection-line: color.change($text, $alpha: .25);
+
+$tint: color.change($text, $alpha: .03);
+$control: color.change($text, $alpha: .06);
+$hover: color.change($text, $alpha: .10);
+$pressed: color.change($text, $alpha: .14);
+$line: color.change($text, $alpha: .14);
+$track: color.change($text, $alpha: .20);
+$grid-line: color.change($text, $alpha: .085);

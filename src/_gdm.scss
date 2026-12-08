@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+@use 'palette' as p;
+
+#lockDialogGroup {
+  background-color: p.$surface;
+  color: p.$text;
+}
+
+#panel.login-screen {
+  background-color: p.$surface;
+
+  .panel-button {
+    color: p.$text;
+    &:hover, &:focus { box-shadow: inset 0 0 0 100px p.$hover; }
+    &:active, &:checked, &:active:hover, &:checked:hover {
+      box-shadow: inset 0 0 0 100px p.$pressed;
+    }
+  }
+
+  .panel-button.clock-display {
+    &:hover .clock, &:focus .clock { box-shadow: inset 0 0 0 100px p.$hover; }
+    &:active .clock, &:checked .clock, &:active .clock:hover, &:checked .clock:hover {
+      box-shadow: inset 0 0 0 100px p.$pressed;
+    }
+  }
+}
+
+.login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item,
+.login-dialog .login-dialog-auth-list-item,
+.login-dialog .login-dialog-auth-list-title,
+.login-dialog .login-button,
+.login-dialog .web-login-prompt-button,
+.login-dialog .login-dialog-not-listed-button,
+StButton.login-dialog-button {
+  background-color: p.$control;
+  color: p.$text;
+
+  &:hover { background-color: p.$hover; }
+  &:focus, &:selected {
+    background-color: p.$selection;
+    box-shadow: inset 0 0 0 2px p.$accent !important;
+    &:hover { background-color: p.$selection-hover; }
+  }
+  &:active, &:active:hover, &:active:focus { background-color: p.$pressed; }
+  &:insensitive { background-color: p.$tint; color: p.$disabled; }
+}
+
+.login-dialog .login-dialog-user-list-view .login-dialog-user-list {
+  .login-dialog-user-list-item .login-dialog-timed-login-indicator { background-color: p.$accent; }
+  .login-dialog-user-list-item:logged-in .user-icon { border-color: p.$accent; }
+  .login-dialog-user-list-item:logged-in .user-icon StIcon { background-color: p.$control; }
+}
+
+.login-dialog .user-icon { background-color: p.$control; color: p.$text; }
+.login-dialog .user-widget .user-widget-label { color: p.$text; }
+.login-dialog .login-dialog-prompt-entry {
+  background-color: p.$control;
+  color: p.$text;
+  caret-color: p.$text;
+  selection-background-color: p.$selection;
+  selected-color: p.$on-selection;
+
+  &:hover { background-color: p.$hover; }
+  &:focus, &:focus:hover {
+    background-color: p.$hover;
+    box-shadow: inset 0 0 0 2px p.$accent !important;
+  }
+  &:insensitive { background-color: p.$tint; color: p.$disabled; }
+  StLabel.hint-text { color: p.$secondary; }
+}
+
+.login-dialog,
+.login-dialog-not-listed-label,
+.login-dialog-auth-list-item-title,
+.login-dialog-auth-menu-button-popup .login-dialog-auth-menu-item-section-label,
+.login-dialog-auth-menu-button-popup .login-dialog-auth-menu-item-icon,
+.login-dialog-auth-menu-button-popup .login-dialog-auth-menu-item-box-name {
+  color: p.$text;
+}
+
+.login-dialog-banner-view .login-dialog-banner,
+.login-dialog-message,
+.login-dialog-message-hint,
+.login-dialog-auth-list-item-subtitle,
+.login-dialog-auth-menu-button-popup .login-dialog-auth-menu-item-box-description {
+  color: p.$secondary;
+}

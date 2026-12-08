@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+@media (prefers-color-scheme: light) {
+  @import url("user-colors.css");
+}
+
+@media (prefers-color-scheme: dark) {
+  @import url("../../Cream-Chocolate-Dark/gtk-4.0/user-colors.css");
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Follow the system color scheme for Cream & Chocolate
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+
+[Service]
+ExecStart=/usr/bin/gjs -m "%E/cream-chocolate/theme-mode.mjs"
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
