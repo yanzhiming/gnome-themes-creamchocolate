@@ -71,6 +71,6 @@ GNOME 51 默认的 Adwaita 很耐看，但看久了总想给桌面加一点温�
 
 https://cnb.cool/yanzhiming/gnome-themes/creamchocolate
 
-主题与格线扩展采用 GPL-3.0-or-later 许可；icon-normalizer 采用 Apache-2.0 许可。
+主题、格线扩展与图标归一化扩展均采用 Apache-2.0 许可。
 
 如果在使用中遇到颜色不协调、某些界面漏改，或者想换一组基色，欢迎在仓库里提 issue。

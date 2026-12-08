@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: Apache-2.0
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
@@ -15,7 +15,7 @@ for variant in cream chocolate; do
   for module in "${modules[@]}"; do
     path="$temp_dir/$variant-$module"
     {
-      printf '/* SPDX-License-Identifier: GPL-3.0-or-later */\n'
+      printf '/* SPDX-License-Identifier: Apache-2.0 */\n'
       printf '/* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */\n'
       printf "@use 'palette' with (\$variant: '%s');\n@use '%s';\n" "$variant" "$module"
     } > "$path.scss"

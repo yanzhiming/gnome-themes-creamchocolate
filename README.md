@@ -58,4 +58,4 @@ Fedora 的 GNOME 51 登录界面可以另外安装亮色奶油主题。运行 `s
 - GNOME Shell 用 St 读取 CSS。要查某个组件的类名，在 GNOME 中按 `Alt+F2`，输入 `lg`，用 Looking Glass 的检查器选中组件。还可以按版本查看 GNOME 的默认调色和组件样式。[St ThemeNode](https://gnome.pages.gitlab.gnome.org/gnome-shell/st/class.ThemeNode.html) · [Looking Glass](https://github.com/GNOME/gnome-shell/blob/main/docs/looking-glass.md) · [GNOME Shell 51.1 组件样式](https://github.com/GNOME/gnome-shell/tree/51.1/data/theme/gnome-shell-sass/widgets)
 - GTK 3 通过命名颜色和控件选择器配置，GTK 4 会读取用户样式，libadwaita 提供窗口、标题栏、侧栏、弹出层和强调色等 CSS 变量。[GTK 3 CSS](https://docs.gtk.org/gtk3/css-overview.html) · [GTK 4 样式加载](https://docs.gtk.org/gtk4/class.CssProvider.html) · [libadwaita CSS 变量](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html)
 
-项目采用 GPL-3.0-or-later 许可。
+项目采用 Apache-2.0 许可。
