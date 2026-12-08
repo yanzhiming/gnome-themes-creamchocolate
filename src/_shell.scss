@@ -18,7 +18,16 @@
 
   &.screen-recording-indicator, &.screen-sharing-indicator { color: p.$cream; }
 
+  /* 自带主题的 #panel .panel-button.clock-display 是 1-2-0，压过上面的
+     #panel .panel-button（1-1-0）：文字变成 #222226，外层按钮还会再叠一层
+     rgba(34,34,38,0.17) 的悬浮阴影，和内层 .clock 的 $hover 叠成双重变暗。
+     这里按同样的特异性把外层压回主题色，悬浮反馈只留内层 .clock 一层。 */
   &.clock-display {
+    color: p.$text;
+
+    &:hover, &:focus { box-shadow: none; }
+    &:active, &:checked, &:active:hover, &:checked:hover { box-shadow: none; }
+
     &:hover .clock, &:focus .clock { box-shadow: inset 0 0 0 100px p.$hover; }
     &:active .clock, &:checked .clock, &:active .clock:hover, &:checked .clock:hover {
       box-shadow: inset 0 0 0 100px p.$pressed;
@@ -68,27 +77,39 @@
   box-shadow: none;
 }
 
-.apps-scroll-view .overview-tile,
-.app-folder-dialog .overview-tile,
-#searchResults .grid-search-result,
-#searchResults .search-provider-icon,
-#searchResults .list-search-result {
+/* 拖动时 DND 会把磁贴重新挂到 Main.uiGroup（dnd.js），祖先选择器全部失效，
+   所以这里只能用不带祖先的规则：应用网格、文件夹对话框、搜索结果和拖动浮层共用。
+   .app-folder 在默认主题里是带底色的凸起磁贴，必须一并覆盖。 */
+.overview-tile,
+.app-folder,
+.grid-search-result,
+.search-provider-icon,
+.list-search-result {
   background-color: transparent;
   color: p.$text;
-  &:hover { background-color: p.$hover; }
-  &:active, &:checked, &:selected { background-color: p.$pressed; }
+
+  &:hover { background-color: p.$hover; color: p.$text; }
+  &:active, &:checked, &:selected { background-color: p.$pressed; color: p.$text; }
   &:focus { box-shadow: inset 0 0 0 2px p.$accent; }
+  &:insensitive { background-color: transparent; color: p.$disabled; }
 }
 
 #dash .dash-item-container {
-  .overview-tile, .show-apps {
+  .overview-tile, .show-apps, .grid-search-result {
+    /* Dash 的反馈画在 .overview-icon 上，磁贴本身不画底色。 */
+    &, &:hover, &:active, &:checked, &:selected { background-color: transparent; }
+    &:focus { box-shadow: none; }
+
+    /* 自带主题给 .overview-icon 的各状态都写了 color: #fafafb（近白），
+       特异性 1-4-0，只覆盖 background-color 会留下近白图标压在浅色悬浮底上。
+       这里每个状态都把 color 一起压回正文色。 */
     .overview-icon {
       background-color: transparent;
       color: p.$text;
     }
-    &:hover .overview-icon { background-color: p.$hover; }
-    &:active .overview-icon, &:checked .overview-icon { background-color: p.$pressed; }
-    &:focus .overview-icon { box-shadow: inset 0 0 0 2px p.$accent; }
+    &:hover .overview-icon { background-color: p.$hover; color: p.$text; }
+    &:active .overview-icon, &:checked .overview-icon { background-color: p.$pressed; color: p.$text; }
+    &:focus .overview-icon { box-shadow: inset 0 0 0 2px p.$accent; color: p.$text; }
   }
 }
 
@@ -246,17 +267,24 @@
   border-color: p.$line;
 }
 
+.message:second-in-stack { background-color: p.$surface; }
+.message:lower-in-stack { background-color: p.$inset; border-color: p.$line; }
+
+/* 通知、事件、时钟、天气与快捷设置菜单卡片的悬浮和按下反馈。
+   默认主题给这些卡片的是 st-darken 4% / 9%，这里统一成主题的悬停色。
+   必须写在 :second-in-stack / :lower-in-stack 之后：同优先级时后写的生效。 */
+.message,
+.quick-toggle-menu,
 .events-button,
 .world-clocks-button,
 .weather-button,
 .datemenu-today-button {
-  &:hover { background-color: p.$surface; }
-  &:active { background-color: p.$inset; }
-  &:focus { box-shadow: inset 0 0 0 2px p.$accent; }
+  &:hover { background-color: p.$hover; color: p.$text; }
+  &:active { background-color: p.$pressed; color: p.$text; }
+  &:focus { background-color: p.$hover; box-shadow: inset 0 0 0 2px p.$accent; }
+  &:insensitive { color: p.$disabled; }
 }
 
-.message:second-in-stack { background-color: p.$surface; }
-.message:lower-in-stack { background-color: p.$inset; border-color: p.$line; }
 .message-list { border-color: p.$line; }
 .message .message-title { color: p.$text; }
 
@@ -893,8 +921,27 @@ StEntry {
 }
 .background-app-item.popup-inactive-menu-item { color: p.$text; }
 
-/* 裸 .button/.icon-button 兜底前景 */
-.button, .icon-button { color: p.$text; }
+/* 裸 .button/.icon-button 兜底前景。
+   自带主题给 .button/.icon-button 写了 st-mix(#222226,#fafafb,12%) 底色，
+   给 .button.flat/.icon-button.flat（0-2-0）写了 #fafafb 底色，都不在本主题
+   的调色板里；:insensitive 的文字是 st-transparentize(#222226,0.6)。 */
+.button, .icon-button {
+  color: p.$text;
+  background-color: p.$control;
+
+  &:hover, &:focus { background-color: p.$hover; }
+  &:active, &:checked, &:active:hover, &:checked:hover { background-color: p.$pressed; }
+  &:insensitive { color: p.$disabled; background-color: p.$tint; }
+}
+
+.button.flat, .icon-button.flat {
+  color: p.$text;
+  background-color: transparent;
+
+  &:hover, &:focus { background-color: p.$hover; }
+  &:active, &:checked, &:active:hover, &:checked:hover { background-color: p.$pressed; }
+  &:insensitive { color: p.$disabled; background-color: transparent; }
+}
 
 /* 授权/注销/polkit 对话框警示文本（默认黄色系） */
 .prompt-dialog .prompt-dialog-error-label {

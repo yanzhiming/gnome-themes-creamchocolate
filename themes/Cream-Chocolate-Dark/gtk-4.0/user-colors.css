@@ -44,9 +44,9 @@
   --headerbar-darker-shade-color: rgba(0, 0, 0, 0.38);
   --headerbar-border-color: #F8F3E8;
   --sidebar-shade-color: rgba(0, 0, 0, 0.28);
-  --sidebar-border-color: #F8F3E8;
+  --sidebar-border-color: rgba(0, 0, 0, 0.36);
   --secondary-sidebar-shade-color: rgba(0, 0, 0, 0.28);
-  --secondary-sidebar-border-color: #F8F3E8;
+  --secondary-sidebar-border-color: rgba(0, 0, 0, 0.36);
   --card-shade-color: rgba(0, 0, 0, 0.28);
   --popover-shade-color: rgba(0, 0, 0, 0.28);
   --scrollbar-outline-color: rgba(12, 9, 7, 0.95);
@@ -74,33 +74,12 @@ scale {
   ---slider-border-color: rgba(248, 243, 232, 0.1);
 }
 
-/* 窗口、工具栏、侧栏与内容区 */
+/* 窗口、工具栏、侧栏与内容区。
+   libadwaita 通过 --headerbar-*、--sidebar-*、--view-* 变量接管这些背景，
+   照抄控件选择器会盖掉它的内联标题栏和侧栏透明规则，所以只在 GTK 3 和
+   普通 GTK 4 主题文件里输出。 */
 .background {
   background-color: #302822;
-  color: #F8F3E8;
-}
-
-headerbar:not(.flat),
-.titlebar:not(.flat),
-toolbar,
-actionbar > revealer > box,
-searchbar > revealer > box {
-  background-color: #302822;
-  background-image: none;
-  border-color: rgba(248, 243, 232, 0.14);
-  color: #F8F3E8;
-}
-
-.sidebar,
-placessidebar,
-placessidebar list {
-  background-color: rgb(62, 54, 48);
-  border-color: rgba(248, 243, 232, 0.14);
-  color: #F8F3E8;
-}
-
-.view, iconview, textview, list, listview {
-  background-color: rgb(54, 46, 40);
   color: #F8F3E8;
 }
 
@@ -126,7 +105,7 @@ separator {
 }
 
 /* 按钮、输入框、开关与选区 */
-button:not(.suggested-action):not(.destructive-action) {
+button:not(.suggested-action):not(.destructive-action):not(.raised):not(.opaque):not(.entry-tag) {
   background-color: transparent;
   background-image: none;
   border-color: transparent;
@@ -144,7 +123,7 @@ entry, spinbutton {
   text-shadow: none;
 }
 
-button:not(.suggested-action):not(.destructive-action):hover,
+button:not(.suggested-action):not(.destructive-action):not(.raised):not(.opaque):not(.entry-tag):hover,
 entry:hover,
 spinbutton:hover,
 menuitem:hover,
@@ -154,14 +133,14 @@ row.activatable:hover {
   color: #F8F3E8;
 }
 
-button:not(.suggested-action):not(.destructive-action):active,
-button:not(.suggested-action):not(.destructive-action):checked {
+button:not(.suggested-action):not(.destructive-action):not(.raised):not(.opaque):not(.entry-tag):active,
+button:not(.suggested-action):not(.destructive-action):not(.raised):not(.opaque):not(.entry-tag):checked {
   background-color: rgba(248, 243, 232, 0.14);
   background-image: none;
   color: #F8F3E8;
 }
 
-button:not(.suggested-action):not(.destructive-action):disabled,
+button:not(.suggested-action):not(.destructive-action):not(.raised):not(.opaque):not(.entry-tag):disabled,
 entry:disabled, spinbutton:disabled {
   color: rgb(160, 154, 145);
 }
@@ -235,12 +214,22 @@ switch > slider {
   border-color: transparent;
 }
 
+/* Adwaita 的 switch:hover slider（0-1-2）会盖掉上面的 0-0-2 规则，
+   关闭状态悬浮时滑块变成它的灰色渐变和深色边框，这里按同特异性压回去。 */
+switch:hover > slider {
+  background-color: #F8F3E8;
+  background-image: none;
+  border-color: transparent;
+}
+
 switch:checked > slider, switch:checked:hover > slider {
   background-color: #F8F3E8;
   background-image: none;
   border-color: transparent;
 }
 
+/* Adwaita 的 :disabled / :backdrop 规则特异性更高（0-1-1 起），会把颜色换回它自己的
+   灰和蓝。libadwaita 自己用 filter: Opacity 处理禁用态，这里只在 GTK 3 和普通 GTK 4 输出。 */
 notebook > header {
   background-color: rgb(62, 54, 48);
   border-color: rgba(248, 243, 232, 0.14);
@@ -348,13 +337,18 @@ infobar .close {
   color: #F8F3E8;
 }
 
-/* 选择模式标题栏 */
+/* 选择模式标题栏。
+   自带主题写的是 background 简写（#3584e4 linear-gradient(...)），只覆盖
+   background-color 会留下蓝色渐变，所以这里必须显式 background-image: none。 */
 headerbar.selection-mode,
 .selection-mode headerbar,
 .titlebar.selection-mode {
   background-color: rgb(105, 92, 79);
+  background-image: none;
   border-color: rgba(248, 243, 232, 0.25);
+  box-shadow: none;
   color: #F8F3E8;
+  text-shadow: none;
 }
 headerbar.selection-mode button,
 .selection-mode headerbar button,
@@ -470,12 +464,6 @@ columnview row:hover,
 iconview:hover {
   background-color: rgba(248, 243, 232, 0.1);
   color: #F8F3E8;
-}
-
-treeview.view:alternate,
-columnview row:alternate,
-iconview:alternate {
-  background-color: rgba(248, 243, 232, 0.03);
 }
 
 treeview.view:selected:hover,
@@ -626,6 +614,14 @@ scale.fine-tune > trough > slider {
   margin: -6px;
 }
 
+/* ================================================================== *
+ * 自带主题里特异性更高的硬编码蓝与灰。
+ * GTK 3 的 Adwaita（gtk-contained.css）和普通 GTK 4 的 Default 把颜色直接
+ * 内联成 #3584e4 / #cdc7c2 / #929595 等字面量，并且用带祖先或 :focus 的
+ * 选择器把特异性抬到本文件已有通用规则之上，不补就会漏回蓝色和灰色。
+ * libadwaita 走 --accent-* 变量，没有这些硬编码，所以整块只在非 libadwaita
+ * 路径输出（与上面 disabled/backdrop 块同一个守卫）。
+ * ================================================================== */
 popover.background {
   background-color: transparent;
 }
@@ -710,4 +706,30 @@ dialog-host > dialog.osd:not(progressbar):not(button):not(menubutton):not(splitb
   border: none;
   background-color: rgba(48, 40, 34, 0.78);
   background-clip: padding-box;
+}
+
+/* B1 AdwToast：libadwaita _colors.scss:296-297 写死 $toast_bg_color: #505053
+   灰底白字（_misc.scss:39-40），跟调色板无关。拉回 OSD 巧克力底。 */
+toast {
+  background: rgba(48, 40, 34, 0.78);
+  color: #F8F3E8;
+}
+
+/* B2 tooltip：libadwaita _tooltip.scss:6-11 用的是 tooltip.background（0-1-1），
+   压过 _gtk-controls.scss 里的 tooltip（0-0-1），所以这里必须用同一个选择器。 */
+tooltip.background {
+  background-color: rgba(48, 40, 34, 0.78);
+  border-color: rgba(12, 9, 7, 0.5);
+  color: #F8F3E8;
+}
+
+/* B3 文件选择器：libadwaita _file-chooser.scss:143-144 与 :184-185 把
+   columnview > listview / gridview / placesview list 的 --accent-bg-color 写成
+   #959595 灰，选中行会脱离调色板。 */
+filechooser columnview > listview,
+filechooser gridview,
+filechooser placesview > stack > scrolledwindow list {
+  --accent-bg-color: rgb(105, 92, 79);
+  --accent-fg-color: #F8F3E8;
+  --accent-color: #E2CCB0;
 }

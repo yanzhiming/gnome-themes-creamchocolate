@@ -55,6 +55,8 @@ $success-color: if(sass($is-dark): $success; else: #437048);
 // libadwaita shade 系列与零散补充
 $shade: if(sass($is-dark): color.change(#000000, $alpha: .28); else: color.change($chocolate, $alpha: .07));
 $shade-strong: if(sass($is-dark): color.change(#000000, $alpha: .38); else: color.change($chocolate, $alpha: .12));
+// libadwaita 原样使用侧栏边框变量（不套 --border-opacity），必须自带透明度。
+$sidebar-border: if(sass($is-dark): color.change(#000000, $alpha: .36); else: color.change($chocolate, $alpha: .07));
 $border-opacity: 14%;
 $scrollbar-outline: if(sass($is-dark): color.change(#0C0907, $alpha: .95); else: $cream);
 $banner: mix($text, $surface, 45%);

@@ -1,32 +1,38 @@
 // SPDX-License-Identifier: Apache-2.0
+@use 'sass:color';
 @use 'palette' as p;
 
-@mixin colors {
-  /* 窗口、工具栏、侧栏与内容区 */
+@mixin colors($libadwaita: false) {
+  /* 窗口、工具栏、侧栏与内容区。
+     libadwaita 通过 --headerbar-*、--sidebar-*、--view-* 变量接管这些背景，
+     照抄控件选择器会盖掉它的内联标题栏和侧栏透明规则，所以只在 GTK 3 和
+     普通 GTK 4 主题文件里输出。 */
   .background { background-color: p.$surface; color: p.$text; }
 
-  headerbar:not(.flat),
-  .titlebar:not(.flat),
-  toolbar,
-  actionbar > revealer > box,
-  searchbar > revealer > box {
-    background-color: p.$surface;
-    background-image: none;
-    border-color: p.$line;
-    color: p.$text;
-  }
+  @if not $libadwaita {
+    headerbar:not(.flat),
+    .titlebar:not(.flat),
+    toolbar,
+    actionbar > revealer > box,
+    searchbar > revealer > box {
+      background-color: p.$surface;
+      background-image: none;
+      border-color: p.$line;
+      color: p.$text;
+    }
 
-  .sidebar,
-  placessidebar,
-  placessidebar list {
-    background-color: p.$inset;
-    border-color: p.$line;
-    color: p.$text;
-  }
+    .sidebar,
+    placessidebar,
+    placessidebar list {
+      background-color: p.$inset;
+      border-color: p.$line;
+      color: p.$text;
+    }
 
-  .view, iconview, textview, list, listview {
-    background-color: p.$card;
-    color: p.$text;
+    .view, iconview, textview, list, listview {
+      background-color: p.$card;
+      color: p.$text;
+    }
   }
 
   textview > text { background-color: transparent; color: p.$text; }
@@ -42,7 +48,11 @@
   separator { background-color: p.$line; }
 
   /* 按钮、输入框、开关与选区 */
-  button:not(.suggested-action):not(.destructive-action) {
+  // libadwaita 用 .raised / .opaque 区分凸起按钮，扁平化时不能盖掉它们。
+  // .entry-tag 是 Evolution/Geary 的输入框标签，自带底色，不能被扁平化规则抹掉。
+  $_flat-button: if($libadwaita, 'button:not(.suggested-action):not(.destructive-action):not(.raised):not(.opaque):not(.entry-tag)', 'button:not(.suggested-action):not(.destructive-action):not(.entry-tag)');
+
+  #{$_flat-button} {
     background-color: transparent;
     background-image: none;
     border-color: transparent;
@@ -60,7 +70,7 @@
     text-shadow: none;
   }
 
-  button:not(.suggested-action):not(.destructive-action):hover,
+  #{$_flat-button}:hover,
   entry:hover,
   spinbutton:hover,
   menuitem:hover,
@@ -70,14 +80,14 @@
     color: p.$text;
   }
 
-  button:not(.suggested-action):not(.destructive-action):active,
-  button:not(.suggested-action):not(.destructive-action):checked {
+  #{$_flat-button}:active,
+  #{$_flat-button}:checked {
     background-color: p.$pressed;
     background-image: none;
     color: p.$text;
   }
 
-  button:not(.suggested-action):not(.destructive-action):disabled,
+  #{$_flat-button}:disabled,
   entry:disabled, spinbutton:disabled { color: p.$disabled; }
 
   button.titlebutton,
@@ -136,10 +146,71 @@
     background-image: none;
     border-color: transparent;
   }
+  /* Adwaita 的 switch:hover slider（0-1-2）会盖掉上面的 0-0-2 规则，
+     关闭状态悬浮时滑块变成它的灰色渐变和深色边框，这里按同特异性压回去。 */
+  switch:hover > slider {
+    background-color: p.$text;
+    background-image: none;
+    border-color: transparent;
+  }
   switch:checked > slider, switch:checked:hover > slider {
     background-color: p.$on-selection;
     background-image: none;
     border-color: transparent;
+  }
+
+  /* Adwaita 的 :disabled / :backdrop 规则特异性更高（0-1-1 起），会把颜色换回它自己的
+     灰和蓝。libadwaita 自己用 filter: Opacity 处理禁用态，这里只在 GTK 3 和普通 GTK 4 输出。 */
+  @if not $libadwaita {
+    check:backdrop, radio:backdrop, switch:backdrop {
+      background-color: p.$control;
+      background-image: none;
+      border-color: p.$track;
+      color: p.$text;
+    }
+    check:disabled, radio:disabled, switch:disabled,
+    check:backdrop:disabled, radio:backdrop:disabled, switch:backdrop:disabled {
+      background-color: p.$tint;
+      background-image: none;
+      border-color: p.$track;
+      color: p.$disabled;
+    }
+    check:checked:backdrop, radio:checked:backdrop, switch:checked:backdrop,
+    check:indeterminate:backdrop, radio:indeterminate:backdrop {
+      background-color: p.$selection;
+      background-image: none;
+      border-color: p.$selection;
+      color: p.$on-selection;
+    }
+    check:checked:disabled, radio:checked:disabled, switch:checked:disabled,
+    check:indeterminate:disabled, radio:indeterminate:disabled,
+    check:checked:backdrop:disabled, radio:checked:backdrop:disabled, switch:checked:backdrop:disabled,
+    check:indeterminate:backdrop:disabled, radio:indeterminate:backdrop:disabled {
+      background-color: p.$disabled;
+      background-image: none;
+      border-color: p.$disabled;
+      color: p.$surface;
+    }
+    switch:backdrop > slider {
+      background-color: p.$text;
+      background-image: none;
+      border-color: transparent;
+    }
+    switch:backdrop:checked > slider {
+      background-color: p.$on-selection;
+      background-image: none;
+      border-color: transparent;
+    }
+    switch:disabled > slider, switch:backdrop:disabled > slider {
+      background-color: p.$disabled;
+      background-image: none;
+      border-color: transparent;
+    }
+    switch:checked:disabled > slider, switch:checked:backdrop:disabled > slider {
+      background-color: p.$surface;
+      background-image: none;
+      border-color: transparent;
+    }
   }
 
   notebook > header {
@@ -211,13 +282,18 @@
 
   infobar .close { color: p.$text; }
 
-  /* 选择模式标题栏 */
+  /* 选择模式标题栏。
+     自带主题写的是 background 简写（#3584e4 linear-gradient(...)），只覆盖
+     background-color 会留下蓝色渐变，所以这里必须显式 background-image: none。 */
   headerbar.selection-mode,
   .selection-mode headerbar,
   .titlebar.selection-mode {
     background-color: p.$selection;
+    background-image: none;
     border-color: p.$selection-line;
+    box-shadow: none;
     color: p.$on-selection;
+    text-shadow: none;
 
     button {
       color: p.$on-selection;
@@ -282,12 +358,6 @@
   iconview:hover {
     background-color: p.$hover;
     color: p.$text;
-  }
-
-  treeview.view:alternate,
-  columnview row:alternate,
-  iconview:alternate {
-    background-color: p.$tint;
   }
 
   treeview.view:selected:hover,
@@ -373,4 +443,354 @@
     border-color: transparent;
   }
   scale.fine-tune > trough > slider { min-width: 14px; min-height: 14px; margin: -6px; }
+
+  /* ================================================================== *
+   * 自带主题里特异性更高的硬编码蓝与灰。
+   * GTK 3 的 Adwaita（gtk-contained.css）和普通 GTK 4 的 Default 把颜色直接
+   * 内联成 #3584e4 / #cdc7c2 / #929595 等字面量，并且用带祖先或 :focus 的
+   * 选择器把特异性抬到本文件已有通用规则之上，不补就会漏回蓝色和灰色。
+   * libadwaita 走 --accent-* 变量，没有这些硬编码，所以整块只在非 libadwaita
+   * 路径输出（与上面 disabled/backdrop 块同一个守卫）。
+   * ================================================================== */
+  @if not $libadwaita {
+    /* A1 菜单项悬浮：menu menuitem:hover 是 0-2-1，压过上面的 menuitem:hover（0-1-1）。
+       依据 Yaru gtk/src/default/gtk-3.0/_tweaks.scss:137-156。
+       menubar 的悬浮反馈在自带主题里是 box-shadow: inset 0 -3px #3584e4 + color: #1b6acb
+       （不是底色），只写 background-color 会留下蓝色下划线和蓝色文字。 */
+    menu menuitem:hover,
+    .menu menuitem:hover,
+    .context-menu menuitem:hover {
+      background-color: p.$hover;
+      background-image: none;
+      color: p.$text;
+    }
+    menubar, .menubar {
+      background-color: p.$surface;
+      box-shadow: inset 0 -1px p.$line;
+    }
+    menubar:backdrop, .menubar:backdrop { background-color: p.$surface; }
+    menubar > menuitem:hover,
+    .menubar > menuitem:hover {
+      background-color: p.$hover;
+      background-image: none;
+      box-shadow: inset 0 -3px p.$accent;
+      color: p.$text;
+    }
+    menubar > menuitem:disabled,
+    .menubar > menuitem:disabled { color: p.$disabled; box-shadow: none; }
+
+    /* A2 选中态：自带主题的 :selected 规则带 :focus 或祖先，特异性高于
+       .view:selected（0-2-0）/ row:selected（0-1-1）。 */
+    .view:selected:focus,
+    treeview.view:selected:focus,
+    label:selected,
+    .view text:selected,
+    .view text:selected:focus,
+    textview text:selected,
+    textview text:selected:focus,
+    iconview text:selected,
+    iconview text:selected:focus,
+    spinbutton:not(.vertical) selection,
+    modelbutton.flat:selected,
+    .menuitem.button.flat:selected {
+      background-color: p.$selection;
+      background-image: none;
+      color: p.$on-selection;
+    }
+
+    /* A3 失焦窗口：.background:backdrop 是 0-2-0，压过 .background（0-1-0）。 */
+    .background:backdrop {
+      background-color: p.$surface;
+      color: p.$text;
+    }
+
+    /* A4 失焦浮层：popover.background:backdrop（0-2-0）、menu:backdrop（0-2-0）。 */
+    popover.background:backdrop,
+    menu:backdrop,
+    .menu:backdrop,
+    .context-menu:backdrop {
+      background-color: p.$card;
+      border-color: p.$line;
+      color: p.$text;
+    }
+
+    /* A5 视图与输入框的失焦/禁用态：自带主题用 #323232 / #fcfcfc / #faf9f8。 */
+    .view:backdrop,
+    entry:backdrop,
+    iconview:backdrop,
+    calendar:backdrop,
+    .view text:backdrop,
+    iconview text:backdrop {
+      background-color: p.$card;
+      color: p.$text;
+    }
+    .view:disabled,
+    entry:disabled,
+    iconview text:disabled,
+    .view text:disabled {
+      background-color: p.$card;
+      border-color: p.$line;
+      color: p.$disabled;
+    }
+
+    /* A6 选择模式标题栏：自带主题的按钮写了蓝色渐变、蓝色边框，:backdrop 写了
+       #d7e6fa + image(#3584e4)，:disabled 写了 #a9cbf4 + image(#5396e8)，
+       并且 .selection-mode .titlebar:not(headerbar) button 的特异性是 0-3-1。 */
+    .selection-mode headerbar button,
+    headerbar.selection-mode button,
+    .titlebar.selection-mode button,
+    .selection-mode .titlebar:not(headerbar) button,
+    .selection-mode.titlebar:not(headerbar) button {
+      background-color: transparent;
+      background-image: none;
+      border-color: transparent;
+      box-shadow: none;
+      color: p.$on-selection;
+      text-shadow: none;
+      -gtk-icon-shadow: none;
+      outline-color: p.$on-selection;
+
+      &:hover { background-color: p.$selection-hover; background-image: none; }
+      &:active, &:checked, &:active:hover, &:checked:hover {
+        background-color: p.$selection-pressed;
+        background-image: none;
+      }
+      &:backdrop {
+        background-color: transparent;
+        background-image: none;
+        border-color: transparent;
+        color: p.$on-selection;
+      }
+      &:disabled, &:backdrop:disabled {
+        background-color: transparent;
+        background-image: none;
+        border-color: transparent;
+        color: p.$selection;
+      }
+    }
+
+    .selection-mode headerbar button.suggested-action,
+    headerbar.selection-mode button.suggested-action,
+    .selection-mode .titlebar:not(headerbar) button.suggested-action,
+    .selection-mode.titlebar:not(headerbar) button.suggested-action {
+      background-color: p.$surface;
+      background-image: none;
+      border-color: transparent;
+      box-shadow: none;
+      color: p.$text;
+      text-shadow: none;
+      -gtk-icon-shadow: none;
+
+      &:hover { background-color: p.$hover; border-color: transparent; }
+      &:active, &:checked { background-color: p.$pressed; border-color: transparent; }
+      &:disabled, &:backdrop, &:backdrop:disabled {
+        background-color: p.$surface;
+        background-image: none;
+        border-color: transparent;
+        color: p.$disabled;
+      }
+    }
+
+    .selection-mode headerbar:backdrop,
+    headerbar.selection-mode:backdrop,
+    .titlebar.selection-mode:backdrop,
+    .selection-mode .titlebar:backdrop:not(headerbar),
+    .selection-mode.titlebar:backdrop:not(headerbar) {
+      background-color: p.$selection;
+      background-image: none;
+      border-color: p.$selection-line;
+      box-shadow: none;
+      color: p.$on-selection;
+      text-shadow: none;
+    }
+
+    /* A7 输入框标签（Evolution/Geary）：自带主题是 #3584e4 蓝底白字。
+       注意两点：① .entry-tag 只有 0-1-0，会被本文件的
+       button:not(.suggested-action):not(.destructive-action):not(.entry-tag) 之外的规则影响，
+       所以已在 $_flat-button 里排除 .entry-tag；
+       ② GTK 3 的 GtkButton 节点名是 button（0-0-1），自带主题给它写了不透明的
+       background-image 渐变，会盖住 background-color，必须显式 background-image: none。 */
+    .entry-tag {
+      background-color: p.$selection;
+      background-image: none;
+      border-color: transparent;
+      color: p.$on-selection;
+
+      &:hover { background-color: p.$selection-hover; background-image: none; }
+      &:active { background-color: p.$selection-pressed; background-image: none; }
+    }
+    :backdrop .entry-tag { background-color: p.$selection; color: p.$on-selection; }
+
+    /* A8 内容视图里的选择框：GTK 3 是 .content-view:not(list) check，
+       GTK 4 是 .view.content-view.check 与 .content-view .tile check。 */
+    .content-view:not(list) check,
+    .view.content-view.check:not(list),
+    iconview.content-view.check:not(list),
+    .content-view .tile check:not(list) {
+      background-color: p.$selection;
+      color: transparent;
+
+      &:hover, &:active { background-color: p.$selection-hover; }
+      &:checked {
+        background-color: p.$selection;
+        color: p.$on-selection;
+        &:hover, &:active { background-color: p.$selection-hover; }
+      }
+      &:backdrop { background-color: p.$selection; }
+      &:backdrop:checked { background-color: p.$selection; color: p.$on-selection; }
+    }
+
+    /* A9 GTK 4 的 GtkColumnView：columnview.view:selected 是 0-2-1，
+       压过 .view:selected（0-2-0），选中行会变回 #3584e4 + #ffffff。 */
+    columnview.view:selected,
+    columnview.view:selected:focus {
+      background-color: p.$selection;
+      color: p.$on-selection;
+      outline-color: p.$on-selection;
+    }
+    columnview.view.expander:selected { color: p.$on-selection; }
+    columnview.view.expander:selected:hover { color: p.$on-selection; }
+    columnview.view button.dnd,
+    columnview.view button.dnd:hover,
+    columnview.view button.dnd:active,
+    columnview.view button.dnd:selected {
+      background-color: p.$selection;
+      box-shadow: inset 0 0 0 1px p.$on-selection;
+      color: p.$on-selection;
+    }
+
+    /* A10 传统 GTK 3 的边框容器：自带主题是 #cdc7c2 边框 + #eae7e5 底色。
+       注意 GTK 3 的 GtkFrame 节点名是 frame，没有 .frame 类（实测
+       get_style_context().list_classes() 为空），自带主题用的是 frame > border；
+       .frame 只被 scrolledwindow viewport 等用类名的控件命中，两边都要覆盖。 */
+    frame > border,
+    .frame { border-color: p.$line; }
+    frame > border:backdrop,
+    .frame:backdrop { border-color: p.$line; }
+    .inline-toolbar,
+    .location-bar {
+      background-color: p.$inset;
+      border-color: p.$line;
+    }
+    .inline-toolbar:backdrop,
+    .location-bar:backdrop {
+      background-color: p.$inset;
+      border-color: p.$line;
+    }
+
+    /* 内联工具栏里的按钮：自带主题是 #cdc7c2 边框 + #edebe9→#f6f5f4 渐变底，
+       :backdrop 是 #d5d0cc + image(#f6f5f4)。 */
+    .inline-toolbar toolbutton > button {
+      background-color: transparent;
+      background-image: none;
+      border-color: p.$line;
+      box-shadow: none;
+      color: p.$text;
+      text-shadow: none;
+      -gtk-icon-shadow: none;
+
+      &:hover { background-color: p.$hover; border-color: p.$line; }
+      &:active, &:checked { background-color: p.$pressed; border-color: p.$line; }
+      &:disabled, &:backdrop, &:backdrop:disabled, &:disabled:active, &:disabled:checked {
+        background-color: transparent;
+        background-image: none;
+        border-color: p.$line;
+        color: p.$disabled;
+      }
+    }
+
+    /* A11 快捷键窗口的键帽：自带主题是白底 + #e1dedb 边框。 */
+    .keycap {
+      background-color: p.$card;
+      border-color: p.$line;
+      box-shadow: inset 0 -3px p.$inset;
+      color: p.$text;
+    }
+    .keycap:backdrop { background-color: p.$card; color: p.$text; }
+
+    /* A12 无主题控件的回退样式：自带主题各态分别是 white / #dfdcd8 / #3584e4。 */
+    .gtkstyle-fallback {
+      background-color: p.$surface;
+      color: p.$text;
+      &:hover { background-color: p.$hover; color: p.$text; }
+      &:active { background-color: p.$pressed; color: p.$text; }
+      &:disabled { background-color: p.$surface; color: p.$disabled; }
+      &:selected { background-color: p.$selection; color: p.$on-selection; }
+    }
+
+    /* A13 OSD 与通知按钮：自带主题是 rgba(0,0,0,0.7) 边框、rgba(53,53,53,0.9) 底图和
+       黑色文字/图标阴影；suggested/destructive 还额外叠了蓝色/红色底图。
+       自带主题的各状态选择器是 0-2-1 起，所以边框和阴影要在每个状态里都写一遍。 */
+    .osd button,
+    .app-notification button,
+    .app-notification.frame button,
+    .csd popover.background.magnifier button,
+    .csd popover.background.touch-selection button {
+      &, &.flat {
+        background-color: transparent;
+        background-image: none;
+        border-color: p.$line;
+        box-shadow: none;
+        color: p.$osd-fg;
+        text-shadow: none;
+        -gtk-icon-shadow: none;
+        outline-color: color.change(p.$osd-fg, $alpha: .3);
+
+        &:hover { background-color: p.$tint; border-color: p.$line; }
+        &:active, &:checked { background-color: p.$control; border-color: p.$line; }
+      }
+
+      &, &.flat,
+      &:hover, &:active, &:checked, &:disabled, &:backdrop,
+      &:active:backdrop, &:checked:backdrop, &:disabled:backdrop,
+      &.flat:hover, &.flat:active, &.flat:checked, &.flat:disabled, &.flat:backdrop {
+        background-image: none;
+        border-color: p.$line;
+        box-shadow: none;
+        text-shadow: none;
+        -gtk-icon-shadow: none;
+        outline-color: color.change(p.$osd-fg, $alpha: .3);
+      }
+
+      &:disabled, &:backdrop, &:backdrop:disabled,
+      &.flat:disabled, &.flat:backdrop, &.flat:backdrop:disabled {
+        background-color: transparent;
+        color: color.change(p.$osd-fg, $alpha: .5);
+      }
+
+      &.suggested-action {
+        background-color: p.$osd-accent-bg;
+        color: p.$osd-accent-fg;
+        &:hover { background-color: p.$selection-hover; }
+        &:active, &:checked { background-color: p.$selection-pressed; }
+      }
+      &.suggested-action, &.suggested-action:hover, &.suggested-action:active,
+      &.suggested-action:checked, &.suggested-action:disabled, &.suggested-action:backdrop,
+      &.suggested-action:active:backdrop, &.suggested-action:checked:backdrop,
+      &.suggested-action:disabled:backdrop {
+        background-image: none;
+        border-color: transparent;
+        box-shadow: none;
+        text-shadow: none;
+        -gtk-icon-shadow: none;
+      }
+
+      &.destructive-action {
+        background-color: p.$error;
+        color: p.$error-fg;
+        &:hover { background-color: p.mix(p.$text, p.$error, 10%); }
+        &:active, &:checked { background-color: p.mix(p.$text, p.$error, 18%); }
+      }
+      &.destructive-action, &.destructive-action:hover, &.destructive-action:active,
+      &.destructive-action:checked, &.destructive-action:disabled, &.destructive-action:backdrop,
+      &.destructive-action:active:backdrop, &.destructive-action:checked:backdrop,
+      &.destructive-action:disabled:backdrop {
+        background-image: none;
+        border-color: transparent;
+        box-shadow: none;
+        text-shadow: none;
+        -gtk-icon-shadow: none;
+      }
+    }
+  }
 }

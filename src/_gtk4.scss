@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 @use 'palette' as p;
 @use 'sass:meta';
+@use 'gtk-controls';
 
 @import url("resource:///org/gtk/libgtk/theme/Default/Default-#{if(sass(p.$variant == 'chocolate'): 'dark'; else: 'light')}.css");
 @include meta.load-css('gtk4-colors');
+
+/* 不使用 libadwaita 的普通 GTK 4 应用读不到那些变量，需要完整的控件规则。 */
+@include gtk-controls.colors;

@@ -50,9 +50,9 @@
   --headerbar-darker-shade-color: #{p.$shade-strong};
   --headerbar-border-color: #{p.$text};
   --sidebar-shade-color: #{p.$shade};
-  --sidebar-border-color: #{p.$text};
+  --sidebar-border-color: #{p.$sidebar-border};
   --secondary-sidebar-shade-color: #{p.$shade};
-  --secondary-sidebar-border-color: #{p.$text};
+  --secondary-sidebar-border-color: #{p.$sidebar-border};
   --card-shade-color: #{p.$shade};
   --popover-shade-color: #{p.$shade};
   --scrollbar-outline-color: #{p.$scrollbar-outline};
@@ -76,7 +76,7 @@
 banner { --banner-color: #{p.$banner}; }
 scale { ---slider-border-color: #{p.$slider-border}; }
 
-@include gtk-controls.colors;
+@include gtk-controls.colors($libadwaita: true);
 
 popover.background { background-color: transparent; }
 
@@ -144,4 +144,30 @@ dialog-host > dialog.osd:not(progressbar):not(button):not(menubutton):not(splitb
   border: none;
   background-color: #{p.$osd-bg};
   background-clip: padding-box;
+}
+
+/* B1 AdwToast：libadwaita _colors.scss:296-297 写死 $toast_bg_color: #505053
+   灰底白字（_misc.scss:39-40），跟调色板无关。拉回 OSD 巧克力底。 */
+toast {
+  background: #{p.$osd-bg};
+  color: #{p.$osd-fg};
+}
+
+/* B2 tooltip：libadwaita _tooltip.scss:6-11 用的是 tooltip.background（0-1-1），
+   压过 _gtk-controls.scss 里的 tooltip（0-0-1），所以这里必须用同一个选择器。 */
+tooltip.background {
+  background-color: #{p.$osd-bg};
+  border-color: #{p.$osd-scrollbar-outline};
+  color: #{p.$osd-fg};
+}
+
+/* B3 文件选择器：libadwaita _file-chooser.scss:143-144 与 :184-185 把
+   columnview > listview / gridview / placesview list 的 --accent-bg-color 写成
+   #959595 灰，选中行会脱离调色板。 */
+filechooser columnview > listview,
+filechooser gridview,
+filechooser placesview > stack > scrolledwindow list {
+  --accent-bg-color: #{p.$selection};
+  --accent-fg-color: #{p.$on-selection};
+  --accent-color: #{p.$accent};
 }

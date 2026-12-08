@@ -27,6 +27,29 @@
 #panel:overview .panel-button.screen-sharing-indicator {
   color: #F8F3E8;
 }
+#panel .panel-button,
+#panel:overview .panel-button {
+  /* 自带主题的 #panel .panel-button.clock-display 是 1-2-0，压过上面的
+     #panel .panel-button（1-1-0）：文字变成 #222226，外层按钮还会再叠一层
+     rgba(34,34,38,0.17) 的悬浮阴影，和内层 .clock 的 $hover 叠成双重变暗。
+     这里按同样的特异性把外层压回主题色，悬浮反馈只留内层 .clock 一层。 */
+}
+#panel .panel-button.clock-display,
+#panel:overview .panel-button.clock-display {
+  color: #F8F3E8;
+}
+#panel .panel-button.clock-display:hover, #panel .panel-button.clock-display:focus,
+#panel:overview .panel-button.clock-display:hover,
+#panel:overview .panel-button.clock-display:focus {
+  box-shadow: none;
+}
+#panel .panel-button.clock-display:active, #panel .panel-button.clock-display:checked, #panel .panel-button.clock-display:active:hover, #panel .panel-button.clock-display:checked:hover,
+#panel:overview .panel-button.clock-display:active,
+#panel:overview .panel-button.clock-display:checked,
+#panel:overview .panel-button.clock-display:active:hover,
+#panel:overview .panel-button.clock-display:checked:hover {
+  box-shadow: none;
+}
 #panel .panel-button.clock-display:hover .clock, #panel .panel-button.clock-display:focus .clock,
 #panel:overview .panel-button.clock-display:hover .clock,
 #panel:overview .panel-button.clock-display:focus .clock {
@@ -88,56 +111,86 @@
   box-shadow: none;
 }
 
-.apps-scroll-view .overview-tile,
-.app-folder-dialog .overview-tile,
-#searchResults .grid-search-result,
-#searchResults .search-provider-icon,
-#searchResults .list-search-result {
+/* 拖动时 DND 会把磁贴重新挂到 Main.uiGroup（dnd.js），祖先选择器全部失效，
+   所以这里只能用不带祖先的规则：应用网格、文件夹对话框、搜索结果和拖动浮层共用。
+   .app-folder 在默认主题里是带底色的凸起磁贴，必须一并覆盖。 */
+.overview-tile,
+.app-folder,
+.grid-search-result,
+.search-provider-icon,
+.list-search-result {
   background-color: transparent;
   color: #F8F3E8;
 }
-.apps-scroll-view .overview-tile:hover,
-.app-folder-dialog .overview-tile:hover,
-#searchResults .grid-search-result:hover,
-#searchResults .search-provider-icon:hover,
-#searchResults .list-search-result:hover {
+.overview-tile:hover,
+.app-folder:hover,
+.grid-search-result:hover,
+.search-provider-icon:hover,
+.list-search-result:hover {
   background-color: rgba(248, 243, 232, 0.1);
+  color: #F8F3E8;
 }
-.apps-scroll-view .overview-tile:active, .apps-scroll-view .overview-tile:checked, .apps-scroll-view .overview-tile:selected,
-.app-folder-dialog .overview-tile:active,
-.app-folder-dialog .overview-tile:checked,
-.app-folder-dialog .overview-tile:selected,
-#searchResults .grid-search-result:active,
-#searchResults .grid-search-result:checked,
-#searchResults .grid-search-result:selected,
-#searchResults .search-provider-icon:active,
-#searchResults .search-provider-icon:checked,
-#searchResults .search-provider-icon:selected,
-#searchResults .list-search-result:active,
-#searchResults .list-search-result:checked,
-#searchResults .list-search-result:selected {
+.overview-tile:active, .overview-tile:checked, .overview-tile:selected,
+.app-folder:active,
+.app-folder:checked,
+.app-folder:selected,
+.grid-search-result:active,
+.grid-search-result:checked,
+.grid-search-result:selected,
+.search-provider-icon:active,
+.search-provider-icon:checked,
+.search-provider-icon:selected,
+.list-search-result:active,
+.list-search-result:checked,
+.list-search-result:selected {
   background-color: rgba(248, 243, 232, 0.14);
+  color: #F8F3E8;
 }
-.apps-scroll-view .overview-tile:focus,
-.app-folder-dialog .overview-tile:focus,
-#searchResults .grid-search-result:focus,
-#searchResults .search-provider-icon:focus,
-#searchResults .list-search-result:focus {
+.overview-tile:focus,
+.app-folder:focus,
+.grid-search-result:focus,
+.search-provider-icon:focus,
+.list-search-result:focus {
   box-shadow: inset 0 0 0 2px #E2CCB0;
+}
+.overview-tile:insensitive,
+.app-folder:insensitive,
+.grid-search-result:insensitive,
+.search-provider-icon:insensitive,
+.list-search-result:insensitive {
+  background-color: transparent;
+  color: rgb(160, 154, 145);
 }
 
-#dash .dash-item-container .overview-tile .overview-icon, #dash .dash-item-container .show-apps .overview-icon {
+#dash .dash-item-container .overview-tile, #dash .dash-item-container .show-apps, #dash .dash-item-container .grid-search-result {
+  /* Dash 的反馈画在 .overview-icon 上，磁贴本身不画底色。 */
+}
+#dash .dash-item-container .overview-tile, #dash .dash-item-container .overview-tile:hover, #dash .dash-item-container .overview-tile:active, #dash .dash-item-container .overview-tile:checked, #dash .dash-item-container .overview-tile:selected, #dash .dash-item-container .show-apps, #dash .dash-item-container .show-apps:hover, #dash .dash-item-container .show-apps:active, #dash .dash-item-container .show-apps:checked, #dash .dash-item-container .show-apps:selected, #dash .dash-item-container .grid-search-result, #dash .dash-item-container .grid-search-result:hover, #dash .dash-item-container .grid-search-result:active, #dash .dash-item-container .grid-search-result:checked, #dash .dash-item-container .grid-search-result:selected {
+  background-color: transparent;
+}
+#dash .dash-item-container .overview-tile:focus, #dash .dash-item-container .show-apps:focus, #dash .dash-item-container .grid-search-result:focus {
+  box-shadow: none;
+}
+#dash .dash-item-container .overview-tile, #dash .dash-item-container .show-apps, #dash .dash-item-container .grid-search-result {
+  /* 自带主题给 .overview-icon 的各状态都写了 color: #fafafb（近白），
+     特异性 1-4-0，只覆盖 background-color 会留下近白图标压在浅色悬浮底上。
+     这里每个状态都把 color 一起压回正文色。 */
+}
+#dash .dash-item-container .overview-tile .overview-icon, #dash .dash-item-container .show-apps .overview-icon, #dash .dash-item-container .grid-search-result .overview-icon {
   background-color: transparent;
   color: #F8F3E8;
 }
-#dash .dash-item-container .overview-tile:hover .overview-icon, #dash .dash-item-container .show-apps:hover .overview-icon {
+#dash .dash-item-container .overview-tile:hover .overview-icon, #dash .dash-item-container .show-apps:hover .overview-icon, #dash .dash-item-container .grid-search-result:hover .overview-icon {
   background-color: rgba(248, 243, 232, 0.1);
+  color: #F8F3E8;
 }
-#dash .dash-item-container .overview-tile:active .overview-icon, #dash .dash-item-container .overview-tile:checked .overview-icon, #dash .dash-item-container .show-apps:active .overview-icon, #dash .dash-item-container .show-apps:checked .overview-icon {
+#dash .dash-item-container .overview-tile:active .overview-icon, #dash .dash-item-container .overview-tile:checked .overview-icon, #dash .dash-item-container .show-apps:active .overview-icon, #dash .dash-item-container .show-apps:checked .overview-icon, #dash .dash-item-container .grid-search-result:active .overview-icon, #dash .dash-item-container .grid-search-result:checked .overview-icon {
   background-color: rgba(248, 243, 232, 0.14);
+  color: #F8F3E8;
 }
-#dash .dash-item-container .overview-tile:focus .overview-icon, #dash .dash-item-container .show-apps:focus .overview-icon {
+#dash .dash-item-container .overview-tile:focus .overview-icon, #dash .dash-item-container .show-apps:focus .overview-icon, #dash .dash-item-container .grid-search-result:focus .overview-icon {
   box-shadow: inset 0 0 0 2px #E2CCB0;
+  color: #F8F3E8;
 }
 
 .app-grid-running-dot,
@@ -349,25 +402,6 @@
   border-color: rgba(248, 243, 232, 0.14);
 }
 
-.events-button:hover,
-.world-clocks-button:hover,
-.weather-button:hover,
-.datemenu-today-button:hover {
-  background-color: #302822;
-}
-.events-button:active,
-.world-clocks-button:active,
-.weather-button:active,
-.datemenu-today-button:active {
-  background-color: rgb(62, 54, 48);
-}
-.events-button:focus,
-.world-clocks-button:focus,
-.weather-button:focus,
-.datemenu-today-button:focus {
-  box-shadow: inset 0 0 0 2px #E2CCB0;
-}
-
 .message:second-in-stack {
   background-color: #302822;
 }
@@ -375,6 +409,45 @@
 .message:lower-in-stack {
   background-color: rgb(62, 54, 48);
   border-color: rgba(248, 243, 232, 0.14);
+}
+
+/* 通知、事件、时钟、天气与快捷设置菜单卡片的悬浮和按下反馈。
+   默认主题给这些卡片的是 st-darken 4% / 9%，这里统一成主题的悬停色。
+   必须写在 :second-in-stack / :lower-in-stack 之后：同优先级时后写的生效。 */
+.message:hover,
+.quick-toggle-menu:hover,
+.events-button:hover,
+.world-clocks-button:hover,
+.weather-button:hover,
+.datemenu-today-button:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+  color: #F8F3E8;
+}
+.message:active,
+.quick-toggle-menu:active,
+.events-button:active,
+.world-clocks-button:active,
+.weather-button:active,
+.datemenu-today-button:active {
+  background-color: rgba(248, 243, 232, 0.14);
+  color: #F8F3E8;
+}
+.message:focus,
+.quick-toggle-menu:focus,
+.events-button:focus,
+.world-clocks-button:focus,
+.weather-button:focus,
+.datemenu-today-button:focus {
+  background-color: rgba(248, 243, 232, 0.1);
+  box-shadow: inset 0 0 0 2px #E2CCB0;
+}
+.message:insensitive,
+.quick-toggle-menu:insensitive,
+.events-button:insensitive,
+.world-clocks-button:insensitive,
+.weather-button:insensitive,
+.datemenu-today-button:insensitive {
+  color: rgb(160, 154, 145);
 }
 
 .message-list {
@@ -1329,9 +1402,38 @@ StEntry {
   color: #F8F3E8;
 }
 
-/* 裸 .button/.icon-button 兜底前景 */
+/* 裸 .button/.icon-button 兜底前景。
+   自带主题给 .button/.icon-button 写了 st-mix(#222226,#fafafb,12%) 底色，
+   给 .button.flat/.icon-button.flat（0-2-0）写了 #fafafb 底色，都不在本主题
+   的调色板里；:insensitive 的文字是 st-transparentize(#222226,0.6)。 */
 .button, .icon-button {
   color: #F8F3E8;
+  background-color: rgba(248, 243, 232, 0.06);
+}
+.button:hover, .button:focus, .icon-button:hover, .icon-button:focus {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+.button:active, .button:checked, .button:active:hover, .button:checked:hover, .icon-button:active, .icon-button:checked, .icon-button:active:hover, .icon-button:checked:hover {
+  background-color: rgba(248, 243, 232, 0.14);
+}
+.button:insensitive, .icon-button:insensitive {
+  color: rgb(160, 154, 145);
+  background-color: rgba(248, 243, 232, 0.03);
+}
+
+.button.flat, .icon-button.flat {
+  color: #F8F3E8;
+  background-color: transparent;
+}
+.button.flat:hover, .button.flat:focus, .icon-button.flat:hover, .icon-button.flat:focus {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+.button.flat:active, .button.flat:checked, .button.flat:active:hover, .button.flat:checked:hover, .icon-button.flat:active, .icon-button.flat:checked, .icon-button.flat:active:hover, .icon-button.flat:checked:hover {
+  background-color: rgba(248, 243, 232, 0.14);
+}
+.button.flat:insensitive, .icon-button.flat:insensitive {
+  color: rgb(160, 154, 145);
+  background-color: transparent;
 }
 
 /* 授权/注销/polkit 对话框警示文本（默认黄色系） */

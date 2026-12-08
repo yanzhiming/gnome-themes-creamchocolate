@@ -26,7 +26,7 @@
 
 1. 运行 `./install.sh`，将两套主题安装到 `${XDG_DATA_HOME:-$HOME/.local/share}/themes`。
 2. 启用 GNOME 扩展 **User Themes**。在 **GNOME 优化 → 外观** 中，把 **Shell** 和 **旧版应用程序** 设为 `Cream-Chocolate` 或 `Cream-Chocolate-Dark`。
-3. 运行 `systemctl --user daemon-reload` 和 `systemctl --user enable --now cream-chocolate.service`。此后切换 GNOME 的浅深色模式时，会在已选用的这两套 Shell 和 GTK 主题之间切换。
+3. 切换 GNOME 的浅深色模式时，会在已选用的这两套 Shell 和 GTK 主题之间同步切换。`install.sh` 已经安装并启用 `cream-chocolate.service`，不需要再手动执行 `systemctl`。
 4. 在 GNOME 扩展中启用 **Cream & Chocolate Grid**。应用抽屉和展开的文件夹会沿图标行列显示细格线，鼠标移入或移出图标时，整格高亮会淡入淡出。刚安装或更新扩展后，重新登录即可加载新版。如果装过其他绘制应用网格格线的扩展，应保持停用，避免重复绘制并覆盖配色。
 
 在 **GNOME 扩展 → Cream & Chocolate Grid → 设置** 中可调整格线延伸长度和颜色。默认延伸 8 像素，颜色跟随主题。两项可各自恢复默认值。
@@ -39,7 +39,7 @@ Fedora 的 GNOME 51 登录界面可以另外安装亮色奶油主题。运行 `s
 
 ### libadwaita 应用
 
-在 `${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0/gtk.css` 的普通规则之前加入下面一行。将路径换成实际安装目录。如果先前导入了单个主题的 `user-colors.css`，把那条导入替换掉。完全退出并重新打开应用一次，之后 GTK 4 会按应用当前的浅深色外观切换。
+`install.sh` 会把这条导入写进 `${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0/gtk.css`：文件不存在时直接创建，已存在时插到最前面（`@import` 必须位于文件最前面）。完全退出并重新打开应用一次，之后 GTK 4 会按应用当前的浅深色外观切换。
 
 ```css
 @import url("/home/用户名/.local/share/themes/Cream-Chocolate/gtk-4.0/adaptive.css");
