@@ -73,6 +73,20 @@ Fedora 的 GNOME 51 登录界面可以另外安装亮色奶油主题。运行 `s
 
 全局调色改 `src/_palette.scss`。单独调整某处时，在对应样式里重新映射到所需的配色参数。改完后运行 `./build.sh`（需要 Node.js 和 npm，首次运行会下载 Dart Sass），再运行 `./install.sh`。生成的样式位于 `themes/`；安装现成样式只需运行安装脚本。
 
+## 面板与菜单样式
+
+面板顶部贴合、圆角和阴影集中在 [`src/_shell.scss`](src/_shell.scss)：
+
+| 位置 | 选择器 | 作用 |
+| --- | --- | --- |
+| 常规面板菜单 | `.popup-menu-boxpointer.panel-menu` | `-boxpointer-gap: 0`、`-arrow-rise: 0`，菜单顶部贴住顶栏并去掉箭头 |
+| 快捷设置 | `.panel-menu > .popup-menu-boxpointer`、`.quick-settings` | 快捷设置的 `panel-menu` 类在外层 actor 上，需用子选择器让内部 BoxPointer 贴顶；内容顶部直角、底部 36px 圆角 |
+| 时钟通知菜单 | `.datemenu-popover` | 顶部直角、底部 30px 圆角 |
+| 通知横幅 | `.notification-banner` | 顶部贴住顶栏、顶部直角、底部 16px 圆角，无阴影 |
+| 通用菜单、输入法候选和托盘菜单 | `.popup-menu-content`、`.candidate-popup-content` | 顶部直角、去掉上边框和阴影，底部 20px 圆角 |
+
+St 对四个圆角分别长写的支持在不同版本上不一致，这里统一使用 `border-radius: 左上 右上 右下 左下` 的简写。修改后运行 `./build.sh` 和 `./install.sh` 重新生成并安装。
+
 ## 官方参考
 
 - GNOME Shell 用 St 读取 CSS。要查某个组件的类名，在 GNOME 中按 `Alt+F2`，输入 `lg`，用 Looking Glass 的检查器选中组件。还可以按版本查看 GNOME 的默认调色和组件样式。[St ThemeNode](https://gnome.pages.gitlab.gnome.org/gnome-shell/st/class.ThemeNode.html) · [Looking Glass](https://github.com/GNOME/gnome-shell/blob/main/docs/looking-glass.md) · [GNOME Shell 51.1 组件样式](https://github.com/GNOME/gnome-shell/tree/51.1/data/theme/gnome-shell-sass/widgets)
