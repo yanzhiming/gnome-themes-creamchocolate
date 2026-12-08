@@ -2,6 +2,26 @@
 
 为 GNOME Shell 51 制作的双配色主题。桌面、GTK 3、GTK 4 和 libadwaita 共用米黄、巧克力和淡选中色。普通按钮和未展开的应用文件夹在默认状态下为透明底，保留悬停、按下和键盘焦点反馈。
 
+## 截图
+
+### 应用抽屉
+
+| 亮色 | 深色 |
+| --- | --- |
+| ![亮色应用抽屉：细格线与整格悬停](screenshots/light-app-grid.png) | ![深色应用抽屉：细格线与整格悬停](screenshots/dark-app-grid.png) |
+
+### 桌面与快捷设置
+
+| 亮色 | 深色 |
+| --- | --- |
+| ![亮色桌面：计算器、设置与快捷设置](screenshots/light-desktop-quick-settings.png) | ![深色桌面：计算器、设置与快捷设置](screenshots/dark-desktop-quick-settings.png) |
+
+### 概览
+
+| 亮色 | 深色 |
+| --- | --- |
+| ![亮色概览：系统设置窗口与 Dash](screenshots/light-overview-settings.png) | ![深色概览：工作区与计算器窗口](screenshots/dark-overview.png) |
+
 ## 安装与切换
 
 1. 运行 `./install.sh`，将两套主题安装到 `${XDG_DATA_HOME:-$HOME/.local/share}/themes`。
