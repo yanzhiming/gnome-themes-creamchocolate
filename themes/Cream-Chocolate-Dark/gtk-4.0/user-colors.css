@@ -38,6 +38,40 @@
   --thumbnail-fg-color: #F8F3E8;
   --active-toggle-bg-color: rgb(105, 92, 79);
   --active-toggle-fg-color: #F8F3E8;
+  /* libadwaita 1.10 补齐：shade / 边框 / 滚动条 / 语义色 */
+  --shade-color: rgba(0, 0, 0, 0.28);
+  --headerbar-shade-color: rgba(0, 0, 0, 0.28);
+  --headerbar-darker-shade-color: rgba(0, 0, 0, 0.38);
+  --headerbar-border-color: #F8F3E8;
+  --sidebar-shade-color: rgba(0, 0, 0, 0.28);
+  --sidebar-border-color: #F8F3E8;
+  --secondary-sidebar-shade-color: rgba(0, 0, 0, 0.28);
+  --secondary-sidebar-border-color: #F8F3E8;
+  --card-shade-color: rgba(0, 0, 0, 0.28);
+  --popover-shade-color: rgba(0, 0, 0, 0.28);
+  --scrollbar-outline-color: rgba(12, 9, 7, 0.95);
+  --border-opacity: 14%;
+  --destructive-bg-color: #D08A7C;
+  --destructive-fg-color: #302822;
+  --destructive-color: #D99B8D;
+  --error-bg-color: #D08A7C;
+  --error-fg-color: #302822;
+  --error-color: #D99B8D;
+  --warning-bg-color: #D2A654;
+  --warning-fg-color: #302822;
+  --warning-color: #D2A654;
+  --success-bg-color: #84B48E;
+  --success-fg-color: #302822;
+  --success-color: #84B48E;
+}
+
+/* banner 与 scale slider 边框在默认主题里是元素级变量，:root 覆盖打不到 */
+banner {
+  --banner-color: rgb(138, 131, 123);
+}
+
+scale {
+  ---slider-border-color: rgba(248, 243, 232, 0.1);
 }
 
 /* 窗口、工具栏、侧栏与内容区 */
@@ -246,6 +280,352 @@ link, button.link {
   color: #E2CCB0;
 }
 
+/* 浮层与提示：OSD、tooltip、通知、拖放目标 */
+.osd {
+  background-color: rgba(48, 40, 34, 0.78);
+  border-color: rgba(248, 243, 232, 0.14);
+  color: #F8F3E8;
+}
+.osd button:not(.suggested-action):not(.destructive-action) {
+  color: #F8F3E8;
+}
+.osd button:not(.suggested-action):not(.destructive-action):hover {
+  background-color: rgba(248, 243, 232, 0.03);
+}
+.osd button:not(.suggested-action):not(.destructive-action):active {
+  background-color: rgba(248, 243, 232, 0.06);
+}
+
+tooltip {
+  background-color: rgba(48, 40, 34, 0.78);
+  border-color: transparent;
+  color: #F8F3E8;
+}
+
+.app-notification {
+  background-color: rgba(48, 40, 34, 0.78);
+  border-color: transparent;
+  color: #F8F3E8;
+}
+.app-notification button, .app-notification .close {
+  color: #F8F3E8;
+}
+.app-notification button:hover, .app-notification .close:hover {
+  background-color: rgba(248, 243, 232, 0.03);
+}
+.app-notification button:active, .app-notification .close:active {
+  background-color: rgba(248, 243, 232, 0.06);
+}
+
+entry:drop(active),
+list:drop(active),
+treeview.view:drop(active),
+flowbox flowboxchild:drop(active) {
+  background-color: rgba(226, 204, 176, 0.15);
+}
+
+/* infobar 四态：底色统一，图标/强调取语义色 */
+infobar > revealer > box {
+  background-color: rgb(54, 46, 40);
+  border-color: rgba(248, 243, 232, 0.14);
+  color: #F8F3E8;
+}
+
+infobar.info > revealer > box,
+infobar.question > revealer > box {
+  color: #E2CCB0;
+}
+
+infobar.warning > revealer > box {
+  color: #D2A654;
+}
+
+infobar.error > revealer > box {
+  color: #D99B8D;
+}
+
+infobar .close {
+  color: #F8F3E8;
+}
+
+/* 选择模式标题栏 */
+headerbar.selection-mode,
+.selection-mode headerbar,
+.titlebar.selection-mode {
+  background-color: rgb(105, 92, 79);
+  border-color: rgba(248, 243, 232, 0.25);
+  color: #F8F3E8;
+}
+headerbar.selection-mode button,
+.selection-mode headerbar button,
+.titlebar.selection-mode button {
+  color: #F8F3E8;
+}
+headerbar.selection-mode button:hover,
+.selection-mode headerbar button:hover,
+.titlebar.selection-mode button:hover {
+  background-color: rgb(112, 100, 87);
+}
+headerbar.selection-mode button:active, headerbar.selection-mode button:checked,
+.selection-mode headerbar button:active,
+.selection-mode headerbar button:checked,
+.titlebar.selection-mode button:active,
+.titlebar.selection-mode button:checked {
+  background-color: rgb(119, 107, 94);
+}
+headerbar.selection-mode button:disabled,
+.selection-mode headerbar button:disabled,
+.titlebar.selection-mode button:disabled {
+  color: rgb(105, 92, 79);
+}
+
+/* 进度、颜色与日历 */
+levelbar block.empty {
+  background-color: rgba(248, 243, 232, 0.2);
+}
+levelbar block.full, levelbar block.normal {
+  background-color: #E2CCB0;
+}
+levelbar block.high {
+  background-color: #84B48E;
+}
+levelbar block.low {
+  background-color: #D2A654;
+}
+
+colorswatch {
+  color: #F8F3E8;
+}
+colorswatch > overlay {
+  border-color: rgba(248, 243, 232, 0.14);
+}
+colorswatch:drop(active) > overlay {
+  border-color: #E2CCB0;
+}
+
+calendar {
+  background-color: rgb(54, 46, 40);
+  border-color: rgba(248, 243, 232, 0.14);
+  color: #F8F3E8;
+  /* GTK3 日历节点 */
+}
+calendar.header {
+  color: rgb(192, 186, 177);
+}
+calendar.highlight {
+  color: #E2CCB0;
+}
+calendar.button {
+  color: #F8F3E8;
+}
+calendar.button:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+calendar.button:selected {
+  background-color: rgb(105, 92, 79);
+  color: #F8F3E8;
+}
+calendar:selected {
+  background-color: rgb(105, 92, 79);
+  color: #F8F3E8;
+}
+calendar:indeterminate {
+  color: rgb(160, 154, 145);
+}
+calendar {
+  /* GTK4 日历节点 */
+}
+calendar > header {
+  color: rgb(192, 186, 177);
+}
+calendar > header > button {
+  color: #F8F3E8;
+}
+calendar > header > button:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+calendar > grid > label.day-number {
+  color: #F8F3E8;
+}
+calendar > grid > label.day-number:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+calendar > grid > label.day-number:selected {
+  background-color: rgb(105, 92, 79);
+  color: #F8F3E8;
+}
+calendar > grid > label.day-number.other-month {
+  color: rgb(160, 154, 145);
+}
+
+/* 列表/树视图状态 */
+.content-view {
+  background-color: rgb(54, 46, 40);
+  color: #F8F3E8;
+}
+
+treeview.view:hover,
+treeview.view row:hover,
+columnview row:hover,
+iconview:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+  color: #F8F3E8;
+}
+
+treeview.view:alternate,
+columnview row:alternate,
+iconview:alternate {
+  background-color: rgba(248, 243, 232, 0.03);
+}
+
+treeview.view:selected:hover,
+columnview row:selected:hover,
+iconview:selected:hover {
+  background-color: rgb(112, 100, 87);
+  color: #F8F3E8;
+}
+
+/* 折叠面板、栈切换与按钮列表 */
+expander-widget .title,
+expander > title {
+  color: rgb(192, 186, 177);
+}
+expander-widget .title:hover,
+expander > title:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+  color: #F8F3E8;
+}
+
+stackswitcher button:checked {
+  background-color: rgba(248, 243, 232, 0.14);
+  color: #F8F3E8;
+}
+stackswitcher button:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+
+modelbutton {
+  color: #F8F3E8;
+}
+modelbutton:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+  color: #F8F3E8;
+}
+modelbutton:active, modelbutton:checked, modelbutton:selected {
+  background-color: rgb(105, 92, 79);
+  color: #F8F3E8;
+}
+modelbutton:disabled {
+  color: rgb(160, 154, 145);
+}
+
+stacksidebar row:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+stacksidebar row:selected {
+  background-color: rgb(105, 92, 79);
+  color: #F8F3E8;
+}
+stacksidebar row:selected:hover {
+  background-color: rgb(112, 100, 87);
+}
+stacksidebar row:selected label {
+  color: #F8F3E8;
+}
+stacksidebar row:disabled {
+  color: rgb(160, 154, 145);
+}
+
+placessidebar row:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+placessidebar row:selected {
+  background-color: rgb(105, 92, 79);
+  color: #F8F3E8;
+}
+placessidebar row:selected:hover {
+  background-color: rgb(112, 100, 87);
+}
+placessidebar row:disabled {
+  color: rgb(160, 154, 145);
+}
+
+/* 快捷键窗口、emoji 候选、flowbox */
+shortcut {
+  color: #F8F3E8;
+}
+
+shortcuts-section {
+  background-color: rgb(54, 46, 40);
+  color: #F8F3E8;
+}
+
+shortcuts-group {
+  background-color: rgb(62, 54, 48);
+  border-color: rgba(248, 243, 232, 0.14);
+  color: #F8F3E8;
+}
+
+.accelerator {
+  color: rgb(192, 186, 177);
+}
+
+emoji-completion-row {
+  color: #F8F3E8;
+}
+emoji-completion-row:selected, emoji-completion-row:hover {
+  background-color: rgb(105, 92, 79);
+  color: #F8F3E8;
+}
+
+flowbox flowboxchild {
+  color: #F8F3E8;
+}
+flowbox flowboxchild:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+flowbox flowboxchild:selected {
+  background-color: rgb(105, 92, 79);
+  color: #F8F3E8;
+}
+
+/* 右键菜单与样式回退标签 */
+.context-menu,
+.menuitem {
+  background-color: rgb(54, 46, 40);
+  color: #F8F3E8;
+}
+.context-menu menuitem:hover, .context-menu:hover,
+.menuitem menuitem:hover,
+.menuitem:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+.context-menu menuitem:disabled, .context-menu:disabled,
+.menuitem menuitem:disabled,
+.menuitem:disabled {
+  color: rgb(160, 154, 145);
+}
+
+.gtkstyle-fallback {
+  color: #F8F3E8;
+}
+
+/* scale 各状态 */
+scale:disabled > trough {
+  background-color: rgba(248, 243, 232, 0.03);
+}
+
+scale:disabled > trough > highlight {
+  background-color: rgb(160, 154, 145);
+  border-color: transparent;
+}
+
+scale.fine-tune > trough > slider {
+  min-width: 14px;
+  min-height: 14px;
+  margin: -6px;
+}
+
 popover.background {
   background-color: transparent;
 }
@@ -309,4 +689,25 @@ button.suggested-action:focus:focus-visible {
 
 entry > text > placeholder {
   color: rgb(192, 186, 177);
+}
+
+/* libadwaita 的 OSD/通知层默认黑底白字：整条照抄默认主题的元素级选择器，
+   把 accent、滚动条描边与底色前景拉回奶油/巧克力调色板。 */
+.osd popover > arrow,
+popover.touch-selection > arrow,
+popover.magnifier > arrow,
+.osd popover > contents,
+popover.touch-selection > contents,
+popover.magnifier > contents,
+.app-notification,
+dialog-host > dialog.osd:not(progressbar):not(button):not(menubutton):not(splitbutton) sheet,
+.osd:not(progressbar):not(button):not(menubutton):not(splitbutton):not(inline-view-switcher) {
+  --accent-bg-color: rgb(105, 92, 79);
+  --accent-fg-color: #F8F3E8;
+  --scrollbar-outline-color: rgba(12, 9, 7, 0.5);
+  --standalone-color-oklab: Max(l, 0.85) a b;
+  color: #F8F3E8;
+  border: none;
+  background-color: rgba(48, 40, 34, 0.78);
+  background-clip: padding-box;
 }

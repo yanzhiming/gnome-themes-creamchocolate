@@ -24,6 +24,30 @@
 @define-color unfocused_borders #{p.$line};
 @define-color link_color #{p.$accent};
 
+/* Adwaita 定义、但此前未覆盖的命名色，全部拉回调色板。
+   语义命名色取正文（text）变体，按钮底色见 _gtk4-colors.scss。 */
+@define-color content_view_bg #{p.$card};
+@define-color text_view_bg #{p.$card};
+@define-color error_color #{p.$error-color};
+@define-color warning_color #{p.$warning-color};
+@define-color success_color #{p.$success-color};
+@define-color unfocused_insensitive_color #{p.$disabled};
+
+/* 窗口管理器装饰（GTK3 CSD 标题栏） */
+@define-color wm_bg_a #{p.$surface};
+@define-color wm_bg_b #{p.$surface};
+@define-color wm_border #{p.$line};
+@define-color wm_borders_edge #{p.$line};
+@define-color wm_button_active_color_a #{p.mix(p.$text, p.$surface, 14%)};
+@define-color wm_button_active_color_b #{p.mix(p.$text, p.$surface, 12%)};
+@define-color wm_button_active_color_c #{p.mix(p.$text, p.$surface, 11%)};
+@define-color wm_button_hover_color_a #{p.mix(p.$text, p.$surface, 8%)};
+@define-color wm_button_hover_color_b #{p.mix(p.$text, p.$surface, 10%)};
+@define-color wm_highlight #{p.$accent};
+@define-color wm_shadow #{p.$line};
+@define-color wm_title #{p.$text};
+@define-color wm_unfocused_title #{p.$secondary};
+
 @include gtk-controls.colors;
 
 /* GTK 3 的键盘焦点样式 */

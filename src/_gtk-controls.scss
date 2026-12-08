@@ -161,4 +161,216 @@
   scrollbar slider { background-color: p.$track; }
   scrollbar slider:hover { background-color: p.$secondary; }
   link, button.link { color: p.$accent; }
+
+  /* 浮层与提示：OSD、tooltip、通知、拖放目标 */
+  .osd {
+    background-color: p.$osd-bg;
+    border-color: p.$line;
+    color: p.$osd-fg;
+
+    button:not(.suggested-action):not(.destructive-action) { color: p.$osd-fg; }
+    button:not(.suggested-action):not(.destructive-action):hover { background-color: p.$tint; }
+    button:not(.suggested-action):not(.destructive-action):active { background-color: p.$control; }
+  }
+
+  tooltip {
+    background-color: p.$osd-bg;
+    border-color: transparent;
+    color: p.$osd-fg;
+  }
+
+  .app-notification {
+    background-color: p.$osd-bg;
+    border-color: transparent;
+    color: p.$osd-fg;
+
+    button, .close { color: p.$osd-fg; }
+    button:hover, .close:hover { background-color: p.$tint; }
+    button:active, .close:active { background-color: p.$control; }
+  }
+
+  entry:drop(active),
+  list:drop(active),
+  treeview.view:drop(active),
+  flowbox flowboxchild:drop(active) {
+    background-color: p.$drop-bg;
+  }
+
+  /* infobar 四态：底色统一，图标/强调取语义色 */
+  infobar > revealer > box {
+    background-color: p.$card;
+    border-color: p.$line;
+    color: p.$text;
+  }
+
+  infobar.info > revealer > box,
+  infobar.question > revealer > box { color: p.$accent; }
+
+  infobar.warning > revealer > box { color: p.$warning-color; }
+  infobar.error > revealer > box { color: p.$error-color; }
+
+  infobar .close { color: p.$text; }
+
+  /* 选择模式标题栏 */
+  headerbar.selection-mode,
+  .selection-mode headerbar,
+  .titlebar.selection-mode {
+    background-color: p.$selection;
+    border-color: p.$selection-line;
+    color: p.$on-selection;
+
+    button {
+      color: p.$on-selection;
+      &:hover { background-color: p.$selection-hover; }
+      &:active, &:checked { background-color: p.$selection-pressed; }
+      &:disabled { color: p.$selection; }
+    }
+  }
+
+  /* 进度、颜色与日历 */
+  levelbar {
+    block.empty { background-color: p.$track; }
+    block.full, block.normal { background-color: p.$accent; }
+    block.high { background-color: p.$success; }
+    block.low { background-color: p.$warning; }
+  }
+
+  colorswatch {
+    color: p.$text;
+    > overlay { border-color: p.$line; }
+    &:drop(active) > overlay { border-color: p.$accent; }
+  }
+
+  calendar {
+    background-color: p.$card;
+    border-color: p.$line;
+    color: p.$text;
+
+    /* GTK3 日历节点 */
+    &.header { color: p.$secondary; }
+    &.highlight { color: p.$accent; }
+    &.button {
+      color: p.$text;
+      &:hover { background-color: p.$hover; }
+      &:selected { background-color: p.$selection; color: p.$on-selection; }
+    }
+    &:selected { background-color: p.$selection; color: p.$on-selection; }
+    &:indeterminate { color: p.$disabled; }
+
+    /* GTK4 日历节点 */
+    > header {
+      color: p.$secondary;
+      > button {
+        color: p.$text;
+        &:hover { background-color: p.$hover; }
+      }
+    }
+    > grid > label.day-number {
+      color: p.$text;
+      &:hover { background-color: p.$hover; }
+      &:selected { background-color: p.$selection; color: p.$on-selection; }
+      &.other-month { color: p.$disabled; }
+    }
+  }
+
+  /* 列表/树视图状态 */
+  .content-view { background-color: p.$card; color: p.$text; }
+
+  treeview.view:hover,
+  treeview.view row:hover,
+  columnview row:hover,
+  iconview:hover {
+    background-color: p.$hover;
+    color: p.$text;
+  }
+
+  treeview.view:alternate,
+  columnview row:alternate,
+  iconview:alternate {
+    background-color: p.$tint;
+  }
+
+  treeview.view:selected:hover,
+  columnview row:selected:hover,
+  iconview:selected:hover {
+    background-color: p.$selection-hover;
+    color: p.$on-selection;
+  }
+
+  /* 折叠面板、栈切换与按钮列表 */
+  expander-widget .title,
+  expander > title {
+    color: p.$secondary;
+    &:hover { background-color: p.$hover; color: p.$text; }
+  }
+
+  stackswitcher button {
+    &:checked { background-color: p.$pressed; color: p.$text; }
+    &:hover { background-color: p.$hover; }
+  }
+
+  modelbutton {
+    color: p.$text;
+    &:hover { background-color: p.$hover; color: p.$text; }
+    &:active, &:checked, &:selected { background-color: p.$selection; color: p.$on-selection; }
+    &:disabled { color: p.$disabled; }
+  }
+
+  stacksidebar row {
+    &:hover { background-color: p.$hover; }
+    &:selected {
+      background-color: p.$selection;
+      color: p.$on-selection;
+      &:hover { background-color: p.$selection-hover; }
+      label { color: p.$on-selection; }
+    }
+    &:disabled { color: p.$disabled; }
+  }
+
+  placessidebar row {
+    &:hover { background-color: p.$hover; }
+    &:selected {
+      background-color: p.$selection;
+      color: p.$on-selection;
+      &:hover { background-color: p.$selection-hover; }
+    }
+    &:disabled { color: p.$disabled; }
+  }
+
+  /* 快捷键窗口、emoji 候选、flowbox */
+  shortcut { color: p.$text; }
+  shortcuts-section { background-color: p.$card; color: p.$text; }
+  shortcuts-group { background-color: p.$inset; border-color: p.$line; color: p.$text; }
+  .accelerator { color: p.$secondary; }
+
+  emoji-completion-row {
+    color: p.$text;
+    &:selected, &:hover { background-color: p.$selection; color: p.$on-selection; }
+  }
+
+  flowbox flowboxchild {
+    color: p.$text;
+    &:hover { background-color: p.$hover; }
+    &:selected { background-color: p.$selection; color: p.$on-selection; }
+  }
+
+  /* 右键菜单与样式回退标签 */
+  .context-menu,
+  .menuitem {
+    background-color: p.$card;
+    color: p.$text;
+
+    menuitem:hover, &:hover { background-color: p.$hover; }
+    menuitem:disabled, &:disabled { color: p.$disabled; }
+  }
+
+  .gtkstyle-fallback { color: p.$text; }
+
+  /* scale 各状态 */
+  scale:disabled > trough { background-color: p.$tint; }
+  scale:disabled > trough > highlight {
+    background-color: p.$disabled;
+    border-color: transparent;
+  }
+  scale.fine-tune > trough > slider { min-width: 14px; min-height: 14px; margin: -6px; }
 }

@@ -39,3 +39,38 @@ $pressed: color.change($text, $alpha: .14);
 $line: color.change($text, $alpha: .14);
 $track: color.change($text, $alpha: .20);
 $grid-line: color.change($text, $alpha: .085);
+
+// 语义色：按调色板柔化、保留色相。bg 供按钮/横幅底色（-fg 为其上文字），
+// -color 供正文/图标文字。对比度经 WCAG 校验，fg-on-bg 与 -color-on-bg 均 ≥ 4.5:1。
+$error: if(sass($is-dark): #D08A7C; else: #A8453B);
+$error-fg: if(sass($is-dark): $chocolate; else: $cream);
+$error-color: if(sass($is-dark): #D99B8D; else: $error);
+$warning: if(sass($is-dark): #D2A654; else: #8A6419);
+$warning-fg: if(sass($is-dark): $chocolate; else: $cream);
+$warning-color: if(sass($is-dark): $warning; else: #7F5D12);
+$success: if(sass($is-dark): #84B48E; else: #4B7A52);
+$success-fg: if(sass($is-dark): $chocolate; else: $cream);
+$success-color: if(sass($is-dark): $success; else: #437048);
+
+// libadwaita shade 系列与零散补充
+$shade: if(sass($is-dark): color.change(#000000, $alpha: .28); else: color.change($chocolate, $alpha: .07));
+$shade-strong: if(sass($is-dark): color.change(#000000, $alpha: .38); else: color.change($chocolate, $alpha: .12));
+$border-opacity: 14%;
+$scrollbar-outline: if(sass($is-dark): color.change(#0C0907, $alpha: .95); else: $cream);
+$banner: mix($text, $surface, 45%);
+$slider-border: color.change($text, $alpha: .10);
+
+// OSD（音量条、通知浮层等覆盖层）
+$osd-bg: color.change($chocolate, $alpha: .78);
+$osd-fg: $cream;
+$osd-accent-bg: $selection;
+$osd-accent-fg: $on-selection;
+$osd-scrollbar-outline: color.change(#0C0907, $alpha: .5);
+
+// 截图遮罩与选区描边：暗色背景即 $chocolate，必须改用更深的固定色才可见
+$scrim-32: if(sass($is-dark): color.change(#0C0907, $alpha: .45); else: color.change($chocolate, $alpha: .32));
+$scrim-52: if(sass($is-dark): color.change(#0C0907, $alpha: .62); else: color.change($chocolate, $alpha: .52));
+$scrim-68: if(sass($is-dark): color.change(#0C0907, $alpha: .78); else: color.change($chocolate, $alpha: .68));
+$selection-edge: if(sass($is-dark): $cream; else: $chocolate);
+
+$drop-bg: color.change($accent, $alpha: .15);

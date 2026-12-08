@@ -43,7 +43,38 @@
   --thumbnail-fg-color: #{p.$text};
   --active-toggle-bg-color: #{p.$selection};
   --active-toggle-fg-color: #{p.$on-selection};
+
+  /* libadwaita 1.10 补齐：shade / 边框 / 滚动条 / 语义色 */
+  --shade-color: #{p.$shade};
+  --headerbar-shade-color: #{p.$shade};
+  --headerbar-darker-shade-color: #{p.$shade-strong};
+  --headerbar-border-color: #{p.$text};
+  --sidebar-shade-color: #{p.$shade};
+  --sidebar-border-color: #{p.$text};
+  --secondary-sidebar-shade-color: #{p.$shade};
+  --secondary-sidebar-border-color: #{p.$text};
+  --card-shade-color: #{p.$shade};
+  --popover-shade-color: #{p.$shade};
+  --scrollbar-outline-color: #{p.$scrollbar-outline};
+  --border-opacity: #{p.$border-opacity};
+
+  --destructive-bg-color: #{p.$error};
+  --destructive-fg-color: #{p.$error-fg};
+  --destructive-color: #{p.$error-color};
+  --error-bg-color: #{p.$error};
+  --error-fg-color: #{p.$error-fg};
+  --error-color: #{p.$error-color};
+  --warning-bg-color: #{p.$warning};
+  --warning-fg-color: #{p.$warning-fg};
+  --warning-color: #{p.$warning-color};
+  --success-bg-color: #{p.$success};
+  --success-fg-color: #{p.$success-fg};
+  --success-color: #{p.$success-color};
 }
+
+/* banner 与 scale slider 边框在默认主题里是元素级变量，:root 覆盖打不到 */
+banner { --banner-color: #{p.$banner}; }
+scale { ---slider-border-color: #{p.$slider-border}; }
 
 @include gtk-controls.colors;
 
@@ -93,3 +124,24 @@ stacksidebar row:focus:focus-visible {
 button.suggested-action:focus:focus-visible { outline-color: p.$on-selection; }
 
 entry > text > placeholder { color: p.$secondary; }
+
+/* libadwaita 的 OSD/通知层默认黑底白字：整条照抄默认主题的元素级选择器，
+   把 accent、滚动条描边与底色前景拉回奶油/巧克力调色板。 */
+.osd popover > arrow,
+popover.touch-selection > arrow,
+popover.magnifier > arrow,
+.osd popover > contents,
+popover.touch-selection > contents,
+popover.magnifier > contents,
+.app-notification,
+dialog-host > dialog.osd:not(progressbar):not(button):not(menubutton):not(splitbutton) sheet,
+.osd:not(progressbar):not(button):not(menubutton):not(splitbutton):not(inline-view-switcher) {
+  --accent-bg-color: #{p.$osd-accent-bg};
+  --accent-fg-color: #{p.$osd-accent-fg};
+  --scrollbar-outline-color: #{p.$osd-scrollbar-outline};
+  --standalone-color-oklab: Max(l, 0.85) a b;
+  color: #{p.$osd-fg};
+  border: none;
+  background-color: #{p.$osd-bg};
+  background-clip: padding-box;
+}

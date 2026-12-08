@@ -20,6 +20,28 @@
 @define-color borders rgba(48, 40, 34, 0.14);
 @define-color unfocused_borders rgba(48, 40, 34, 0.14);
 @define-color link_color rgb(89, 78, 67);
+/* Adwaita 定义、但此前未覆盖的命名色，全部拉回调色板。
+   语义命名色取正文（text）变体，按钮底色见 _gtk4-colors.scss。 */
+@define-color content_view_bg rgb(246, 241, 230);
+@define-color text_view_bg rgb(246, 241, 230);
+@define-color error_color #A8453B;
+@define-color warning_color #7F5D12;
+@define-color success_color #437048;
+@define-color unfocused_insensitive_color rgb(136, 129, 121);
+/* 窗口管理器装饰（GTK3 CSD 标题栏） */
+@define-color wm_bg_a #F8F3E8;
+@define-color wm_bg_b #F8F3E8;
+@define-color wm_border rgba(48, 40, 34, 0.14);
+@define-color wm_borders_edge rgba(48, 40, 34, 0.14);
+@define-color wm_button_active_color_a rgb(220, 215, 204);
+@define-color wm_button_active_color_b rgb(224, 219, 208);
+@define-color wm_button_active_color_c rgb(226, 221, 210);
+@define-color wm_button_hover_color_a rgb(232, 227, 216);
+@define-color wm_button_hover_color_b rgb(228, 223, 212);
+@define-color wm_highlight rgb(89, 78, 67);
+@define-color wm_shadow rgba(48, 40, 34, 0.14);
+@define-color wm_title #302822;
+@define-color wm_unfocused_title rgb(104, 97, 89);
 /* 窗口、工具栏、侧栏与内容区 */
 .background {
   background-color: #F8F3E8;
@@ -224,6 +246,352 @@ scrollbar slider:hover {
 
 link, button.link {
   color: rgb(89, 78, 67);
+}
+
+/* 浮层与提示：OSD、tooltip、通知、拖放目标 */
+.osd {
+  background-color: rgba(48, 40, 34, 0.78);
+  border-color: rgba(48, 40, 34, 0.14);
+  color: #F8F3E8;
+}
+.osd button:not(.suggested-action):not(.destructive-action) {
+  color: #F8F3E8;
+}
+.osd button:not(.suggested-action):not(.destructive-action):hover {
+  background-color: rgba(48, 40, 34, 0.03);
+}
+.osd button:not(.suggested-action):not(.destructive-action):active {
+  background-color: rgba(48, 40, 34, 0.06);
+}
+
+tooltip {
+  background-color: rgba(48, 40, 34, 0.78);
+  border-color: transparent;
+  color: #F8F3E8;
+}
+
+.app-notification {
+  background-color: rgba(48, 40, 34, 0.78);
+  border-color: transparent;
+  color: #F8F3E8;
+}
+.app-notification button, .app-notification .close {
+  color: #F8F3E8;
+}
+.app-notification button:hover, .app-notification .close:hover {
+  background-color: rgba(48, 40, 34, 0.03);
+}
+.app-notification button:active, .app-notification .close:active {
+  background-color: rgba(48, 40, 34, 0.06);
+}
+
+entry:drop(active),
+list:drop(active),
+treeview.view:drop(active),
+flowbox flowboxchild:drop(active) {
+  background-color: rgba(89, 78, 67, 0.15);
+}
+
+/* infobar 四态：底色统一，图标/强调取语义色 */
+infobar > revealer > box {
+  background-color: rgb(246, 241, 230);
+  border-color: rgba(48, 40, 34, 0.14);
+  color: #302822;
+}
+
+infobar.info > revealer > box,
+infobar.question > revealer > box {
+  color: rgb(89, 78, 67);
+}
+
+infobar.warning > revealer > box {
+  color: #7F5D12;
+}
+
+infobar.error > revealer > box {
+  color: #A8453B;
+}
+
+infobar .close {
+  color: #302822;
+}
+
+/* 选择模式标题栏 */
+headerbar.selection-mode,
+.selection-mode headerbar,
+.titlebar.selection-mode {
+  background-color: #E2CCB0;
+  border-color: rgba(48, 40, 34, 0.25);
+  color: #302822;
+}
+headerbar.selection-mode button,
+.selection-mode headerbar button,
+.titlebar.selection-mode button {
+  color: #302822;
+}
+headerbar.selection-mode button:hover,
+.selection-mode headerbar button:hover,
+.titlebar.selection-mode button:hover {
+  background-color: rgb(217, 196, 169);
+}
+headerbar.selection-mode button:active, headerbar.selection-mode button:checked,
+.selection-mode headerbar button:active,
+.selection-mode headerbar button:checked,
+.titlebar.selection-mode button:active,
+.titlebar.selection-mode button:checked {
+  background-color: rgb(208, 188, 162);
+}
+headerbar.selection-mode button:disabled,
+.selection-mode headerbar button:disabled,
+.titlebar.selection-mode button:disabled {
+  color: #E2CCB0;
+}
+
+/* 进度、颜色与日历 */
+levelbar block.empty {
+  background-color: rgba(48, 40, 34, 0.2);
+}
+levelbar block.full, levelbar block.normal {
+  background-color: rgb(89, 78, 67);
+}
+levelbar block.high {
+  background-color: #4B7A52;
+}
+levelbar block.low {
+  background-color: #8A6419;
+}
+
+colorswatch {
+  color: #302822;
+}
+colorswatch > overlay {
+  border-color: rgba(48, 40, 34, 0.14);
+}
+colorswatch:drop(active) > overlay {
+  border-color: rgb(89, 78, 67);
+}
+
+calendar {
+  background-color: rgb(246, 241, 230);
+  border-color: rgba(48, 40, 34, 0.14);
+  color: #302822;
+  /* GTK3 日历节点 */
+}
+calendar.header {
+  color: rgb(104, 97, 89);
+}
+calendar.highlight {
+  color: rgb(89, 78, 67);
+}
+calendar.button {
+  color: #302822;
+}
+calendar.button:hover {
+  background-color: rgba(48, 40, 34, 0.1);
+}
+calendar.button:selected {
+  background-color: #E2CCB0;
+  color: #302822;
+}
+calendar:selected {
+  background-color: #E2CCB0;
+  color: #302822;
+}
+calendar:indeterminate {
+  color: rgb(136, 129, 121);
+}
+calendar {
+  /* GTK4 日历节点 */
+}
+calendar > header {
+  color: rgb(104, 97, 89);
+}
+calendar > header > button {
+  color: #302822;
+}
+calendar > header > button:hover {
+  background-color: rgba(48, 40, 34, 0.1);
+}
+calendar > grid > label.day-number {
+  color: #302822;
+}
+calendar > grid > label.day-number:hover {
+  background-color: rgba(48, 40, 34, 0.1);
+}
+calendar > grid > label.day-number:selected {
+  background-color: #E2CCB0;
+  color: #302822;
+}
+calendar > grid > label.day-number.other-month {
+  color: rgb(136, 129, 121);
+}
+
+/* 列表/树视图状态 */
+.content-view {
+  background-color: rgb(246, 241, 230);
+  color: #302822;
+}
+
+treeview.view:hover,
+treeview.view row:hover,
+columnview row:hover,
+iconview:hover {
+  background-color: rgba(48, 40, 34, 0.1);
+  color: #302822;
+}
+
+treeview.view:alternate,
+columnview row:alternate,
+iconview:alternate {
+  background-color: rgba(48, 40, 34, 0.03);
+}
+
+treeview.view:selected:hover,
+columnview row:selected:hover,
+iconview:selected:hover {
+  background-color: rgb(217, 196, 169);
+  color: #302822;
+}
+
+/* 折叠面板、栈切换与按钮列表 */
+expander-widget .title,
+expander > title {
+  color: rgb(104, 97, 89);
+}
+expander-widget .title:hover,
+expander > title:hover {
+  background-color: rgba(48, 40, 34, 0.1);
+  color: #302822;
+}
+
+stackswitcher button:checked {
+  background-color: rgba(48, 40, 34, 0.14);
+  color: #302822;
+}
+stackswitcher button:hover {
+  background-color: rgba(48, 40, 34, 0.1);
+}
+
+modelbutton {
+  color: #302822;
+}
+modelbutton:hover {
+  background-color: rgba(48, 40, 34, 0.1);
+  color: #302822;
+}
+modelbutton:active, modelbutton:checked, modelbutton:selected {
+  background-color: #E2CCB0;
+  color: #302822;
+}
+modelbutton:disabled {
+  color: rgb(136, 129, 121);
+}
+
+stacksidebar row:hover {
+  background-color: rgba(48, 40, 34, 0.1);
+}
+stacksidebar row:selected {
+  background-color: #E2CCB0;
+  color: #302822;
+}
+stacksidebar row:selected:hover {
+  background-color: rgb(217, 196, 169);
+}
+stacksidebar row:selected label {
+  color: #302822;
+}
+stacksidebar row:disabled {
+  color: rgb(136, 129, 121);
+}
+
+placessidebar row:hover {
+  background-color: rgba(48, 40, 34, 0.1);
+}
+placessidebar row:selected {
+  background-color: #E2CCB0;
+  color: #302822;
+}
+placessidebar row:selected:hover {
+  background-color: rgb(217, 196, 169);
+}
+placessidebar row:disabled {
+  color: rgb(136, 129, 121);
+}
+
+/* 快捷键窗口、emoji 候选、flowbox */
+shortcut {
+  color: #302822;
+}
+
+shortcuts-section {
+  background-color: rgb(246, 241, 230);
+  color: #302822;
+}
+
+shortcuts-group {
+  background-color: rgb(238, 233, 222);
+  border-color: rgba(48, 40, 34, 0.14);
+  color: #302822;
+}
+
+.accelerator {
+  color: rgb(104, 97, 89);
+}
+
+emoji-completion-row {
+  color: #302822;
+}
+emoji-completion-row:selected, emoji-completion-row:hover {
+  background-color: #E2CCB0;
+  color: #302822;
+}
+
+flowbox flowboxchild {
+  color: #302822;
+}
+flowbox flowboxchild:hover {
+  background-color: rgba(48, 40, 34, 0.1);
+}
+flowbox flowboxchild:selected {
+  background-color: #E2CCB0;
+  color: #302822;
+}
+
+/* 右键菜单与样式回退标签 */
+.context-menu,
+.menuitem {
+  background-color: rgb(246, 241, 230);
+  color: #302822;
+}
+.context-menu menuitem:hover, .context-menu:hover,
+.menuitem menuitem:hover,
+.menuitem:hover {
+  background-color: rgba(48, 40, 34, 0.1);
+}
+.context-menu menuitem:disabled, .context-menu:disabled,
+.menuitem menuitem:disabled,
+.menuitem:disabled {
+  color: rgb(136, 129, 121);
+}
+
+.gtkstyle-fallback {
+  color: #302822;
+}
+
+/* scale 各状态 */
+scale:disabled > trough {
+  background-color: rgba(48, 40, 34, 0.03);
+}
+
+scale:disabled > trough > highlight {
+  background-color: rgb(136, 129, 121);
+  border-color: transparent;
+}
+
+scale.fine-tune > trough > slider {
+  min-width: 14px;
+  min-height: 14px;
+  margin: -6px;
 }
 
 /* GTK 3 的键盘焦点样式 */

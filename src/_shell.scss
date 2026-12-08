@@ -492,26 +492,26 @@
 
 .screenshot-ui-area-indicator-shade,
 .screenshot-ui-screen-selector:hover {
-  background-color: color.change(p.$chocolate, $alpha: .32);
+  background-color: p.$scrim-32;
 }
 
 .screenshot-ui-area-selector .screenshot-ui-area-indicator-shade,
 .screenshot-ui-screen-selector {
-  background-color: color.change(p.$chocolate, $alpha: .52);
+  background-color: p.$scrim-52;
 }
 
 .screenshot-ui-screen-selector {
-  &:active { background-color: color.change(p.$chocolate, $alpha: .68); }
+  &:active { background-color: p.$scrim-68; }
   &:checked {
     background-color: transparent;
     border-color: p.$highlight;
-    box-shadow: inset 0 0 0 1px p.$chocolate;
+    box-shadow: inset 0 0 0 1px p.$selection-edge;
   }
 }
 
 .screenshot-ui-area-selector .screenshot-ui-area-indicator-selection {
   border-color: p.$highlight;
-  box-shadow: inset 0 0 0 1px p.$chocolate;
+  box-shadow: inset 0 0 0 1px p.$selection-edge;
 }
 
 .screenshot-ui-area-selector-handle { background-color: p.$highlight; }
@@ -532,4 +532,540 @@
       color: p.$on-selection;
     }
   }
+}
+
+/* ================================================================== *
+ * 补齐覆盖（色彩适配方案步骤 5）
+ * -st-accent-color/-st-accent-fg-color 在 St 里是系统值，主题 CSS 无法
+ * 重新声明，只能按默认主题原规则逐条照抄覆盖。以下逗号选择器列表与
+ * gnome-shell 默认主题一一对应；默认带 !important 的我们同样带
+ * !important；纯 st-mix(...,5%) 淡染规则不动。
+ * ================================================================== */
+
+/* 焦点环（默认 st-transparentize(-st-accent-color,.2) !important） */
+.icon-button:focus,
+.login-dialog-button.next-button:focus,
+.login-dialog-button.a11y-button:focus,
+.login-dialog-button.cancel-button:focus,
+.login-dialog-button.switch-user-button:focus,
+.login-dialog-button.login-dialog-auth-menu-button:focus,
+.login-dialog-button.login-dialog-session-list-button:focus,
+.screenshot-ui-show-pointer-button:focus,
+.message .message-header .message-expand-button:focus,
+.message .message-header .message-close-button:focus,
+.message-notification-group .message-collapse-button:focus,
+.calendar .calendar-month-header .pager-button:focus,
+.button:focus {
+  box-shadow: inset 0 0 0 2px p.$accent !important;
+}
+
+.calendar .calendar-day-heading:focus,
+.calendar .calendar-day:focus,
+.calendar .calendar-month-header .calendar-month-label:focus,
+.icon-button.flat:focus,
+.flat.login-dialog-button.next-button:focus,
+.flat.login-dialog-button.a11y-button:focus,
+.flat.login-dialog-button.cancel-button:focus,
+.flat.login-dialog-button.switch-user-button:focus,
+.flat.login-dialog-button.login-dialog-auth-menu-button:focus,
+.flat.login-dialog-button.login-dialog-session-list-button:focus,
+.flat.screenshot-ui-show-pointer-button:focus,
+.message .message-header .flat.message-expand-button:focus,
+.message .message-header .flat.message-close-button:focus,
+.message-notification-group .flat.message-collapse-button:focus,
+.calendar .calendar-month-header .pager-button:focus,
+.button.flat:focus {
+  box-shadow: inset 0 0 0 2px p.$accent !important;
+}
+
+.quick-toggle-menu:focus,
+.message:focus,
+.events-button:focus,
+.world-clocks-button:focus,
+.weather-button:focus,
+.calendar:focus,
+.datemenu-today-button:focus,
+StEntry:focus,
+.notification-button:focus,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:focus,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:focus,
+.switcher-list .item-box:focus,
+.quick-toggle-has-menu .quick-toggle-menu-button:focus,
+.quick-slider .slider-bin:focus,
+.list-search-result:focus,
+.search-provider-icon:focus,
+#dash .dash-item-container .show-apps:focus .overview-icon,
+#dash .dash-item-container .overview-tile:focus .overview-icon,
+#dash .dash-item-container .grid-search-result:focus .overview-icon,
+.overview-tile:focus,
+.grid-search-result:focus,
+.app-folder:focus,
+.app-folder-dialog .overview-tile:focus,
+.app-folder-dialog .grid-search-result:focus,
+.screenshot-ui-type-button:focus {
+  box-shadow: inset 0 0 0 2px p.$accent !important;
+}
+
+/* LookingGlass 是常驻深色工具窗，环与前景用浅色端 */
+.lg-dialog StEntry:focus,
+#LookingGlassDialog .notebook-tab:focus,
+#LookingGlassDebugFlags .lg-debug-flag-button:focus,
+#LookingGlassPropertyInspector .lg-obj-inspector-close-button:focus,
+#LookingGlassPropertyInspector .lg-obj-inspector-button:focus,
+#LookingGlassDialog > #Toolbar .lg-toolbar-button:focus {
+  color: p.$cream;
+  box-shadow: inset 0 0 0 2px p.$highlight !important;
+}
+
+/* 选中/默认按钮的实色强调 */
+.keyboard-brightness-level .button:checked,
+.quick-toggle:checked,
+.calendar .calendar-day.calendar-today,
+.icon-button.default,
+.default.login-dialog-button.next-button,
+.default.login-dialog-button.a11y-button,
+.default.login-dialog-button.cancel-button,
+.default.login-dialog-button.switch-user-button,
+.default.login-dialog-button.login-dialog-auth-menu-button,
+.default.login-dialog-button.login-dialog-session-list-button,
+.default.screenshot-ui-show-pointer-button,
+.message .message-header .default.message-expand-button,
+.message .message-header .default.message-close-button,
+.message-notification-group .default.message-collapse-button,
+.calendar .calendar-month-header .default.pager-button,
+.button.default {
+  color: p.$on-selection;
+  background-color: p.$selection;
+}
+
+.keyboard-brightness-level .button:focus:checked,
+.quick-toggle:focus:checked,
+.calendar .calendar-day.calendar-today:focus,
+.icon-button.default:focus,
+.default.login-dialog-button.next-button:focus,
+.default.login-dialog-button.a11y-button:focus,
+.default.login-dialog-button.cancel-button:focus,
+.default.login-dialog-button.switch-user-button:focus,
+.default.login-dialog-button.login-dialog-auth-menu-button:focus,
+.default.login-dialog-button.login-dialog-session-list-button:focus,
+.default.screenshot-ui-show-pointer-button:focus,
+.message .message-header .default.message-expand-button:focus,
+.message .message-header .default.message-close-button:focus,
+.message-notification-group .default.message-collapse-button:focus,
+.calendar .calendar-month-header .default.pager-button:focus,
+.button.default:focus,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:focus {
+  color: p.$on-selection;
+  background-color: p.$selection;
+  box-shadow: inset 0 0 0 2px p.$on-selection !important;
+}
+
+.keyboard-brightness-level .button:hover:checked,
+.quick-toggle:hover:checked,
+.calendar .calendar-day.calendar-today:hover,
+.icon-button.default:hover,
+.default.login-dialog-button.next-button:hover,
+.default.login-dialog-button.a11y-button:hover,
+.default.login-dialog-button.cancel-button:hover,
+.default.login-dialog-button.switch-user-button:hover,
+.default.login-dialog-button.login-dialog-auth-menu-button:hover,
+.default.login-dialog-button.login-dialog-session-list-button:hover,
+.default.screenshot-ui-show-pointer-button:hover,
+.message .message-header .default.message-expand-button:hover,
+.message .message-header .default.message-close-button:hover,
+.message-notification-group .default.message-collapse-button:hover,
+.calendar .calendar-month-header .default.pager-button:hover,
+.button.default:hover {
+  color: p.$on-selection;
+  background-color: p.$selection-hover;
+}
+
+.keyboard-brightness-level .button:insensitive:checked,
+.quick-toggle:insensitive:checked,
+.calendar .calendar-day.calendar-today:insensitive,
+.icon-button.default:insensitive,
+.default.login-dialog-button.next-button:insensitive,
+.default.login-dialog-button.a11y-button:insensitive,
+.default.login-dialog-button.cancel-button:insensitive,
+.default.login-dialog-button.switch-user-button:insensitive,
+.default.login-dialog-button.login-dialog-auth-menu-button:insensitive,
+.default.login-dialog-button.login-dialog-session-list-button:insensitive,
+.default.screenshot-ui-show-pointer-button:insensitive,
+.message .message-header .default.message-expand-button:insensitive,
+.message .message-header .default.message-close-button:insensitive,
+.message-notification-group .default.message-collapse-button:insensitive,
+.calendar .calendar-month-header .default.pager-button:insensitive,
+.button.default:insensitive {
+  color: color.change(p.$on-selection, $alpha: .4);
+  background-color: p.$selection;
+}
+
+.keyboard-brightness-level .button:active:checked,
+.quick-toggle:active:checked,
+.calendar .calendar-day.calendar-today:active,
+.icon-button.default:active,
+.default.login-dialog-button.next-button:active,
+.default.login-dialog-button.a11y-button:active,
+.default.login-dialog-button.cancel-button:active,
+.default.login-dialog-button.switch-user-button:active,
+.default.login-dialog-button.login-dialog-auth-menu-button:active,
+.default.login-dialog-button.login-dialog-session-list-button:active,
+.default.screenshot-ui-show-pointer-button:active,
+.message .message-header .default.message-expand-button:active,
+.message .message-header .default.message-close-button:active,
+.message-notification-group .default.message-collapse-button:active,
+.calendar .calendar-month-header .default.pager-button:active,
+.button.default:active,
+.keyboard-brightness-level .button:active:hover:checked,
+.quick-toggle:active:hover:checked,
+.calendar .calendar-day.calendar-today:active:hover,
+.icon-button.default:active:hover,
+.default.login-dialog-button.next-button:active:hover,
+.default.login-dialog-button.a11y-button:active:hover,
+.default.login-dialog-button.cancel-button:active:hover,
+.default.login-dialog-button.switch-user-button:active:hover,
+.default.login-dialog-button.login-dialog-auth-menu-button:active:hover,
+.default.login-dialog-button.login-dialog-session-list-button:active:hover,
+.default.screenshot-ui-show-pointer-button:active:hover,
+.message .message-header .default.message-expand-button:active:hover,
+.message .message-header .default.message-close-button:active:hover,
+.message-notification-group .default.message-collapse-button:active:hover,
+.calendar .calendar-month-header .default.pager-button:active:hover,
+.button.default:active:hover {
+  color: p.$on-selection;
+  background-color: p.$selection-pressed;
+}
+
+/* 链接色 */
+.shell-link { color: p.$accent; }
+.shell-link:hover { color: p.$selection; }
+.lg-dialog .shell-link { color: p.$highlight; }
+.lg-dialog .shell-link:hover { color: p.$cream; }
+.lg-dialog .shell-link:active { color: p.$highlight; }
+
+/* 复选框 */
+.check-box StIcon { border-color: color.change(p.$text, $alpha: .15); }
+.check-box:hover StIcon { border-color: color.change(p.$text, $alpha: .2); }
+.check-box:active StIcon { border-color: color.change(p.$text, $alpha: .3); }
+.check-box:focus StBin {
+  background-color: color.change(p.$text, $alpha: .01);
+  box-shadow: inset 0 0 0 2px color.change(p.$accent, $alpha: .35);
+}
+.check-box:checked StIcon {
+  background-color: p.$selection;
+  color: p.$on-selection;
+  border-color: transparent;
+}
+.check-box:checked:hover StIcon {
+  background-color: p.$selection-hover;
+  color: p.$on-selection;
+}
+.check-box:checked:active StIcon {
+  background-color: p.$selection-pressed;
+  color: p.$on-selection;
+}
+
+/* 滑块 overdrive 段（默认红色） */
+.slider { -barlevel-overdrive-color: p.$error; }
+
+/* 输入框选中块（默认 accent@30% 蓝） */
+.unlock-dialog .login-dialog-prompt-entry,
+.login-dialog .login-dialog-prompt-entry,
+.app-folder-dialog .folder-name-container .folder-name-entry,
+.search-entry,
+.lg-dialog StEntry,
+StEntry {
+  selection-background-color: p.$selection;
+  selected-color: p.$on-selection;
+}
+
+/* 拖放高亮 */
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:drop,
+.switcher-list .item-box:drop,
+.list-search-result:drop,
+.search-provider-icon:drop,
+.overview-tile:drop,
+.grid-search-result:drop,
+.app-folder:drop,
+.app-folder-dialog .overview-tile:drop,
+.app-folder-dialog .grid-search-result:drop {
+  background-color: p.$drop-bg;
+  box-shadow: inset 0 0 0 2px p.$accent;
+}
+
+/* 窗口平铺/循环选择/放大镜/截图等屏幕 overlay */
+.cycler-highlight { border: 5px solid p.$accent; }
+.magnifier-zoom-region { border: 2px solid p.$accent; }
+.select-area-rubberband {
+  background-color: color.change(p.$highlight, $alpha: .3);
+  border: 1px solid p.$highlight;
+}
+.tile-preview {
+  background-color: color.change(p.$selection, $alpha: .5);
+  border: 1px solid p.$selection;
+}
+.ripple-pointer-location {
+  background-color: color.change(p.$highlight, $alpha: .35);
+  box-shadow: 0 0 2px 2px p.$highlight;
+}
+.pie-timer {
+  -pie-border-color: p.$accent;
+  -pie-background-color: color.change(p.$highlight, $alpha: .4);
+}
+
+/* 屏幕键盘与 emoji 面板（OSD 浮层，恒定深底） */
+.keyboard-key {
+  color: p.$cream;
+  background-color: p.mix(p.$cream, p.$chocolate, 18%);
+  &:hover { background-color: p.mix(p.$cream, p.$chocolate, 15%); }
+  &:active { background-color: p.mix(p.$cream, p.$chocolate, 11%); }
+  &:checked { background-color: p.mix(p.$cream, p.$chocolate, 14%); }
+  &:focus { color: p.$cream; }
+  &.default-key {
+    color: p.$cream;
+    background-color: p.mix(p.$cream, p.$chocolate, 12%);
+    &:hover { background-color: p.mix(p.$cream, p.$chocolate, 9%); }
+    &:active { background-color: p.mix(p.$cream, p.$chocolate, 6%); }
+  }
+  &.default-key:latched { background-color: p.$selection; }
+}
+.emoji-panel .keyboard-key:latched {
+  border-color: p.$selection-hover;
+  background-color: p.$selection;
+}
+
+/* 输入法候选词条（OSD 浮层，恒定深底） */
+.word-suggestions {
+  color: p.$cream;
+  StButton {
+    &:hover { background-color: color.change(p.$cream, $alpha: .12); color: p.$cream; }
+    &:active { background-color: color.change(p.$cream, $alpha: .16); color: p.$cream; }
+    &:focus { color: p.$cream; }
+  }
+}
+.word-suggestions StButton:focus {
+  box-shadow: inset 0 0 0 2px p.$highlight !important;
+}
+
+/* Alt+Tab 切换器与窗口动画（默认是 #2e2e33 灰） */
+.switcher-list .item-box {
+  &:hover { background-color: p.$control; color: p.$text; }
+  &:highlighted, &:checked {
+    background-color: p.$control;
+    color: p.$text;
+    box-shadow: inset 0 0 0 2px p.$accent;
+  }
+  &:highlighted:hover, &:checked:hover { background-color: p.$hover; }
+  &:highlighted:active, &:checked:active { background-color: p.$pressed; }
+  &:insensitive { color: p.$disabled; background-color: p.$tint; }
+}
+.workspace-animation { background-color: p.$surface; }
+
+/* 通知里的媒体播放控制 */
+.message-media-control {
+  color: p.$text;
+  border-color: transparent;
+  &:hover { background-color: p.$control; color: p.$text; }
+  &:active { background-color: p.$hover; color: p.$text; }
+  &:insensitive { color: p.$disabled; }
+}
+
+/* 系统托盘“后台应用”项里的按钮 */
+.background-app-item .icon-button,
+.background-app-item .login-dialog-button.next-button,
+.background-app-item .login-dialog-button.a11y-button,
+.background-app-item .login-dialog-button.cancel-button,
+.background-app-item .login-dialog-button.switch-user-button,
+.background-app-item .login-dialog-button.login-dialog-auth-menu-button,
+.background-app-item .login-dialog-button.login-dialog-session-list-button,
+.background-app-item .calendar .calendar-month-header .pager-button,
+.calendar .calendar-month-header .background-app-item .pager-button,
+.background-app-item .message-notification-group .message-collapse-button,
+.message-notification-group .background-app-item .message-collapse-button,
+.background-app-item .message .message-header .message-expand-button,
+.message .message-header .background-app-item .message-expand-button,
+.background-app-item .message .message-header .message-close-button,
+.message .message-header .background-app-item .message-close-button,
+.background-app-item .screenshot-ui-show-pointer-button {
+  background-color: p.$control;
+  &:hover { background-color: p.$hover; }
+  &:active { background-color: p.$pressed; }
+}
+.background-app-item.popup-inactive-menu-item { color: p.$text; }
+
+/* 裸 .button/.icon-button 兜底前景 */
+.button, .icon-button { color: p.$text; }
+
+/* 授权/注销/polkit 对话框警示文本（默认黄色系） */
+.prompt-dialog .prompt-dialog-error-label {
+  color: p.$warning-color;
+  background-color: color.change(p.$warning, $alpha: .1);
+}
+.prompt-dialog .prompt-dialog-info-label {
+  color: p.$text;
+  background-color: color.change(p.$text, $alpha: .1);
+}
+.end-session-dialog .end-session-dialog-battery-warning,
+.end-session-dialog .dialog-list-title {
+  color: p.$warning-color;
+  background-color: color.change(p.$warning, $alpha: .1);
+}
+.polkit-dialog-user-layout .polkit-dialog-user-root-label { color: p.$warning-color; }
+
+/* LookingGlass 调试开关 */
+#LookingGlassDebugFlags .lg-debug-flag-button .toggle-switch:checked {
+  background: p.$selection;
+  color: p.$on-selection;
+}
+#LookingGlassDebugFlags .lg-debug-flag-button .toggle-switch:checked:hover {
+  background-color: p.$selection-hover;
+  color: p.$on-selection;
+}
+
+/* ================================================================== *
+ * 锁屏 / 登录对话框：只覆盖浮层控件，不给 #lockDialogGroup 铺底色，
+ * 保留壁纸。锁屏恒定深底，文字统一用 cream 端。
+ * ================================================================== */
+
+.unlock-dialog .button,
+.unlock-dialog .icon-button,
+.unlock-dialog .login-dialog-button.next-button,
+.unlock-dialog .login-dialog-button.a11y-button,
+.unlock-dialog .login-dialog-button.cancel-button,
+.unlock-dialog .login-dialog-button.switch-user-button,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button,
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button,
+.unlock-dialog .login-button,
+.unlock-dialog .web-login-prompt-button,
+.unlock-dialog .login-dialog-auth-list-item,
+.unlock-dialog .login-dialog-auth-list-title,
+.unlock-dialog .calendar .calendar-month-header .pager-button,
+.calendar .calendar-month-header .unlock-dialog .pager-button,
+.unlock-dialog .message-notification-group .message-collapse-button,
+.message-notification-group .unlock-dialog .message-collapse-button,
+.unlock-dialog .message .message-header .message-expand-button,
+.message .message-header .unlock-dialog .message-expand-button,
+.unlock-dialog .message .message-header .message-close-button,
+.message .message-header .unlock-dialog .message-close-button,
+.unlock-dialog .screenshot-ui-show-pointer-button,
+.unlock-dialog-notifications-container .message StButton,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source StButton,
+.parental-controls-shield .parental-controls-shield-button {
+  color: p.$cream;
+  background-color: color.change(p.$cream, $alpha: .1);
+
+  &:hover { color: p.$cream; background-color: color.change(p.$cream, $alpha: .13); }
+  &:focus { color: p.$cream; }
+  &:active { color: p.$cream; background-color: color.change(p.$cream, $alpha: .16); }
+  &:active:hover { background-color: color.change(p.$cream, $alpha: .19); }
+  &:checked { color: p.$chocolate; background-color: color.change(p.$cream, $alpha: .85); }
+  &:checked:hover { background-color: color.change(p.$cream, $alpha: .8); }
+  &:checked:active { background-color: color.change(p.$cream, $alpha: .75); }
+  &:insensitive {
+    color: color.change(p.$cream, $alpha: .4);
+    background-color: color.change(p.$cream, $alpha: .1);
+  }
+}
+
+.unlock-dialog .button:focus,
+.unlock-dialog .icon-button:focus,
+.unlock-dialog .login-dialog-button.next-button:focus,
+.unlock-dialog .login-dialog-button.a11y-button:focus,
+.unlock-dialog .login-dialog-button.cancel-button:focus,
+.unlock-dialog .login-dialog-button.switch-user-button:focus,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:focus,
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:focus,
+.unlock-dialog .login-button:focus,
+.unlock-dialog .web-login-prompt-button:focus,
+.unlock-dialog .login-dialog-auth-list-item:focus,
+.unlock-dialog .login-dialog-auth-list-title:focus,
+.unlock-dialog .calendar .calendar-month-header .pager-button:focus,
+.calendar .calendar-month-header .unlock-dialog .pager-button:focus,
+.unlock-dialog .message-notification-group .message-collapse-button:focus,
+.message-notification-group .unlock-dialog .message-collapse-button:focus,
+.unlock-dialog .message .message-header .message-expand-button:focus,
+.message .message-header .unlock-dialog .message-expand-button:focus,
+.unlock-dialog .message .message-header .message-close-button:focus,
+.message .message-header .unlock-dialog .message-close-button:focus,
+.unlock-dialog .screenshot-ui-show-pointer-button:focus,
+.unlock-dialog-notifications-container .message StButton:focus,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source StButton:focus,
+.parental-controls-shield .parental-controls-shield-button:focus {
+  box-shadow: inset 0 0 0 2px color.change(p.$cream, $alpha: .5) !important;
+}
+
+/* 登录界面按钮的焦点（默认在深底上描蓝） */
+.login-dialog-button.next-button:focus,
+.login-dialog-button.a11y-button:focus,
+.login-dialog-button.cancel-button:focus,
+.login-dialog-button.switch-user-button:focus,
+.login-dialog-button.login-dialog-auth-menu-button:focus,
+.login-dialog-button.login-dialog-session-list-button:focus,
+.login-dialog-not-listed-button:focus,
+.login-dialog .login-dialog-auth-list-title:selected,
+.login-dialog .login-dialog-auth-list-title:focus,
+.login-dialog .login-dialog-auth-list-item:selected,
+.login-dialog .login-dialog-auth-list-item:focus,
+.login-dialog .login-button:selected,
+.login-dialog .login-button:focus,
+.login-dialog .web-login-prompt-button:selected,
+.login-dialog .web-login-prompt-button:focus,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus {
+  color: p.$cream;
+  box-shadow: inset 0 0 0 2px color.change(p.$cream, $alpha: .5) !important;
+}
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:logged-in .user-icon {
+  border-color: p.$highlight;
+}
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:logged-in .user-icon StIcon {
+  background-color: color.change(p.$highlight, $alpha: .3);
+}
+
+/* 密码输入框 */
+.unlock-dialog .login-dialog-prompt-entry {
+  background-color: color.change(p.$cream, $alpha: .1);
+  color: color.change(p.$cream, $alpha: .7);
+
+  &:hover { background-color: color.change(p.$cream, $alpha: .13); color: p.$cream; }
+  &:focus {
+    color: p.$cream;
+    box-shadow: inset 0 0 0 2px color.change(p.$cream, $alpha: .5) !important;
+  }
+  &:insensitive {
+    background-color: color.change(p.$cream, $alpha: .1);
+    color: color.change(p.$cream, $alpha: .5);
+  }
+  StLabel.hint-text { color: color.change(p.$cream, $alpha: .7); }
+}
+
+/* 时钟、用户头像与通知堆叠 */
+.unlock-dialog-clock { color: p.$cream; }
+
+.login-dialog .user-widget .user-widget-label,
+.unlock-dialog .user-widget .user-widget-label { color: p.$cream; }
+
+.login-dialog .user-widget .user-icon,
+.unlock-dialog .user-widget .user-icon {
+  background-color: color.change(p.$cream, $alpha: .13);
+  color: p.$cream;
+}
+
+.unlock-dialog-notifications-container .message,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source {
+  background-color: color.change(p.$cream, $alpha: .1);
+  color: p.$cream;
+
+  &.critical { background-color: color.change(p.$cream, $alpha: .2); }
+  &:active { background-color: color.change(p.$cream, $alpha: .1); }
+  .message-header { color: p.$cream; }
+}
+.unlock-dialog-notifications-container .message StButton,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source StButton {
+  background-color: transparent;
+  &:insensitive { background-color: transparent; }
+}
+#unlockDialogNotifications > .vhandle:active,
+#unlockDialogNotifications > .hhandle:active {
+  background-color: color.change(p.$cream, $alpha: .5);
 }
