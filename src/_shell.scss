@@ -161,6 +161,25 @@
   border-color: p.$line;
 }
 
+/* 面板菜单贴住顶栏，顶部改为直角 */
+.popup-menu-boxpointer.panel-menu {
+  -boxpointer-gap: 0px;
+  -arrow-rise: 0px;
+}
+
+.quick-settings,
+.datemenu-popover {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top-width: 0;
+}
+
+.notification-banner {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
 .popup-sub-menu {
   background-color: p.$inset;
   color: p.$text;
