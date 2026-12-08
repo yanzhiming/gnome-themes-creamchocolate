@@ -230,24 +230,30 @@
 .candidate-popup-content {
   background-color: #302822;
   border-color: rgba(248, 243, 232, 0.14);
+}
+
+/* 顶栏面板菜单：贴住顶栏并去掉顶部圆角、上边框和阴影 */
+.popup-menu-boxpointer.panel-menu .popup-menu-content,
+.panel-menu > .popup-menu-boxpointer .popup-menu-content {
   border-radius: 0 0 20px 20px;
   border-top-width: 0;
   box-shadow: none;
 }
 
-/* 面板菜单贴住顶栏，顶部改为直角 */
 .popup-menu-boxpointer.panel-menu,
 .panel-menu > .popup-menu-boxpointer {
   -boxpointer-gap: 0px;
   -arrow-rise: 0px;
 }
 
-.quick-settings {
+.popup-menu-boxpointer.panel-menu .quick-settings,
+.panel-menu > .popup-menu-boxpointer .quick-settings {
   border-radius: 0 0 36px 36px;
   border-top-width: 0;
 }
 
-.datemenu-popover {
+.popup-menu-boxpointer.panel-menu .datemenu-popover,
+.panel-menu > .popup-menu-boxpointer .datemenu-popover {
   border-radius: 0 0 30px 30px;
   border-top-width: 0;
 }

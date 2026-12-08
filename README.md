@@ -79,11 +79,12 @@ Fedora 的 GNOME 51 登录界面可以另外安装亮色奶油主题。运行 `s
 
 | 位置 | 选择器 | 作用 |
 | --- | --- | --- |
-| 常规面板菜单 | `.popup-menu-boxpointer.panel-menu` | `-boxpointer-gap: 0`、`-arrow-rise: 0`，菜单顶部贴住顶栏并去掉箭头 |
-| 快捷设置 | `.panel-menu > .popup-menu-boxpointer`、`.quick-settings` | 快捷设置的 `panel-menu` 类在外层 actor 上，需用子选择器让内部 BoxPointer 贴顶；内容顶部直角、底部 36px 圆角 |
-| 时钟通知菜单 | `.datemenu-popover` | 顶部直角、底部 30px 圆角 |
+| 顶栏面板菜单 | `.popup-menu-boxpointer.panel-menu`、`.panel-menu > .popup-menu-boxpointer` | `-boxpointer-gap: 0`、`-arrow-rise: 0`，菜单顶部贴住顶栏并去掉箭头 |
+| 顶栏面板菜单内容 | `.popup-menu-boxpointer.panel-menu .popup-menu-content`、`.panel-menu > .popup-menu-boxpointer .popup-menu-content` | 顶部直角、去掉上边框和阴影；常规面板菜单底部 20px 圆角 |
+| 快捷设置 | `.panel-menu > .popup-menu-boxpointer .quick-settings` | 顶部直角、底部 36px 圆角 |
+| 时钟通知菜单 | `.popup-menu-boxpointer.panel-menu .datemenu-popover` | 顶部直角、底部 30px 圆角 |
 | 通知横幅 | `.notification-banner` | 顶部贴住顶栏、顶部直角、底部 16px 圆角，无阴影 |
-| 通用菜单、输入法候选和托盘菜单 | `.popup-menu-content`、`.candidate-popup-content` | 顶部直角、去掉上边框和阴影，底部 20px 圆角 |
+| 浮动菜单（输入法候选、应用右键菜单） | `.popup-menu-content`、`.candidate-popup-content` | 不套用贴顶规则，保留默认圆角、边框和阴影，只覆盖配色 |
 
 St 对四个圆角分别长写的支持在不同版本上不一致，这里统一使用 `border-radius: 左上 右上 右下 左下` 的简写。修改后运行 `./build.sh` 和 `./install.sh` 重新生成并安装。
 
