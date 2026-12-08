@@ -230,6 +230,9 @@
 .candidate-popup-content {
   background-color: #F8F3E8;
   border-color: rgba(48, 40, 34, 0.14);
+  border-radius: 0 0 20px 20px;
+  border-top-width: 0;
+  box-shadow: none;
 }
 
 /* 面板菜单贴住顶栏，顶部改为直角 */
@@ -252,6 +255,7 @@
 .notification-banner {
   margin-top: 0;
   border-radius: 0 0 16px 16px;
+  box-shadow: none;
 }
 
 .popup-sub-menu {
