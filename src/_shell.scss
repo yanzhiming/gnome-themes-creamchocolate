@@ -162,22 +162,25 @@
 }
 
 /* 面板菜单贴住顶栏，顶部改为直角 */
-.popup-menu-boxpointer.panel-menu {
+.popup-menu-boxpointer.panel-menu,
+.panel-menu > .popup-menu-boxpointer {
   -boxpointer-gap: 0px;
   -arrow-rise: 0px;
 }
 
-.quick-settings,
+.quick-settings {
+  border-radius: 0 0 36px 36px;
+  border-top-width: 0;
+}
+
 .datemenu-popover {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+  border-radius: 0 0 30px 30px;
   border-top-width: 0;
 }
 
 .notification-banner {
   margin-top: 0;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+  border-radius: 0 0 16px 16px;
 }
 
 .popup-sub-menu {
