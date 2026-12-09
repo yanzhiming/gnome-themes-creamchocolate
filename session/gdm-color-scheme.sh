@@ -1,16 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: Apache-2.0
-# GDM 有自己的 dconf 配置，不会自动读取登录用户的明暗设置。
-# 该脚本在登录界面启动时读取最近一次桌面写入的状态，再同步给 GDM。
+# 登录界面固定深色：GDM 有自己的 dconf 配置，这里在登录界面启动时把它设为深色，
+# 让 GTK 部件和深色 Shell 样式保持一致。
 set -eu
 
-state=/var/lib/cream-chocolate/color-scheme
-[ -r "$state" ] || exit 0
-IFS= read -r scheme < "$state" || exit 0
-
-case "$scheme" in
-  default|prefer-dark|prefer-light) ;;
-  *) exit 0 ;;
-esac
-
-exec gsettings set org.gnome.desktop.interface color-scheme "$scheme"
+exec gsettings set org.gnome.desktop.interface color-scheme prefer-dark

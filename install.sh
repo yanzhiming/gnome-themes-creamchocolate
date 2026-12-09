@@ -211,10 +211,8 @@ if (( INSTALL_GDM )); then
   elif [[ ! -f /usr/share/gnome-shell/gnome-shell-theme.gresource ]]; then
     printf '未找到 GNOME Shell 主题资源，跳过 GDM 登录主题。\n' >&2
   else
-    color_scheme="$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null || printf "'default'")"
-    color_scheme="${color_scheme//\'/}"
-    printf '\n安装 GDM 登录主题（需要管理员权限）…\n'
-    if ! sudo "$PROJECT_DIR/install-gdm.sh" --color-scheme "$color_scheme"; then
+    printf '\n安装 GDM 登录主题（固定深色，需要管理员权限）…\n'
+    if ! sudo "$PROJECT_DIR/install-gdm.sh"; then
       printf 'GDM 登录主题未安装；可稍后运行 sudo ./install-gdm.sh。\n' >&2
     fi
   fi

@@ -120,7 +120,7 @@ gnome-extensions enable retray@yanzhiming.com
 ### GDM 登录界面
 
 - `./install.sh` 默认安装登录主题，也可以单独运行 `sudo ./install-gdm.sh`
-- 同时安装浅色和深色样式，跟随最近一次桌面的明暗设置：切换深浅色后，下次进入登录界面时生效
+- 登录界面固定为深色，不跟随桌面的明暗设置
 - 高对比度模式保持系统样式
 - 需要 `gresource`（glib2 工具）或 `python3-gi` 读取系统样式
 - 恢复系统样式：`sudo ./uninstall-gdm.sh`；GNOME Shell 更新后重跑安装脚本，按新版系统样式重新生成
@@ -210,9 +210,9 @@ ptyxis --import-palette Cream-Chocolate.palette
 | [`src/_gtk4-colors.scss`](src/_gtk4-colors.scss) | GTK 4 与 libadwaita 的 CSS 变量、`window.csd` 阴影 |
 | [`src/_palette.scss`](src/_palette.scss) | 基色与派生色 |
 | [`wallpapers/`](wallpapers/) | 两组壁纸（柔和、细线）的浅色与深色版本，2160×1440 |
-| [`session/`](session/) | 浅深色切换服务、GDM 明暗同步与 Qt 主题配置 |
+| [`session/`](session/) | 浅深色切换服务、GDM 深色设置与 Qt 主题配置 |
 | `build.sh` · `install.sh` · `uninstall.sh` | 生成样式，管理用户级主题、样式导入、Qt 配置、切换服务、Flatpak 授权与 GDM 安装 |
-| `install-gdm.sh` · `uninstall-gdm.sh` | 安装与卸载 GDM 登录主题（浅色与深色） |
+| `install-gdm.sh` · `uninstall-gdm.sh` | 安装与卸载 GDM 登录主题（固定深色） |
 
 ### 实现要点
 
@@ -223,10 +223,9 @@ ptyxis --import-palette Cream-Chocolate.palette
 - libadwaita 应用不读主题目录里的 GTK 4 样式，生效链路是 `~/.config/gtk-4.0/gtk.css` → `adaptive.css` → `user-colors.css`；GTK 的 `@import` 必须位于文件最前面。
 - GTK 3 不支持 `prefers-color-scheme`，深色由 [`session/theme-mode.mjs`](session/theme-mode.mjs) 和 `cream-chocolate.service` 切换 `gtk-theme-name` 实现。
 - Window List 的覆盖样式放在 Cream & Chocolate Grid 扩展的 `stylesheet-light.css` / `stylesheet-dark.css`（手写维护，配色取自主题调色板）：扩展样式表会压过主题样式，写在主题里不生效。该扩展会把自己排到扩展表末尾，保证样式表最后加载。
-- GDM 使用独立的 dconf 配置，不会自动读取登录用户的设置：
-  - `theme-mode.mjs` 把当前明暗写入 `/var/lib/cream-chocolate/color-scheme`
-  - GDM 启动脚本在登录界面出现时读取它并设置 GDM 的 `color-scheme`
-  - 浅色和深色资源分别映射到两份 Shell 样式
+- 登录界面固定深色，不跟随桌面明暗：
+  - GDM 使用独立的 dconf 配置，启动脚本在登录界面出现时把它的 `color-scheme` 设为 `prefer-dark`
+  - 浅色与深色资源都映射到同一份深色 Shell 样式
 - Shell 主题只在登录时读取，改动后需要注销重登；Shell 侧只能核对生成的 CSS，无法截图取色。
 
 ### 已知问题

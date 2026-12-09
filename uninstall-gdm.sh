@@ -23,4 +23,4 @@ rmdir --ignore-fail-on-non-empty "$state_dir" 2>/dev/null || true
 rmdir --ignore-fail-on-non-empty "${overlay_dir%/*}" 2>/dev/null || true
 rmdir --ignore-fail-on-non-empty "${drop_in%/*}" 2>/dev/null || true
 
-printf '已卸载 GDM 登录主题与明暗同步，下次打开登录界面时恢复系统样式。\n'
+printf '已卸载 GDM 登录主题，下次打开登录界面时恢复系统样式。\n'
