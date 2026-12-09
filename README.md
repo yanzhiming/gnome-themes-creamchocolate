@@ -8,19 +8,19 @@
 
 | 亮色 | 深色 |
 | --- | --- |
-| ![亮色应用抽屉：细格线与整格悬停](screenshots/light-app-grid.png) | ![深色应用抽屉：细格线与整格悬停](screenshots/dark-app-grid.png) |
+| ![亮色应用抽屉：细格线](screenshots/light-app-grid.png) | ![深色应用抽屉：细格线](screenshots/dark-app-grid.png) |
 
 ### 桌面与快捷设置
 
 | 亮色 | 深色 |
 | --- | --- |
-| ![亮色桌面：计算器、设置与快捷设置](screenshots/light-desktop-quick-settings.png) | ![深色桌面：计算器、设置与快捷设置](screenshots/dark-desktop-quick-settings.png) |
+| ![亮色桌面与快捷设置](screenshots/light-desktop-quick-settings.png) | ![深色桌面与快捷设置](screenshots/dark-desktop-quick-settings.png) |
 
 ### 概览
 
 | 亮色 | 深色 |
 | --- | --- |
-| ![亮色概览：系统设置窗口与 Dash](screenshots/light-overview-settings.png) | ![深色概览：工作区与计算器窗口](screenshots/dark-overview.png) |
+| ![亮色概览：文件与计算器窗口](screenshots/light-overview-settings.png) | ![深色概览：文本编辑器与文件窗口](screenshots/dark-overview.png) |
 
 ## 安装与切换
 
