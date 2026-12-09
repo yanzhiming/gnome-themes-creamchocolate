@@ -76,6 +76,16 @@
 banner { --banner-color: #{p.$banner}; }
 scale { ---slider-border-color: #{p.$slider-border}; }
 
+/* libadwaita _window.scss:5-9 的 window.csd 阴影是三层，最后一层
+   `0 0 0 1px RGB(0 0 0 / 5%)` 正好是窗口外沿那 1 个像素的硬边环；
+   加上 spread（2px / 5px）让边界处就是满 alpha 起步。实测 2x 下最内那
+   1 个设备像素是 #75736e（≈53% 黑），亮色浅底窗上就是一条明显的黑线
+   （暗色深底所以看不出来）。box-shadow: none 时线消失，已确认是它。
+   改成单层、无 spread、大模糊：边界处 alpha 只有峰值的一半左右，台阶消失。 */
+window.csd {
+  box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.18);
+}
+
 @include gtk-controls.colors($libadwaita: true);
 
 popover.background { background-color: transparent; }

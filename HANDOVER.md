@@ -152,6 +152,84 @@ Shell 侧 18 条原生泄漏（dash `.overview-icon` 各状态的 `color`、`.gr
 
 要生成色板时可直接取主题的值：浅色 `$surface=#F8F3E8` / `$text=#302822` / `$card=#F6F1E6`；深色 `$surface=#302822` / `$text=#F8F3E8` / `$card=#362E28`。ANSI 16 色用户选定「保留 GNOME 默认色相，只调明度饱和度」。
 
+### 5. 浅色下 switch 圆点太深（本轮修完）
+
+用户报「亮色的时候，设置里的 switch 圆点颜色太深，很突兀；暗色模式就很好」。
+
+原因：`_gtk-controls.scss` 里 `switch > slider` 用的是 `p.$text`，而 `$text` 是**随变体对调**的 —— 深色下是奶油 `#F8F3E8`（好看），浅色下就变成巧克力 `#302822`，压在几乎全白的轨道（`rgba(48,40,34,.06)` → `#ece7dc`）上对比过强。
+
+libadwaita 自己的做法是 `$slider_color: color-mix(in srgb, white 80%, var(--view-bg-color))`（`_colors.scss:288`），**不随明暗对调**，永远是浅色圆点。照这个公式在 SCSS 里预先算成实色（GTK 3 不认 `color-mix`），新增两个调色板变量：
+
+- `$knob` = 深 `$cream` / 浅 `mix(#FFFFFF, $card, 80%)` = `#FDFCFA`
+- `$knob-disabled` = 深 `$disabled` / 浅 `mix($text, $knob, 30%)` = `#C0BCB9`
+
+改掉的规则：`switch > slider`、`switch:hover > slider`、`switch:checked > slider`、`switch:checked:hover > slider`、`switch:backdrop > slider`、`switch:backdrop:checked > slider`（后两条在 `@if not $libadwaita` 里）、`switch:disabled > slider`、`switch:backdrop:disabled > slider`。
+
+**顺带发现并修掉的一个连带问题**：只改启用态的话，GTK 3 的禁用态圆点（`$disabled` = `#888179`）会**比启用态的白圆点还深、还显眼**，深浅关系就反了 —— GTK 3 没有 `filter: Opacity`，禁用态必须给实色，所以另加了 `$knob-disabled`。深色保持 `$disabled` 不变。
+
+实测（`adwswitch.py` libadwaita 路径 / `swfull.py` GTK 3 路径）：
+
+| 状态 | 改前圆点 | 改后圆点 |
+| --- | --- | --- |
+| libadwaita 关 / 开 / 悬浮 | `#302822` | `#fdfcfa` |
+| libadwaita 禁用 | `#948d85` | `#fbf7f1`（libadwaita 用 opacity 滤镜压我们给的颜色） |
+| GTK 3 关 / 开 / 悬浮 / backdrop | `#302822` | `#fdfcfa` |
+| GTK 3 禁用 | `#888179` | `#c0bcb9` |
+| GTK 3 深色全部状态 | — | **未变**（启用 `#f8f3e8`、禁用 `#a09a91`） |
+
+轨道颜色全部未变（浅 `#ece7dc`/`#e4dfd4`/`#e2ccb0`/`#d9c4a9`/`#f2ede2`，深 `#3c342e`/`#443c36`/`#695c4f`/`#706457`/`#362e28`）。
+
+### 6. 亮色下 libadwaita 窗口顶边/底边 1px 黑线（本轮修完）
+
+用户报「明亮模式下 libadwaita 窗口上下还是有条黑色的线，暗色模式下只是看不清」。
+
+**定位过程**（前面几轮凡是「黑线」，先别猜，按这个顺序排除）：
+
+1. 我们的 CSS —— `themes/` + `src/` 全量搜不到线色；`user-colors.css` 里 9 条 `box-shadow` 全在 button / entry / notebook tab / spinbutton / row 上，`window` 和 `.background` 一条没有。
+2. libadwaita 的 `window.csd { outline: 1px solid $window_outline_color }` —— 实测边缘是 `#f8f4e9`（白 7% 叠奶油），**正常**。
+3. `--headerbar-shade-color` / `--headerbar-border-color` —— `rgba(48,40,34,.07)` / `#302822`×14%，浅棕，排除。
+4. **决定性实验**：`window.csd { box-shadow: none }` → 线消失。**确认是阴影画的。**
+
+**根因**：libadwaita `_window.scss:5-9` 的三层阴影：
+
+```
+0 0 0 1px RGB(0 0 0 / 5%),      ← 硬边环，正好落窗口外沿那 1px
+0 0 5px 2px ... 10%,            ← 带 spread
+0 0 14px 5px ... 15%            ← 带 spread
+```
+
+带 spread 的层在窗口边界处是**满 alpha 起步**，2x 下最内那 1 个设备像素实测 `#75736e`（≈53% 黑）。亮色浅底窗上就是一条明显黑线；暗色深底所以看不出来 —— 和用户描述完全一致。
+
+**改法**（`_gtk4-colors.scss`）：单层、**无 spread**、大模糊。
+
+```scss
+window.csd { box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.18); }
+```
+
+无 spread 时边界处 alpha 只有峰值一半左右（约 9%），台阶消失，阴影还留着。先试过 `0.14`，用户反馈偏淡，最终定 `0.18`。
+
+**副作用（已确认并由用户验证）**：`box-shadow: none` 的诊断版会让 GTK 去掉窗口阴影边距，表面几何变化，Nautilus 的 `Adw.OverlaySplitView` 会自动收起侧边栏 —— 那不是主题坏了，恢复阴影后侧栏自动回来。
+
+**注意**：阴影由**合成器**画在窗口之外，`import -window <xid>` 抓窗口本体**抓不到**；只有全屏截图能看到。早先用 X11 按 window id 抓图「复现不出来」，不是没问题，是方法本身看不到。
+
+### 7. 通知与快捷操作面板的 hover 过渡（本轮新增）
+
+用户要求「通知栏的通知选项 hover 鼠标悬浮要带点过渡动画，还有快捷操作面板按钮」。
+
+St 的 `transition-duration` 作用于 `background-color` / `color` / `border-color`，自带主题就是这么做的（`.popup-menu-item` 100ms、`.toggle-switch` 100ms、`#panel .panel-button` 150ms）。
+
+`_shell.scss` 加三处，统一 **150ms**（比菜单项的 100ms 稍慢，因为卡片面积大，100ms 显得跳；和面板按钮一致）：
+
+| 规则 | 覆盖对象 |
+| --- | --- |
+| `.message` / `:second-in-stack` / `:lower-in-stack` | 通知卡片（含折叠叠加各层） |
+| `.quick-settings .quick-toggle`、`quick-toggle-menu-button`、`.icon-button`、`.quick-slider .icon-button` | 快捷操作面板开关与图标按钮 |
+| `message-close-button` / `message-expand-button` / `message-collapse-button` | 通知标题栏的关闭、展开、折叠按钮 |
+
+通知那三个按钮单独写一条规则，**不能**加在它们和日历翻页、文件夹箭头共用的 `background-color: transparent` 块里 —— 会顺带改掉日历和文件夹的交互。
+
+两套主题生成结果各 3 条 `transition-duration: 150ms`。Shell 只在登录时读主题，Wayland 下需注销重登。
+
 ## 二、本轮已完成并实测通过的问题
 
 | # | 问题 | 处理 | 实测结果 |
@@ -188,6 +266,11 @@ Shell 侧 18 条原生泄漏（dash `.overview-icon` 各状态的 `color`、`.gr
 - **普通 GTK 4 应用装了 `~/.config/gtk-4.0/gtk.css` 后，`gtk-theme-name` 就不再决定配色了。** 想取“原生 Default 基线”必须临时把 `~/.config/gtk-4.0/gtk.css` 移走，否则测出来的基线其实是本主题的。
 - **`Gtk.Widget.do_get_css_name` 在 PyGObject 里覆盖不了**（实测返回的仍是 `box`），没法用伪装 CSS 节点的方式单独测某个选择器；真实 tooltip 窗口在本机也弹不出来（XTest 在 XWayland 下发不进 motion 事件，`trigger_tooltip_query` 需要指针真的在控件上）。这类规则只能靠“选择器与特异性一致 + 用户 CSS 优先级更高”加同类实测来证明。
 - **`xgrab.py` 没给 `XFlush`/`XSync` 设 argtypes**，ctypes 会把 64 位指针截成 `c_int` 直接段错误。要用 XTest（`libXtst.so.6`）必须自己设 `argtypes`。
+- **CSD 窗口阴影画在窗口本体之外，`import -window <xid>` 抓不到。** 早先用按 window id 抓图反复「复现不出来」，不是没有问题，是方法本身看不到 —— 阴影只有全屏截图（合成器输出）里才有。排查窗口边缘的线必须用全屏截图，并且裁图是**设备分辨率**（2x 下 1 CSS px = 2 物理像素，22 CSS px 高的胶囊在裁图里是 44-46 像素）。
+- **`window.csd { box-shadow: none }` 会让 GTK 去掉窗口阴影边距**，表面几何随之变化，Nautilus 的 `Adw.OverlaySplitView` 会自动收起侧边栏（还有窗口变小、位置跳动）。做这类诊断时别把这个当成「主题把侧栏弄丢了」。
+- **libadwaita 的 `window.csd` 阴影带 spread（`0 0 5px 2px`、`0 0 14px 5px`）和 1px 硬环（`0 0 0 1px`）**，边界处是满 alpha 起步，2x 下最内那 1 个设备像素实测 `#75736e`（≈53% 黑），亮色浅底窗上就是一条可见黑线，暗色下看不出来。改成单层无 spread 的大模糊 `0 0 16px 0 rgba(0,0,0,.18)` 可消除台阶且保留阴影。
+- **`switch > slider` 的圆点不能用 `$text`**：`$text` 随明暗对调，浅色下是巧克力 `#302822`，压在近白轨道上对比过强。libadwaita 用 `color-mix(in srgb, white 80%, var(--view-bg-color))`，不随明暗对调。另外 GTK 3 没有 `filter: Opacity`，禁用态必须单独给实色（`$knob-disabled`），否则会比启用态的白圆点还深，深浅关系反转。
+- **St 的 `transition-duration` 作用于 `background-color` / `color` / `border-color`**，自带主题就靠它做 hover（`.popup-menu-item` 100ms、`.toggle-switch` 100ms、`#panel .panel-button` 150ms）。本主题通知卡片与快捷面板取 150ms。注意 `transition-duration` 要写在**状态变化的同一个节点**上（基类规则里），写在 `:hover` 里只对进入有效。
 - **叠在一起的 Shell 控件，底色必须是不透明的。** 折叠的通知组把同一条来源的多条消息叠成一摞（`:second-in-stack` / `:lower-in-stack`），上面那条靠自己的不透明底色把后面几条遮住，只露出一条边。`$hover` / `$pressed` 是半透明叠加色（`rgba(text, .10 / .14)`），一旦用在 `.message` 上，hover 时底色只剩 10% 不透明，后面几条消息的标题、正文和关闭按钮会直接透出来跟上面那条叠成重影。修法是按各层自己的底色把叠加结果预先算成实色（`p.mix(p.$text, $base, 10%)`，与原半透明叠加结果逐像素一致）。单层卡片（`.events-button`、`.world-clocks-button`、`.weather-button`、`.quick-toggle-menu`、`.datemenu-today-button`）不受影响，继续用半透明。
 
 ## 四、构建、安装与验证
@@ -212,10 +295,18 @@ Shell 侧 18 条原生泄漏（dash `.overview-icon` 各状态的 `color`、`.gr
 | `tagprobe.py` | 单独渲染 `.entry-tag` 按钮取色（组合窗口里 `translate_coordinates` 会被 CSD 阴影偏移，测不准） |
 | `gtk4gap.py` | 普通 GTK 4：`columnview.view:selected` 与 `.content-view .tile check` 取色 |
 | `adwgap.py` | libadwaita：离屏渲染 `toast` 节点取色（tooltip 节点本机弹不出来，见三） |
+| `adwswitch.py` | libadwaita 路径的 switch 各状态取色（`GDK_BACKEND=x11 python3 adwswitch.py <输出png>`） |
+| `adwedge.py` | libadwaita 窗口四边逐像素扫描（离屏 `WidgetPaintable`，洋红底区分窗口外，**抓不到 CSD 阴影**） |
+| `adwreal.py` | 起一个真实 libadwaita 窗口并打印 XID，供外部按 id 抓图或全屏截图（`GDK_BACKEND=x11 python3 adwreal.py <秒数> [light\|dark]`） |
+| `stackrepro.py` | 复现折叠通知组叠放几何，统计上面那条范围内的深色文字像素数（验证 hover 重影） |
+| `outlinetest/` | 隔离 `XDG_CONFIG_HOME`，把 `window.csd` 的 outline 染成品红，验证线条归属 |
 
 ## 五、仓库状态
 
-改动都在工作区，**没有提交**（用户没要求）：
+全部改动已提交，工作区干净。提交历史（从新到旧）：
 
-- 已修改：`build.sh`、`install.sh`、`src/_palette.scss`、`src/_shell.scss`、`src/_gtk-controls.scss`、`src/_gtk4.scss`、`src/_gtk4-colors.scss`，以及 `themes/` 下生成的样式。
-- 新增未跟踪：`themes/Cream-Chocolate/index.theme`、`themes/Cream-Chocolate-Dark/index.theme`、`themes/Cream-Chocolate-Dark/gtk-3.0/gtk-light.css`、`themes/Cream-Chocolate/gtk-3.0/gtk-light.css`。
+- 最新一条：switch 圆点、libadwaita 窗口阴影黑线、通知与快捷面板 hover 过渡（本轮，提交号用 `git log -1` 查）
+- `db7c478` 折叠通知 hover 重影修复 + Ptyxis 文档
+- `c4d6cf5` 与自带主题/Yaru 的完整性对比（21 个缺口）+ 上一轮 5 个问题的修复
+- 作者身份用 `-c user.name/-c user.email` 临时套历史提交的 `siem <yan@zhiming.xyz>`，仓库里没有配置 `user.name`/`user.email`。
+- **没有 push**，`origin/main` 落后若干提交。

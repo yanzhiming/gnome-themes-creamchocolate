@@ -1,5 +1,14 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
+/* switch 的圆点。浅色下不能用 $text：正文色是巧克力 #302822，
+   放在几乎全白的轨道上对比过强、很突兀。libadwaita 用
+   color-mix(in srgb, white 80%, var(--view-bg-color))，这里按同一公式
+   预先算成实色（GTK 3 不认 color-mix）。深色保持 $cream 不变。 */
+/* 禁用态的圆点。GTK 3 没有 filter: Opacity，只能给实色；用 $disabled 的话
+   浅色下会比启用态的白色圆点还深、还显眼，所以往 $knob 方向收浅。
+   深色保持 $disabled 不变。 */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
 /* 顶栏与概览 */
 #panel {
   background-color: #F8F3E8;
@@ -453,6 +462,15 @@
    hover 时底色只剩 10% 不透明，后面几条消息的标题、正文和关闭按钮就会直接透出来，
    跟上面那条叠成重影。
    所以这里按各层自己的底色，把叠加结果预先算成实色。 */
+.message,
+.message:second-in-stack,
+.message:lower-in-stack {
+  /* 悬浮/按下底色渐变。St 的 transition-duration 作用于 background-color /
+     color / border-color（自带主题的 .popup-menu-item 100ms、.toggle-switch
+     100ms 就是这么做的）。这里取 150ms，比一抽屉按钮的 100ms 稍慢一点，
+     通知卡片面积大，用 100ms 会显得跳。 */
+  transition-duration: 150ms;
+}
 .message:hover, .message:active, .message:focus,
 .message:second-in-stack:hover,
 .message:second-in-stack:active,
@@ -604,6 +622,9 @@
 .quick-slider .icon-button {
   background-color: rgba(48, 40, 34, 0.06);
   color: #302822;
+  /* 悬浮/按下/开关切换的底色渐变，与通知卡片同取 150ms。
+     开关从 $control 切到 $selection 是跨度较大的配色变化，有过渡更柔和。 */
+  transition-duration: 150ms;
 }
 .quick-settings .quick-toggle:hover, .quick-settings .quick-toggle:focus,
 .quick-toggle-has-menu .quick-toggle-menu-button:hover,
@@ -689,6 +710,15 @@
 .app-folder-dialog .page-navigation-arrow:insensitive,
 .page-navigation-arrow:insensitive {
   color: rgb(136, 129, 121);
+}
+
+/* 通知标题栏上的关闭/展开/折叠按钮同样走 150ms 过渡。
+   这几个和日历翻页、文件夹箭头共用一个规则块，单独列出来，
+   免得把过渡扩散到不该动的地方。 */
+.message .message-header .message-close-button,
+.message .message-header .message-expand-button,
+.message-notification-group .message-collapse-button {
+  transition-duration: 150ms;
 }
 
 .page-navigation-arrow > StIcon {

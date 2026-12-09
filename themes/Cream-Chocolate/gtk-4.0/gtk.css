@@ -1,6 +1,28 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
 @import url("resource:///org/gtk/libgtk/theme/Default/Default-light.css");
+/* switch 的圆点。浅色下不能用 $text：正文色是巧克力 #302822，
+   放在几乎全白的轨道上对比过强、很突兀。libadwaita 用
+   color-mix(in srgb, white 80%, var(--view-bg-color))，这里按同一公式
+   预先算成实色（GTK 3 不认 color-mix）。深色保持 $cream 不变。 */
+/* 禁用态的圆点。GTK 3 没有 filter: Opacity，只能给实色；用 $disabled 的话
+   浅色下会比启用态的白色圆点还深、还显眼，所以往 $knob 方向收浅。
+   深色保持 $disabled 不变。 */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
+/* switch 的圆点。浅色下不能用 $text：正文色是巧克力 #302822，
+   放在几乎全白的轨道上对比过强、很突兀。libadwaita 用
+   color-mix(in srgb, white 80%, var(--view-bg-color))，这里按同一公式
+   预先算成实色（GTK 3 不认 color-mix）。深色保持 $cream 不变。 */
+/* 禁用态的圆点。GTK 3 没有 filter: Opacity，只能给实色；用 $disabled 的话
+   浅色下会比启用态的白色圆点还深、还显眼，所以往 $knob 方向收浅。
+   深色保持 $disabled 不变。 */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
 @define-color accent_color rgb(89, 78, 67);
 @define-color accent_bg_color #E2CCB0;
 @define-color accent_fg_color #302822;
@@ -73,6 +95,16 @@ banner {
 
 scale {
   ---slider-border-color: rgba(48, 40, 34, 0.1);
+}
+
+/* libadwaita _window.scss:5-9 的 window.csd 阴影是三层，最后一层
+   `0 0 0 1px RGB(0 0 0 / 5%)` 正好是窗口外沿那 1 个像素的硬边环；
+   加上 spread（2px / 5px）让边界处就是满 alpha 起步。实测 2x 下最内那
+   1 个设备像素是 #75736e（≈53% 黑），亮色浅底窗上就是一条明显的黑线
+   （暗色深底所以看不出来）。box-shadow: none 时线消失，已确认是它。
+   改成单层、无 spread、大模糊：边界处 alpha 只有峰值的一半左右，台阶消失。 */
+window.csd {
+  box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.18);
 }
 
 /* 窗口、工具栏、侧栏与内容区。
@@ -215,7 +247,7 @@ check:indeterminate:hover, radio:indeterminate:hover {
 }
 
 switch > slider {
-  background-color: #302822;
+  background-color: rgb(253, 252, 250);
   background-image: none;
   border-color: transparent;
 }
@@ -223,13 +255,13 @@ switch > slider {
 /* Adwaita 的 switch:hover slider（0-1-2）会盖掉上面的 0-0-2 规则，
    关闭状态悬浮时滑块变成它的灰色渐变和深色边框，这里按同特异性压回去。 */
 switch:hover > slider {
-  background-color: #302822;
+  background-color: rgb(253, 252, 250);
   background-image: none;
   border-color: transparent;
 }
 
 switch:checked > slider, switch:checked:hover > slider {
-  background-color: #302822;
+  background-color: rgb(253, 252, 250);
   background-image: none;
   border-color: transparent;
 }
@@ -953,7 +985,7 @@ check:indeterminate:hover, radio:indeterminate:hover {
 }
 
 switch > slider {
-  background-color: #302822;
+  background-color: rgb(253, 252, 250);
   background-image: none;
   border-color: transparent;
 }
@@ -961,13 +993,13 @@ switch > slider {
 /* Adwaita 的 switch:hover slider（0-1-2）会盖掉上面的 0-0-2 规则，
    关闭状态悬浮时滑块变成它的灰色渐变和深色边框，这里按同特异性压回去。 */
 switch:hover > slider {
-  background-color: #302822;
+  background-color: rgb(253, 252, 250);
   background-image: none;
   border-color: transparent;
 }
 
 switch:checked > slider, switch:checked:hover > slider {
-  background-color: #302822;
+  background-color: rgb(253, 252, 250);
   background-image: none;
   border-color: transparent;
 }
@@ -1008,19 +1040,19 @@ check:indeterminate:backdrop:disabled, radio:indeterminate:backdrop:disabled {
 }
 
 switch:backdrop > slider {
-  background-color: #302822;
+  background-color: rgb(253, 252, 250);
   background-image: none;
   border-color: transparent;
 }
 
 switch:backdrop:checked > slider {
-  background-color: #302822;
+  background-color: rgb(253, 252, 250);
   background-image: none;
   border-color: transparent;
 }
 
 switch:disabled > slider, switch:backdrop:disabled > slider {
-  background-color: rgb(136, 129, 121);
+  background-color: rgb(192, 188, 185);
   background-image: none;
   border-color: transparent;
 }

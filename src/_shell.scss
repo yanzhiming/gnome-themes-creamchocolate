@@ -303,6 +303,11 @@
 .message,
 .message:second-in-stack,
 .message:lower-in-stack {
+  /* 悬浮/按下底色渐变。St 的 transition-duration 作用于 background-color /
+     color / border-color（自带主题的 .popup-menu-item 100ms、.toggle-switch
+     100ms 就是这么做的）。这里取 150ms，比一抽屉按钮的 100ms 稍慢一点，
+     通知卡片面积大，用 100ms 会显得跳。 */
+  transition-duration: 150ms;
   &:hover, &:active, &:focus { color: p.$text; }
   &:insensitive { color: p.$disabled; }
   &:focus { box-shadow: inset 0 0 0 2px p.$accent; }
@@ -364,6 +369,9 @@
 .quick-slider .icon-button {
   background-color: p.$control;
   color: p.$text;
+  /* 悬浮/按下/开关切换的底色渐变，与通知卡片同取 150ms。
+     开关从 $control 切到 $selection 是跨度较大的配色变化，有过渡更柔和。 */
+  transition-duration: 150ms;
   &:hover, &:focus {
     background-color: p.$hover;
     box-shadow: none !important;
@@ -389,6 +397,15 @@
   &:active { background-color: p.$pressed; }
   &:focus { box-shadow: inset 0 0 0 2px p.$accent; }
   &:insensitive { color: p.$disabled; }
+}
+
+/* 通知标题栏上的关闭/展开/折叠按钮同样走 150ms 过渡。
+   这几个和日历翻页、文件夹箭头共用一个规则块，单独列出来，
+   免得把过渡扩散到不该动的地方。 */
+.message .message-header .message-close-button,
+.message .message-header .message-expand-button,
+.message-notification-group .message-collapse-button {
+  transition-duration: 150ms;
 }
 
 .page-navigation-arrow > StIcon { color: p.$text; }

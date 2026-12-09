@@ -142,19 +142,19 @@
   }
 
   switch > slider {
-    background-color: p.$text;
+    background-color: p.$knob;
     background-image: none;
     border-color: transparent;
   }
   /* Adwaita 的 switch:hover slider（0-1-2）会盖掉上面的 0-0-2 规则，
      关闭状态悬浮时滑块变成它的灰色渐变和深色边框，这里按同特异性压回去。 */
   switch:hover > slider {
-    background-color: p.$text;
+    background-color: p.$knob;
     background-image: none;
     border-color: transparent;
   }
   switch:checked > slider, switch:checked:hover > slider {
-    background-color: p.$on-selection;
+    background-color: p.$knob;
     background-image: none;
     border-color: transparent;
   }
@@ -192,17 +192,17 @@
       color: p.$surface;
     }
     switch:backdrop > slider {
-      background-color: p.$text;
+      background-color: p.$knob;
       background-image: none;
       border-color: transparent;
     }
     switch:backdrop:checked > slider {
-      background-color: p.$on-selection;
+      background-color: p.$knob;
       background-image: none;
       border-color: transparent;
     }
     switch:disabled > slider, switch:backdrop:disabled > slider {
-      background-color: p.$disabled;
+      background-color: p.$knob-disabled;
       background-image: none;
       border-color: transparent;
     }

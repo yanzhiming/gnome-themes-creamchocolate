@@ -25,6 +25,15 @@ $card: mix($text, $surface, if(sass($is-dark): 3%; else: 1%));
 $inset: mix($text, $surface, if(sass($is-dark): 7%; else: 5%));
 $secondary: mix($text, $surface, 72%);
 $disabled: mix($text, $surface, 56%);
+/* switch 的圆点。浅色下不能用 $text：正文色是巧克力 #302822，
+   放在几乎全白的轨道上对比过强、很突兀。libadwaita 用
+   color-mix(in srgb, white 80%, var(--view-bg-color))，这里按同一公式
+   预先算成实色（GTK 3 不认 color-mix）。深色保持 $cream 不变。 */
+$knob: if(sass($is-dark): $cream; else: mix(#FFFFFF, $card, 80%));
+/* 禁用态的圆点。GTK 3 没有 filter: Opacity，只能给实色；用 $disabled 的话
+   浅色下会比启用态的白色圆点还深、还显眼，所以往 $knob 方向收浅。
+   深色保持 $disabled 不变。 */
+$knob-disabled: if(sass($is-dark): $disabled; else: mix($text, $knob, 30%));
 $accent: if(sass($is-dark): $highlight; else: mix($chocolate, $highlight, 77%));
 $selection: if(sass($is-dark): mix($highlight, $chocolate, 32%); else: $highlight);
 $on-selection: $text;
