@@ -35,11 +35,35 @@ fi
 
 rm -f -- "$CONFIG_DIR/systemd/user/cream-chocolate.service"
 rm -f -- "$CONFIG_DIR/cream-chocolate/theme-mode.mjs"
-rmdir --ignore-fail-on-non-empty "$CONFIG_DIR/cream-chocolate" 2>/dev/null || true
 if command -v systemctl >/dev/null 2>&1; then
   systemctl --user daemon-reload >/dev/null 2>&1 || true
 fi
 printf '已移除 cream-chocolate.service 与 theme-mode.mjs。\n'
+
+# 壁纸：先恢复安装前的背景设置，再删除壁纸与背景描述文件。
+background_dir="$DATA_DIR/backgrounds/cream-chocolate"
+wallpaper_xml="$DATA_DIR/gnome-background-properties/cream-chocolate.xml"
+previous_wallpaper="$CONFIG_DIR/cream-chocolate/wallpaper-previous"
+if command -v gsettings >/dev/null 2>&1; then
+  current_light="$(gsettings get org.gnome.desktop.background picture-uri 2>/dev/null || true)"
+  current_dark="$(gsettings get org.gnome.desktop.background picture-uri-dark 2>/dev/null || true)"
+  if [[ "$current_light" == *"$background_dir/"* || "$current_dark" == *"$background_dir/"* ]]; then
+    previous_light="''"
+    previous_dark="''"
+    if [[ -f "$previous_wallpaper" ]]; then
+      mapfile -t saved_wallpaper < "$previous_wallpaper"
+      previous_light="${saved_wallpaper[0]:-''}"
+      previous_dark="${saved_wallpaper[1]:-''}"
+    fi
+    gsettings set org.gnome.desktop.background picture-uri "$previous_light"
+    gsettings set org.gnome.desktop.background picture-uri-dark "$previous_dark"
+    printf '已恢复安装前的桌面壁纸。\n'
+  fi
+fi
+rm -f -- "$wallpaper_xml" "$previous_wallpaper"
+rm -rf -- "$background_dir"
+rmdir --ignore-fail-on-non-empty "$CONFIG_DIR/cream-chocolate" 2>/dev/null || true
+printf '已移除壁纸与背景描述文件。\n'
 
 qt_conf="$CONFIG_DIR/environment.d/90-qt-theme.conf"
 if [[ -f "$qt_conf" ]]; then

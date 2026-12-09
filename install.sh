@@ -94,6 +94,62 @@ else
   printf '未能启用 cream-chocolate.service，请手动运行：systemctl --user enable --now cream-chocolate.service\n' >&2
 fi
 
+# 壁纸：两组图都装进用户背景目录，再写一份 gnome-background-properties 描述，
+# GNOME 设置的“背景”面板只读这个目录里的 XML，不会扫描 backgrounds 目录。
+# 默认用第一组（柔和）；picture-uri / picture-uri-dark 分别对应浅色和深色，
+# 系统切换深浅色时 GNOME 会自己换图。
+BACKGROUND_DIR="$DATA_DIR/backgrounds/cream-chocolate"
+WALLPAPER_XML="$DATA_DIR/gnome-background-properties/cream-chocolate.xml"
+WALLPAPER_GROUPS=(soft lines)
+WALLPAPER_NAMES=('Cream &amp; Chocolate 柔和' 'Cream &amp; Chocolate 细线')
+
+for group in "${WALLPAPER_GROUPS[@]}"; do
+  for variant in light dark; do
+    install -Dm644 "$PROJECT_DIR/wallpapers/cream-chocolate-$group-$variant.png" \
+      "$BACKGROUND_DIR/cream-chocolate-$group-$variant.png"
+  done
+done
+
+staged_xml="$(mktemp)"
+{
+  printf '%s\n' '<?xml version="1.0"?>' '<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">' '<wallpapers>'
+  for index in "${!WALLPAPER_GROUPS[@]}"; do
+    group="${WALLPAPER_GROUPS[$index]}"
+    printf '  <wallpaper deleted="false">\n'
+    printf '    <name>%s</name>\n' "${WALLPAPER_NAMES[$index]}"
+    printf '    <filename>%s</filename>\n' "$BACKGROUND_DIR/cream-chocolate-$group-light.png"
+    printf '    <filename-dark>%s</filename-dark>\n' "$BACKGROUND_DIR/cream-chocolate-$group-dark.png"
+    printf '    <options>zoom</options>\n'
+    printf '    <shade_type>solid</shade_type>\n'
+    printf '    <pcolor>#F8F3E8</pcolor>\n'
+    printf '    <scolor>#302822</scolor>\n'
+    printf '  </wallpaper>\n'
+  done
+  printf '%s\n' '</wallpapers>'
+} > "$staged_xml"
+install -Dm644 "$staged_xml" "$WALLPAPER_XML"
+rm -f -- "$staged_xml"
+printf '已安装两组壁纸 → %s\n' "$BACKGROUND_DIR"
+
+if command -v gsettings >/dev/null 2>&1; then
+  # 记录安装前的壁纸，卸载时恢复；重复安装不覆盖这份记录。
+  previous_wallpaper="$CONFIG_DIR/cream-chocolate/wallpaper-previous"
+  install -d "$CONFIG_DIR/cream-chocolate"
+  if [[ ! -f "$previous_wallpaper" ]]; then
+    {
+      gsettings get org.gnome.desktop.background picture-uri 2>/dev/null || true
+      gsettings get org.gnome.desktop.background picture-uri-dark 2>/dev/null || true
+    } > "$previous_wallpaper"
+  fi
+  gsettings set org.gnome.desktop.background picture-uri \
+    "file://$BACKGROUND_DIR/cream-chocolate-soft-light.png"
+  gsettings set org.gnome.desktop.background picture-uri-dark \
+    "file://$BACKGROUND_DIR/cream-chocolate-soft-dark.png"
+  printf '已把默认壁纸设为第一组（柔和），系统切换深浅色时自动换图。\n'
+else
+  printf '未找到 gsettings，未设置默认壁纸；可在 GNOME 设置 → 背景中手动选择。\n' >&2
+fi
+
 if (( INSTALL_GDM )); then
   if ! command -v sudo >/dev/null 2>&1; then
     printf '未找到 sudo，跳过 GDM 登录主题；可稍后运行 sudo ./install-gdm.sh。\n' >&2

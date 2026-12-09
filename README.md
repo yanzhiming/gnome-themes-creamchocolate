@@ -24,16 +24,41 @@
 | --- | --- |
 | ![亮色概览：文件与计算器窗口](screenshots/light-overview-settings.png) | ![深色概览：文本编辑器与文件窗口](screenshots/dark-overview.png) |
 
+### 壁纸
+
+#### 柔和（默认）
+
+| 亮色 | 深色 |
+| --- | --- |
+| ![柔和浅色壁纸：层叠波浪与圆形色块](wallpapers/cream-chocolate-soft-light.png) | ![柔和深色壁纸：层叠波浪与圆形色块](wallpapers/cream-chocolate-soft-dark.png) |
+
+#### 细线
+
+| 亮色 | 深色 |
+| --- | --- |
+| ![细线浅色壁纸：同心圆与点阵](wallpapers/cream-chocolate-lines-light.png) | ![细线深色壁纸：同心圆与点阵](wallpapers/cream-chocolate-lines-dark.png) |
+
 ## 安装
 
 ### 主题与扩展
 
-1. 运行 `./install.sh`：把两套主题和 `index.theme` 安装到 `${XDG_DATA_HOME:-$HOME/.local/share}/themes`，写入 libadwaita 的样式导入，启用 `cream-chocolate.service`，并默认安装 GDM 登录主题（会单独请求管理员权限）。不需要登录主题时运行 `./install.sh --no-gdm`。
+1. 运行 `./install.sh`：把两套主题和 `index.theme` 安装到 `${XDG_DATA_HOME:-$HOME/.local/share}/themes`，写入 libadwaita 的样式导入，启用 `cream-chocolate.service`，安装两组壁纸并把默认背景设为第一组，并默认安装 GDM 登录主题（会单独请求管理员权限）。不需要登录主题时运行 `./install.sh --no-gdm`。
 2. 启用 GNOME 扩展 **User Themes**。在 **GNOME 优化 → 外观** 中，把 **Shell** 和 **旧版应用程序** 设为 `Cream-Chocolate` 或 `Cream-Chocolate-Dark`。
 3. 切换系统浅深色时，服务会在两套 Shell 和 GTK 主题之间同步切换，不需要手动执行 `systemctl`。
 4. 安装并启用 **Cream & Chocolate Grid**（[仓库](https://cnb.cool/yanzhiming/gnome-extensions/creamchocolate-grid)）。在扩展仓库运行 `./install.sh`，重新登录后在 GNOME 扩展中启用。应用抽屉和展开的文件夹会显示细格线，悬停时整格高亮淡入淡出；若装过其他绘制格线的扩展，先停用，避免重复绘制。扩展设置中可调格线延伸长度（默认 12 px）和颜色，两项都能恢复默认。
 
 不要用 `sudo` 运行 `install.sh`；需要管理员权限的 GDM 部分会单独请求提权。
+
+### 壁纸安装
+
+`install.sh` 把 `wallpapers/` 里的两组壁纸装到 `${XDG_DATA_HOME:-$HOME/.local/share}/backgrounds/cream-chocolate/`，并在 `gnome-background-properties` 写入描述文件（GNOME 设置只从这个目录读壁纸列表），所以 **GNOME 设置 → 背景** 里可以直接选到：
+
+| 组 | 浅色 | 深色 |
+| --- | --- | --- |
+| 柔和（默认） | `cream-chocolate-soft-light.png` | `cream-chocolate-soft-dark.png` |
+| 细线 | `cream-chocolate-lines-light.png` | `cream-chocolate-lines-dark.png` |
+
+默认背景是第一组：`picture-uri` 用浅色版，`picture-uri-dark` 用深色版，系统切换浅深色时 GNOME 自动换图。安装前的背景设置记录在 `${XDG_CONFIG_HOME:-$HOME/.config}/cream-chocolate/wallpaper-previous`；`uninstall.sh` 只在背景仍指向本主题壁纸时恢复它，随后删除壁纸和描述文件。
 
 ### GDM 登录界面
 
@@ -100,6 +125,7 @@ sudo ./uninstall-gdm.sh   # 只卸载 GDM 登录主题
 | [`src/_gtk3.scss`](src/_gtk3.scss) | GTK 3 命名颜色：`theme_bg_color`、`theme_selected_bg_color` 等 |
 | [`src/_gtk4-colors.scss`](src/_gtk4-colors.scss) | GTK 4 与 libadwaita 的 CSS 变量、`window.csd` 阴影 |
 | [`src/_palette.scss`](src/_palette.scss) | 基色与派生色 |
+| [`wallpapers/`](wallpapers/) | 两组壁纸（柔和、细线）的浅色与深色版本，2160×1440 |
 | [`session/`](session/) | 浅深色切换服务、GDM 明暗同步与 Qt 主题配置 |
 | `build.sh` · `install.sh` · `uninstall.sh` | 生成样式，管理用户级主题、样式导入、Qt 配置、切换服务与 GDM 安装 |
 | `install-gdm.sh` · `uninstall-gdm.sh` | 安装与卸载 GDM 登录主题（浅色与深色） |
