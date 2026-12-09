@@ -475,6 +475,8 @@
 /* 系统对话框、屏上提示、截图与切换器 */
 .modal-dialog,
 .osd-window,
+.resize-popup,
+.pad-osd-window,
 .osd-monitor-label,
 .osd-break-countdown-label,
 .switcher-list,
@@ -524,8 +526,19 @@
 .screenshot-ui-close-button {
   background-color: p.$card;
   color: p.$text;
-  &:hover { background-color: p.$surface; }
-  &:active { background-color: p.$inset; }
+  /* 默认主题是 lighten(基色) 一路变亮（Yaru _window-picker.scss:46-52）。
+     $surface / $inset 在浅色下是「悬浮变亮、按下变暗」，方向没问题；深色下
+     $surface 是巧克力（比 $card 暗）、$inset 比 $card 亮，正好反过来，悬浮变暗、
+     按下变亮。所以深色改成按 $text 叠加的实色，两态都变亮。
+     不用半透明的 $hover / $pressed：默认主题给的是 0.98 alpha 的近实色，
+     换成半透明会把底下的窗口缩略图整片透出来。 */
+  @if p.$is-dark {
+    &:hover { background-color: p.mix(p.$text, p.$card, 10%); }
+    &:active { background-color: p.mix(p.$text, p.$card, 14%); }
+  } @else {
+    &:hover { background-color: p.$surface; }
+    &:active { background-color: p.$inset; }
+  }
 }
 
 /* 截图与录屏 */
@@ -584,17 +597,17 @@
   &:active { background-color: p.$scrim-68; }
   &:checked {
     background-color: transparent;
-    border-color: p.$highlight;
+    border-color: p.$accent;
     box-shadow: inset 0 0 0 1px p.$selection-edge;
   }
 }
 
 .screenshot-ui-area-selector .screenshot-ui-area-indicator-selection {
-  border-color: p.$highlight;
+  border-color: p.$accent;
   box-shadow: inset 0 0 0 1px p.$selection-edge;
 }
 
-.screenshot-ui-area-selector-handle { background-color: p.$highlight; }
+.screenshot-ui-area-selector-handle { background-color: p.$accent; }
 
 .screenshot-ui-window-selector { background-color: p.$surface; }
 .screenshot-ui-window-selector-window {
@@ -873,24 +886,26 @@ StEntry {
   box-shadow: inset 0 0 0 2px p.$accent;
 }
 
-/* 窗口平铺/循环选择/放大镜/截图等屏幕 overlay */
+/* 窗口平铺/循环选择/放大镜/截图等屏幕 overlay。
+   $highlight 是两变体共用的固定浅棕，压在浅色背景上几乎看不见，统一改用
+   $accent（浅色端是按巧克力混深的一档），并把 alpha 提上去。 */
 .cycler-highlight { border: 5px solid p.$accent; }
 .magnifier-zoom-region { border: 2px solid p.$accent; }
 .select-area-rubberband {
-  background-color: color.change(p.$highlight, $alpha: .3);
-  border: 1px solid p.$highlight;
+  background-color: color.change(p.$accent, $alpha: .35);
+  border: 1px solid p.$accent;
 }
 .tile-preview {
   background-color: color.change(p.$selection, $alpha: .5);
   border: 1px solid p.$selection;
 }
 .ripple-pointer-location {
-  background-color: color.change(p.$highlight, $alpha: .35);
-  box-shadow: 0 0 2px 2px p.$highlight;
+  background-color: color.change(p.$accent, $alpha: .4);
+  box-shadow: 0 0 2px 2px p.$accent;
 }
 .pie-timer {
   -pie-border-color: p.$accent;
-  -pie-background-color: color.change(p.$highlight, $alpha: .4);
+  -pie-background-color: color.change(p.$accent, $alpha: .45);
 }
 
 /* 屏幕键盘与 emoji 面板（OSD 浮层，恒定深底） */
@@ -1164,9 +1179,212 @@ StEntry {
   background-color: transparent;
   &:insensitive { background-color: transparent; }
 }
-#unlockDialogNotifications > .vhandle:active,
-#unlockDialogNotifications > .hhandle:active {
-  background-color: color.change(p.$cream, $alpha: .5);
+#unlockDialogNotifications > .vhandle,
+#unlockDialogNotifications > .hhandle {
+  background-color: color.change(p.$cream, $alpha: .3);
+  &:hover, &:focus { background-color: color.change(p.$cream, $alpha: .5); }
+  &:active { background-color: color.change(p.$cream, $alpha: .5); }
+}
+
+/* ================================================================== *
+ * 补齐覆盖：默认主题里写死灰白/蓝、此前没被本主题覆盖到的控件。
+ * 选择器与默认主题一一对应（同特异性，靠后加载取胜）；默认带 !important 的
+ * 这里同样带 !important。
+ * ================================================================== */
+
+/* 滚动条（默认 mix(#ffffff,#36363a) 灰） */
+StScrollBar StBin#trough { background-color: transparent; }
+
+StScrollBar > .vhandle,
+StScrollBar > .hhandle {
+  background-color: p.$track;
+  &:hover { background-color: p.$secondary; }
+  &:active { background-color: p.$accent; }
+}
+
+/* 音频设备选择对话框（默认 st-lighten(#36363a) 灰） */
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device {
+  color: p.$text;
+  background-color: transparent;
+
+  &:hover { background-color: p.$hover; }
+  &:focus { color: p.$text; background-color: p.$hover; }
+  &:focus:hover { background-color: p.$hover; }
+  &:active { background-color: p.$pressed; }
+  &:active:hover, &:active:focus { background-color: p.$pressed; }
+  &:highlighted, &:selected, &:checked {
+    background-color: p.$control;
+    &:hover { background-color: p.$hover; }
+    &:active { background-color: p.$pressed; }
+  }
+  &:insensitive { color: p.$disabled; background-color: p.$tint; }
+}
+
+/* 屏幕键盘底板与长按子键浮层（默认 #2e2e33 灰） */
+#keyboard {
+  background-color: p.$osd-bg;
+  box-shadow: inset 0 1px 0 0 p.$line;
+}
+
+.keyboard-subkeys-boxpointer {
+  -arrow-background-color: p.$osd-bg;
+  -arrow-border-color: p.$line;
+}
+
+/* 二维码：两个变体都固定浅底，深色下换成深底会扫不出来（Yaru _qr-code.scss） */
+.qr-code {
+  background-color: p.$cream;
+  border-color: p.$cream;
+  color: p.$chocolate;
+}
+
+/* 截图的窗口选择框：默认主题给了透明边框和透明对勾，本主题只改了选中态，
+   基础态要补上，否则边框宽度塌成 0。 */
+.screenshot-ui-window-selector-window-border { border: 6px transparent; }
+.screenshot-ui-window-selector-check { color: transparent; }
+
+/* 概览里的工作区背景：Yaru 暗色 0 4px 16px 4px rgba(0,0,0,.2)、浅色 .05。 */
+.workspace-background {
+  @if p.$is-dark {
+    box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.2);
+  } @else {
+    box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.05);
+  }
+}
+
+/* 零散语义项：默认主题里写死成与变体无关的灰白/蓝 */
+.hidden { color: transparent; }
+.lightbox { background-color: black; }
+.flashspot { background-color: white; }
+
+/* 活动热区涟漪：默认是 white 20%，浅色下压在奶油顶栏上完全看不见。 */
+.ripple-box {
+  background-color: color.change(p.$text, $alpha: .2);
+  box-shadow: 0 0 2px 2px color.change(p.$text, $alpha: .2);
+}
+
+.search-section .search-section-separator { background-color: transparent; }
+.popup-separator-menu-item { border: none !important; }
+.candidate-page-button-previous,
+.candidate-page-button-next { box-shadow: none; }
+
+.run-dialog .run-dialog-description { color: p.$secondary; }
+.dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description { color: p.$secondary; }
+.conflicting-session-dialog-content .conflicting-session-dialog-desc-warning {
+  color: p.$warning-color;
+  background-color: color.change(p.$warning, $alpha: .1);
+}
+
+/* 快捷设置里的零散项 */
+.quick-settings-system-item .power-item:insensitive { background-color: transparent; }
+.device-subtitle { color: p.$secondary; }
+.background-apps-quick-toggle { background-color: transparent; }
+
+/* 裸 .user-icon（用户列表等没有祖先选择器的场合） */
+.user-icon {
+  background-color: p.$control;
+  color: p.$text;
+}
+.user-icon.user-avatar { box-shadow: inset 0 0 0 1px p.$line; }
+
+/* LookingGlass：Yaru 把它钉成常暗（_tweaks.scss:60-73）。两变体都用巧克力底 +
+   奶油字，按钮用奶油叠加色——深色变体里这等价于 $control / $hover，但浅色变体
+   的 $control / $hover 是巧克力叠加色，压在巧克力底上看不见，所以不能直接用。
+   默认主题给这些控件写了一串 :focus:hover / :active:focus / :checked:active
+   复合态，特异性更高，这里统一用 !important 压住。 */
+#LookingGlassDialog {
+  background-color: color.change(p.$chocolate, $alpha: .98);
+  color: p.$cream;
+}
+
+#LookingGlassDialog > #Toolbar { background-color: transparent; }
+
+#LookingGlassDialog .notebook-tab {
+  color: p.$cream !important;
+  background-color: transparent !important;
+
+  &:hover, &:focus { background-color: color.change(p.$cream, $alpha: .1) !important; }
+  &:active { background-color: color.change(p.$cream, $alpha: .14) !important; }
+  &:checked, &:selected {
+    background-color: color.change(p.$cream, $alpha: .18) !important;
+    &:hover { background-color: color.change(p.$cream, $alpha: .22) !important; }
+  }
+  &:insensitive { color: color.change(p.$cream, $alpha: .5) !important; }
+}
+
+#LookingGlassPropertyInspector {
+  background-color: p.$chocolate;
+  color: p.$cream;
+  border-color: color.change(p.$cream, $alpha: .1);
+}
+
+#LookingGlassDebugFlags .lg-debug-flag-button,
+#LookingGlassPropertyInspector .lg-obj-inspector-close-button,
+#LookingGlassPropertyInspector .lg-obj-inspector-button,
+#LookingGlassDialog > #Toolbar .lg-toolbar-button {
+  color: p.$cream !important;
+  background-color: color.change(p.$cream, $alpha: .09) !important;
+
+  &:hover { background-color: color.change(p.$cream, $alpha: .13) !important; }
+  &:active { background-color: color.change(p.$cream, $alpha: .18) !important; }
+  &:checked { background-color: color.change(p.$cream, $alpha: .17) !important; }
+  &:insensitive { color: color.change(p.$cream, $alpha: .5) !important; }
+}
+
+#LookingGlassExtensions .lg-extension,
+#LookingGlassWindows .lg-window {
+  color: p.$cream;
+  background-color: color.change(p.$cream, $alpha: .09);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+#LookingGlassExtensions .lg-extension .lg-extension-name { color: p.$cream !important; }
+#LookingGlassExtensions .lg-extensions-none { color: color.change(p.$cream, $alpha: .5); }
+
+.lg-dialog StEntry {
+  background-color: color.change(p.$cream, $alpha: .09);
+  color: color.change(p.$cream, $alpha: .7);
+  &:hover, &:focus, &:focus:hover { background-color: color.change(p.$cream, $alpha: .13); color: p.$cream; }
+  &:insensitive { background-color: color.change(p.$cream, $alpha: .06); color: color.change(p.$cream, $alpha: .5); }
+  StLabel.hint-text { color: color.change(p.$cream, $alpha: .7); }
+}
+
+.lg-dialog .actor-link {
+  color: color.change(p.$cream, $alpha: .8);
+  &:hover, &:active { color: p.$cream; }
+}
+
+/* 锁屏容器兜底：默认主题给 .unlock-dialog 写了 #fafafb，浮层里没被本主题覆盖的
+   子控件会退回默认灰白。锁屏恒定深底（压在壁纸上），所以统一用奶油端。 */
+.unlock-dialog {
+  color: p.$cream;
+
+  .caps-lock-warning-label,
+  .login-dialog-message-warning { color: p.$warning-on-dark; }
+
+  .login-dialog-message,
+  .login-dialog-message-hint { color: color.change(p.$cream, $alpha: .9); }
+
+  .login-dialog-auth-list-item-title { color: p.$cream; }
+  .login-dialog-auth-list-item-subtitle { color: color.change(p.$cream, $alpha: .8); }
+
+  .login-dialog-item-icon {
+    color: p.$cream;
+    &:hover { background-color: color.change(p.$cream, $alpha: .1); }
+  }
+
+  .web-login-title-label,
+  .web-login-url-label,
+  .web-login-url-label-long,
+  .web-login-code-title-label,
+  .web-login-code-label,
+  .web-login-prompt { color: p.$cream !important; }
+}
+
+.unlock-dialog-notification-count-text {
+  color: p.$cream;
+  background-color: color.change(p.$cream, $alpha: .1);
 }
 
 /* Window List 的覆盖样式不在主题里：扩展样式表会压过主题样式，这里写不生效。

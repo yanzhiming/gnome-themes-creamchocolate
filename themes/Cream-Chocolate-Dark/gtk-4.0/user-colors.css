@@ -7,6 +7,8 @@
 /* 禁用态的圆点。GTK 3 没有 filter: Opacity，只能给实色；用 $disabled 的话
    浅色下会比启用态的白色圆点还深、还显眼，所以往 $knob 方向收浅。
    深色保持 $disabled 不变。 */
+/* 锁屏和 GDM 登录界面恒定深底，警告色不能跟着变体走：浅色端的琥珀压在壁纸上
+   几乎看不见。这里固定取深色端的琥珀，深色变体的 $warning 直接复用它。 */
 /* SPDX-License-Identifier: Apache-2.0 */
 /* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
 /* SPDX-License-Identifier: Apache-2.0 */
@@ -92,7 +94,7 @@ scale {
    （暗色深底所以看不出来）。box-shadow: none 时线消失，已确认是它。
    改成单层、无 spread、大模糊：边界处 alpha 只有峰值的一半左右，台阶消失。 */
 window.csd {
-  box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.18);
+  box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.32);
 }
 
 /* 窗口、工具栏、侧栏与内容区。

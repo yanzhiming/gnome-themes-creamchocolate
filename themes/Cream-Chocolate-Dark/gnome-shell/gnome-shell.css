@@ -7,6 +7,8 @@
 /* 禁用态的圆点。GTK 3 没有 filter: Opacity，只能给实色；用 $disabled 的话
    浅色下会比启用态的白色圆点还深、还显眼，所以往 $knob 方向收浅。
    深色保持 $disabled 不变。 */
+/* 锁屏和 GDM 登录界面恒定深底，警告色不能跟着变体走：浅色端的琥珀压在壁纸上
+   几乎看不见。这里固定取深色端的琥珀，深色变体的 $warning 直接复用它。 */
 /* SPDX-License-Identifier: Apache-2.0 */
 /* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
 /* 顶栏与概览 */
@@ -830,6 +832,8 @@
 /* 系统对话框、屏上提示、截图与切换器 */
 .modal-dialog,
 .osd-window,
+.resize-popup,
+.pad-osd-window,
 .osd-monitor-label,
 .osd-break-countdown-label,
 .switcher-list,
@@ -916,14 +920,20 @@
 .screenshot-ui-close-button {
   background-color: rgb(54, 46, 40);
   color: #F8F3E8;
+  /* 默认主题是 lighten(基色) 一路变亮（Yaru _window-picker.scss:46-52）。
+     $surface / $inset 在浅色下是「悬浮变亮、按下变暗」，方向没问题；深色下
+     $surface 是巧克力（比 $card 暗）、$inset 比 $card 亮，正好反过来，悬浮变暗、
+     按下变亮。所以深色改成按 $text 叠加的实色，两态都变亮。
+     不用半透明的 $hover / $pressed：默认主题给的是 0.98 alpha 的近实色，
+     换成半透明会把底下的窗口缩略图整片透出来。 */
 }
 .window-close:hover,
 .screenshot-ui-close-button:hover {
-  background-color: #302822;
+  background-color: rgb(73, 66, 59);
 }
 .window-close:active,
 .screenshot-ui-close-button:active {
-  background-color: rgb(62, 54, 48);
+  background-color: rgb(81, 74, 67);
 }
 
 /* 截图与录屏 */
@@ -1334,7 +1344,9 @@ StEntry {
   box-shadow: inset 0 0 0 2px #E2CCB0;
 }
 
-/* 窗口平铺/循环选择/放大镜/截图等屏幕 overlay */
+/* 窗口平铺/循环选择/放大镜/截图等屏幕 overlay。
+   $highlight 是两变体共用的固定浅棕，压在浅色背景上几乎看不见，统一改用
+   $accent（浅色端是按巧克力混深的一档），并把 alpha 提上去。 */
 .cycler-highlight {
   border: 5px solid #E2CCB0;
 }
@@ -1344,7 +1356,7 @@ StEntry {
 }
 
 .select-area-rubberband {
-  background-color: rgba(226, 204, 176, 0.3);
+  background-color: rgba(226, 204, 176, 0.35);
   border: 1px solid #E2CCB0;
 }
 
@@ -1354,13 +1366,13 @@ StEntry {
 }
 
 .ripple-pointer-location {
-  background-color: rgba(226, 204, 176, 0.35);
+  background-color: rgba(226, 204, 176, 0.4);
   box-shadow: 0 0 2px 2px #E2CCB0;
 }
 
 .pie-timer {
   -pie-border-color: #E2CCB0;
-  -pie-background-color: rgba(226, 204, 176, 0.4);
+  -pie-background-color: rgba(226, 204, 176, 0.45);
 }
 
 /* 屏幕键盘与 emoji 面板（OSD 浮层，恒定深底） */
@@ -1952,9 +1964,327 @@ StEntry {
   background-color: transparent;
 }
 
+#unlockDialogNotifications > .vhandle,
+#unlockDialogNotifications > .hhandle {
+  background-color: rgba(248, 243, 232, 0.3);
+}
+#unlockDialogNotifications > .vhandle:hover, #unlockDialogNotifications > .vhandle:focus,
+#unlockDialogNotifications > .hhandle:hover,
+#unlockDialogNotifications > .hhandle:focus {
+  background-color: rgba(248, 243, 232, 0.5);
+}
 #unlockDialogNotifications > .vhandle:active,
 #unlockDialogNotifications > .hhandle:active {
   background-color: rgba(248, 243, 232, 0.5);
+}
+
+/* ================================================================== *
+ * 补齐覆盖：默认主题里写死灰白/蓝、此前没被本主题覆盖到的控件。
+ * 选择器与默认主题一一对应（同特异性，靠后加载取胜）；默认带 !important 的
+ * 这里同样带 !important。
+ * ================================================================== */
+/* 滚动条（默认 mix(#ffffff,#36363a) 灰） */
+StScrollBar StBin#trough {
+  background-color: transparent;
+}
+
+StScrollBar > .vhandle,
+StScrollBar > .hhandle {
+  background-color: rgba(248, 243, 232, 0.2);
+}
+StScrollBar > .vhandle:hover,
+StScrollBar > .hhandle:hover {
+  background-color: rgb(192, 186, 177);
+}
+StScrollBar > .vhandle:active,
+StScrollBar > .hhandle:active {
+  background-color: #E2CCB0;
+}
+
+/* 音频设备选择对话框（默认 st-lighten(#36363a) 灰） */
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device {
+  color: #F8F3E8;
+  background-color: transparent;
+}
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:focus {
+  color: #F8F3E8;
+  background-color: rgba(248, 243, 232, 0.1);
+}
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:focus:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:active {
+  background-color: rgba(248, 243, 232, 0.14);
+}
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:active:hover, .audio-device-selection-dialog .audio-selection-box .audio-selection-device:active:focus {
+  background-color: rgba(248, 243, 232, 0.14);
+}
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:highlighted, .audio-device-selection-dialog .audio-selection-box .audio-selection-device:selected, .audio-device-selection-dialog .audio-selection-box .audio-selection-device:checked {
+  background-color: rgba(248, 243, 232, 0.06);
+}
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:highlighted:hover, .audio-device-selection-dialog .audio-selection-box .audio-selection-device:selected:hover, .audio-device-selection-dialog .audio-selection-box .audio-selection-device:checked:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:highlighted:active, .audio-device-selection-dialog .audio-selection-box .audio-selection-device:selected:active, .audio-device-selection-dialog .audio-selection-box .audio-selection-device:checked:active {
+  background-color: rgba(248, 243, 232, 0.14);
+}
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:insensitive {
+  color: rgb(160, 154, 145);
+  background-color: rgba(248, 243, 232, 0.03);
+}
+
+/* 屏幕键盘底板与长按子键浮层（默认 #2e2e33 灰） */
+#keyboard {
+  background-color: rgba(48, 40, 34, 0.78);
+  box-shadow: inset 0 1px 0 0 rgba(248, 243, 232, 0.14);
+}
+
+.keyboard-subkeys-boxpointer {
+  -arrow-background-color: rgba(48, 40, 34, 0.78);
+  -arrow-border-color: rgba(248, 243, 232, 0.14);
+}
+
+/* 二维码：两个变体都固定浅底，深色下换成深底会扫不出来（Yaru _qr-code.scss） */
+.qr-code {
+  background-color: #F8F3E8;
+  border-color: #F8F3E8;
+  color: #302822;
+}
+
+/* 截图的窗口选择框：默认主题给了透明边框和透明对勾，本主题只改了选中态，
+   基础态要补上，否则边框宽度塌成 0。 */
+.screenshot-ui-window-selector-window-border {
+  border: 6px transparent;
+}
+
+.screenshot-ui-window-selector-check {
+  color: transparent;
+}
+
+/* 概览里的工作区背景：Yaru 暗色 0 4px 16px 4px rgba(0,0,0,.2)、浅色 .05。 */
+.workspace-background {
+  box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 零散语义项：默认主题里写死成与变体无关的灰白/蓝 */
+.hidden {
+  color: transparent;
+}
+
+.lightbox {
+  background-color: black;
+}
+
+.flashspot {
+  background-color: white;
+}
+
+/* 活动热区涟漪：默认是 white 20%，浅色下压在奶油顶栏上完全看不见。 */
+.ripple-box {
+  background-color: rgba(248, 243, 232, 0.2);
+  box-shadow: 0 0 2px 2px rgba(248, 243, 232, 0.2);
+}
+
+.search-section .search-section-separator {
+  background-color: transparent;
+}
+
+.popup-separator-menu-item {
+  border: none !important;
+}
+
+.candidate-page-button-previous,
+.candidate-page-button-next {
+  box-shadow: none;
+}
+
+.run-dialog .run-dialog-description {
+  color: rgb(192, 186, 177);
+}
+
+.dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description {
+  color: rgb(192, 186, 177);
+}
+
+.conflicting-session-dialog-content .conflicting-session-dialog-desc-warning {
+  color: #D2A654;
+  background-color: rgba(210, 166, 84, 0.1);
+}
+
+/* 快捷设置里的零散项 */
+.quick-settings-system-item .power-item:insensitive {
+  background-color: transparent;
+}
+
+.device-subtitle {
+  color: rgb(192, 186, 177);
+}
+
+.background-apps-quick-toggle {
+  background-color: transparent;
+}
+
+/* 裸 .user-icon（用户列表等没有祖先选择器的场合） */
+.user-icon {
+  background-color: rgba(248, 243, 232, 0.06);
+  color: #F8F3E8;
+}
+
+.user-icon.user-avatar {
+  box-shadow: inset 0 0 0 1px rgba(248, 243, 232, 0.14);
+}
+
+/* LookingGlass：Yaru 把它钉成常暗（_tweaks.scss:60-73）。两变体都用巧克力底 +
+   奶油字，按钮用奶油叠加色——深色变体里这等价于 $control / $hover，但浅色变体
+   的 $control / $hover 是巧克力叠加色，压在巧克力底上看不见，所以不能直接用。
+   默认主题给这些控件写了一串 :focus:hover / :active:focus / :checked:active
+   复合态，特异性更高，这里统一用 !important 压住。 */
+#LookingGlassDialog {
+  background-color: rgba(48, 40, 34, 0.98);
+  color: #F8F3E8;
+}
+
+#LookingGlassDialog > #Toolbar {
+  background-color: transparent;
+}
+
+#LookingGlassDialog .notebook-tab {
+  color: #F8F3E8 !important;
+  background-color: transparent !important;
+}
+#LookingGlassDialog .notebook-tab:hover, #LookingGlassDialog .notebook-tab:focus {
+  background-color: rgba(248, 243, 232, 0.1) !important;
+}
+#LookingGlassDialog .notebook-tab:active {
+  background-color: rgba(248, 243, 232, 0.14) !important;
+}
+#LookingGlassDialog .notebook-tab:checked, #LookingGlassDialog .notebook-tab:selected {
+  background-color: rgba(248, 243, 232, 0.18) !important;
+}
+#LookingGlassDialog .notebook-tab:checked:hover, #LookingGlassDialog .notebook-tab:selected:hover {
+  background-color: rgba(248, 243, 232, 0.22) !important;
+}
+#LookingGlassDialog .notebook-tab:insensitive {
+  color: rgba(248, 243, 232, 0.5) !important;
+}
+
+#LookingGlassPropertyInspector {
+  background-color: #302822;
+  color: #F8F3E8;
+  border-color: rgba(248, 243, 232, 0.1);
+}
+
+#LookingGlassDebugFlags .lg-debug-flag-button,
+#LookingGlassPropertyInspector .lg-obj-inspector-close-button,
+#LookingGlassPropertyInspector .lg-obj-inspector-button,
+#LookingGlassDialog > #Toolbar .lg-toolbar-button {
+  color: #F8F3E8 !important;
+  background-color: rgba(248, 243, 232, 0.09) !important;
+}
+#LookingGlassDebugFlags .lg-debug-flag-button:hover,
+#LookingGlassPropertyInspector .lg-obj-inspector-close-button:hover,
+#LookingGlassPropertyInspector .lg-obj-inspector-button:hover,
+#LookingGlassDialog > #Toolbar .lg-toolbar-button:hover {
+  background-color: rgba(248, 243, 232, 0.13) !important;
+}
+#LookingGlassDebugFlags .lg-debug-flag-button:active,
+#LookingGlassPropertyInspector .lg-obj-inspector-close-button:active,
+#LookingGlassPropertyInspector .lg-obj-inspector-button:active,
+#LookingGlassDialog > #Toolbar .lg-toolbar-button:active {
+  background-color: rgba(248, 243, 232, 0.18) !important;
+}
+#LookingGlassDebugFlags .lg-debug-flag-button:checked,
+#LookingGlassPropertyInspector .lg-obj-inspector-close-button:checked,
+#LookingGlassPropertyInspector .lg-obj-inspector-button:checked,
+#LookingGlassDialog > #Toolbar .lg-toolbar-button:checked {
+  background-color: rgba(248, 243, 232, 0.17) !important;
+}
+#LookingGlassDebugFlags .lg-debug-flag-button:insensitive,
+#LookingGlassPropertyInspector .lg-obj-inspector-close-button:insensitive,
+#LookingGlassPropertyInspector .lg-obj-inspector-button:insensitive,
+#LookingGlassDialog > #Toolbar .lg-toolbar-button:insensitive {
+  color: rgba(248, 243, 232, 0.5) !important;
+}
+
+#LookingGlassExtensions .lg-extension,
+#LookingGlassWindows .lg-window {
+  color: #F8F3E8;
+  background-color: rgba(248, 243, 232, 0.09);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+#LookingGlassExtensions .lg-extension .lg-extension-name {
+  color: #F8F3E8 !important;
+}
+
+#LookingGlassExtensions .lg-extensions-none {
+  color: rgba(248, 243, 232, 0.5);
+}
+
+.lg-dialog StEntry {
+  background-color: rgba(248, 243, 232, 0.09);
+  color: rgba(248, 243, 232, 0.7);
+}
+.lg-dialog StEntry:hover, .lg-dialog StEntry:focus, .lg-dialog StEntry:focus:hover {
+  background-color: rgba(248, 243, 232, 0.13);
+  color: #F8F3E8;
+}
+.lg-dialog StEntry:insensitive {
+  background-color: rgba(248, 243, 232, 0.06);
+  color: rgba(248, 243, 232, 0.5);
+}
+.lg-dialog StEntry StLabel.hint-text {
+  color: rgba(248, 243, 232, 0.7);
+}
+
+.lg-dialog .actor-link {
+  color: rgba(248, 243, 232, 0.8);
+}
+.lg-dialog .actor-link:hover, .lg-dialog .actor-link:active {
+  color: #F8F3E8;
+}
+
+/* 锁屏容器兜底：默认主题给 .unlock-dialog 写了 #fafafb，浮层里没被本主题覆盖的
+   子控件会退回默认灰白。锁屏恒定深底（压在壁纸上），所以统一用奶油端。 */
+.unlock-dialog {
+  color: #F8F3E8;
+}
+.unlock-dialog .caps-lock-warning-label,
+.unlock-dialog .login-dialog-message-warning {
+  color: #D2A654;
+}
+.unlock-dialog .login-dialog-message,
+.unlock-dialog .login-dialog-message-hint {
+  color: rgba(248, 243, 232, 0.9);
+}
+.unlock-dialog .login-dialog-auth-list-item-title {
+  color: #F8F3E8;
+}
+.unlock-dialog .login-dialog-auth-list-item-subtitle {
+  color: rgba(248, 243, 232, 0.8);
+}
+.unlock-dialog .login-dialog-item-icon {
+  color: #F8F3E8;
+}
+.unlock-dialog .login-dialog-item-icon:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+.unlock-dialog .web-login-title-label,
+.unlock-dialog .web-login-url-label,
+.unlock-dialog .web-login-url-label-long,
+.unlock-dialog .web-login-code-title-label,
+.unlock-dialog .web-login-code-label,
+.unlock-dialog .web-login-prompt {
+  color: #F8F3E8 !important;
+}
+
+.unlock-dialog-notification-count-text {
+  color: #F8F3E8;
+  background-color: rgba(248, 243, 232, 0.1);
 }
 
 /* Window List 的覆盖样式不在主题里：扩展样式表会压过主题样式，这里写不生效。

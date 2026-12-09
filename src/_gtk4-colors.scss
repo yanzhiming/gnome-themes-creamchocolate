@@ -83,7 +83,11 @@ scale { ---slider-border-color: #{p.$slider-border}; }
    （暗色深底所以看不出来）。box-shadow: none 时线消失，已确认是它。
    改成单层、无 spread、大模糊：边界处 alpha 只有峰值的一半左右，台阶消失。 */
 window.csd {
-  box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.18);
+  @if p.$is-dark {
+    box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.32);
+  } @else {
+    box-shadow: 0 0 16px 0 rgba(0, 0, 0, 0.18);
+  }
 }
 
 @include gtk-controls.colors($libadwaita: true);

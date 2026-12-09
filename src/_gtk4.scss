@@ -8,3 +8,9 @@
 
 /* 不使用 libadwaita 的普通 GTK 4 应用读不到那些变量，需要完整的控件规则。 */
 @include gtk-controls.colors;
+
+/* Yaru gtk/src/default/gtk-4.0/_tweaks.scss:9-13：notebook 标签页上的输入框在深色下
+   会被底色淹没，这里把底色提亮一档。 */
+@if p.$is-dark {
+  notebook entry { background-color: p.$hover; }
+}

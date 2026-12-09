@@ -85,3 +85,17 @@ StButton.login-dialog-button {
 .login-dialog-auth-menu-button-popup .login-dialog-auth-menu-item-box-description {
   color: p.$secondary;
 }
+
+/* 默认主题里写死灰白的零散控件 */
+.login-dialog .caps-lock-warning-label,
+.login-dialog .login-dialog-message-warning { color: p.$warning-color; }
+
+.login-dialog-item-icon {
+  color: p.$text;
+  &:hover { background-color: p.$hover; }
+}
+
+.web-login-title-label { color: p.$secondary; }
+.web-login-url-label,
+.web-login-code-title-label,
+.web-login-code-label { color: p.$text; }

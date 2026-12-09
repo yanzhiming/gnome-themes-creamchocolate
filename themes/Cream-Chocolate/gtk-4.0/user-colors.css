@@ -7,6 +7,8 @@
 /* 禁用态的圆点。GTK 3 没有 filter: Opacity，只能给实色；用 $disabled 的话
    浅色下会比启用态的白色圆点还深、还显眼，所以往 $knob 方向收浅。
    深色保持 $disabled 不变。 */
+/* 锁屏和 GDM 登录界面恒定深底，警告色不能跟着变体走：浅色端的琥珀压在壁纸上
+   几乎看不见。这里固定取深色端的琥珀，深色变体的 $warning 直接复用它。 */
 /* SPDX-License-Identifier: Apache-2.0 */
 /* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
 /* SPDX-License-Identifier: Apache-2.0 */

@@ -7,6 +7,8 @@
 /* 禁用态的圆点。GTK 3 没有 filter: Opacity，只能给实色；用 $disabled 的话
    浅色下会比启用态的白色圆点还深、还显眼，所以往 $knob 方向收浅。
    深色保持 $disabled 不变。 */
+/* 锁屏和 GDM 登录界面恒定深底，警告色不能跟着变体走：浅色端的琥珀压在壁纸上
+   几乎看不见。这里固定取深色端的琥珀，深色变体的 $warning 直接复用它。 */
 /* SPDX-License-Identifier: Apache-2.0 */
 /* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
 #lockDialogGroup {
@@ -171,4 +173,27 @@ StButton.login-dialog-button:insensitive {
 .login-dialog-auth-list-item-subtitle,
 .login-dialog-auth-menu-button-popup .login-dialog-auth-menu-item-box-description {
   color: rgb(192, 186, 177);
+}
+
+/* 默认主题里写死灰白的零散控件 */
+.login-dialog .caps-lock-warning-label,
+.login-dialog .login-dialog-message-warning {
+  color: #D2A654;
+}
+
+.login-dialog-item-icon {
+  color: #F8F3E8;
+}
+.login-dialog-item-icon:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+
+.web-login-title-label {
+  color: rgb(192, 186, 177);
+}
+
+.web-login-url-label,
+.web-login-code-title-label,
+.web-login-code-label {
+  color: #F8F3E8;
 }

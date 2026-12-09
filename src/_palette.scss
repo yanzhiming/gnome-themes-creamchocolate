@@ -54,7 +54,10 @@ $grid-line: color.change($text, $alpha: .085);
 $error: if(sass($is-dark): #D08A7C; else: #A8453B);
 $error-fg: if(sass($is-dark): $chocolate; else: $cream);
 $error-color: if(sass($is-dark): #D99B8D; else: $error);
-$warning: if(sass($is-dark): #D2A654; else: #8A6419);
+/* 锁屏和 GDM 登录界面恒定深底，警告色不能跟着变体走：浅色端的琥珀压在壁纸上
+   几乎看不见。这里固定取深色端的琥珀，深色变体的 $warning 直接复用它。 */
+$warning-on-dark: #D2A654;
+$warning: if(sass($is-dark): $warning-on-dark; else: #8A6419);
 $warning-fg: if(sass($is-dark): $chocolate; else: $cream);
 $warning-color: if(sass($is-dark): $warning; else: #7F5D12);
 $success: if(sass($is-dark): #84B48E; else: #4B7A52);
