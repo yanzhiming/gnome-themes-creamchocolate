@@ -3,11 +3,13 @@
 set -euo pipefail
 
 UNINSTALL_GDM=1
+UNINSTALL_FLATPAK=1
 while (( $# )); do
   case "$1" in
     --no-gdm) UNINSTALL_GDM=0 ;;
+    --no-flatpak) UNINSTALL_FLATPAK=0 ;;
     -h|--help)
-      printf '用法：./uninstall.sh [--no-gdm]\n\n  --no-gdm  不卸载 GDM 登录主题\n'
+      printf '用法：./uninstall.sh [--no-gdm] [--no-flatpak]\n\n  --no-gdm      不卸载 GDM 登录主题\n  --no-flatpak  不撤销 Flatpak 授权\n'
       exit 0
       ;;
     *)
@@ -62,6 +64,29 @@ if command -v gsettings >/dev/null 2>&1; then
 fi
 rm -f -- "$wallpaper_xml" "$previous_wallpaper"
 rm -rf -- "$background_dir"
+
+# Flatpak：只撤销安装脚本写入的授权，用户其他 override 保留。
+flatpak_record="$CONFIG_DIR/cream-chocolate/flatpak-filesystems"
+if (( UNINSTALL_FLATPAK )) && [[ -s "$flatpak_record" ]]; then
+  if command -v flatpak >/dev/null 2>&1; then
+    while IFS= read -r path; do
+      [[ -n "$path" ]] || continue
+      if flatpak override --user --nofilesystem="$path"; then
+        printf '已撤销 Flatpak 授权：%s\n' "$path"
+      else
+        printf '未能撤销 Flatpak 授权：%s\n' "$path" >&2
+      fi
+    done < "$flatpak_record"
+    rm -f -- "$flatpak_record"
+  else
+    printf '未找到 flatpak，未撤销 Flatpak 授权；可手动运行：\n' >&2
+    while IFS= read -r path; do
+      [[ -n "$path" ]] || continue
+      printf '  flatpak override --user --nofilesystem="%s"\n' "$path" >&2
+    done < "$flatpak_record"
+  fi
+fi
+
 rmdir --ignore-fail-on-non-empty "$CONFIG_DIR/cream-chocolate" 2>/dev/null || true
 printf '已移除壁纸与背景描述文件。\n'
 

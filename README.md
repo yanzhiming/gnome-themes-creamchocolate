@@ -50,6 +50,7 @@
 - 写入 libadwaita 的样式导入
 - 启用 `cream-chocolate.service`
 - 安装两组壁纸，并把默认背景设为第一组
+- 写入 Flatpak 只读授权，让沙盒里的 GTK 3 与 GTK 4 应用跟随主题；加 `--no-flatpak` 可跳过
 - 安装 GDM 登录主题；加 `--no-gdm` 可跳过
 
 装完之后：
@@ -133,8 +134,22 @@ gnome-extensions enable retray@yanzhiming.com
 ```
 
 - 重新打开应用后生效，之后跟随应用当前的浅深色切换
-- Flatpak 应用使用沙盒中的 GTK 用户配置和可见路径
 - 恢复时移除这条导入
+
+### Flatpak 应用
+
+沙盒的 `XDG_CONFIG_HOME` 是 `~/.var/app/<应用 ID>/config`，也看不到主机的 `~/.local/share/themes`，所以 Flatpak 应用默认不跟随主题。`install.sh` 写一条全局（不带应用 ID）用户级 override，只读放行三处：
+
+| 授权 | 作用 |
+| --- | --- |
+| `xdg-config/gtk-4.0` | libadwaita 应用读主机用户样式 |
+| `xdg-data/themes` | GTK 3 与非 libadwaita 的 GTK 4 应用按主题名找主题目录 |
+| 主题目录绝对路径 | 让 `gtk.css` 里那条绝对路径 `@import` 能解析 |
+
+- 不需要设置 `GTK_THEME`：沙盒里的 GTK 已经能读到主机的 `gtk-theme-name`，深浅色随主机切换，切换后重启 Flatpak 应用生效
+- 目标路径已被 `home` 等更宽的授权覆盖时不会重复写入，也不会把已有的读写授权降级成只读
+- 只读挂载会遮住应用自身 `~/.var/app/<应用 ID>/config/gtk-4.0` 与 `data/themes` 下的同名文件
+- 加 `--no-flatpak` 可跳过；撤销见「卸载」
 
 ### Ptyxis（GNOME 终端）
 
@@ -153,11 +168,13 @@ ptyxis --import-palette Cream-Chocolate.palette
 
 | 命令 | 作用 |
 | --- | --- |
-| `./uninstall.sh` | 主题、用户样式导入、Qt 配置、切换服务、壁纸与 GDM 登录主题 |
+| `./uninstall.sh` | 主题、用户样式导入、Qt 配置、切换服务、壁纸、Flatpak 授权与 GDM 登录主题 |
 | `./uninstall.sh --no-gdm` | 同上，保留 GDM 登录主题 |
+| `./uninstall.sh --no-flatpak` | 同上，保留 Flatpak 授权 |
 | `sudo ./uninstall-gdm.sh` | 只卸载 GDM 登录主题 |
 
 - 卸载后重新登录，并在 GNOME 优化中把 Shell 和旧版应用程序主题改为其他主题
+- Flatpak 只撤销安装时记录的那几条授权，其余 override 保留；撤销后全局 override 里会留下对应的 `!路径` 否定项，重新安装会自动替换
 
 ## 配色
 
@@ -194,7 +211,7 @@ ptyxis --import-palette Cream-Chocolate.palette
 | [`src/_palette.scss`](src/_palette.scss) | 基色与派生色 |
 | [`wallpapers/`](wallpapers/) | 两组壁纸（柔和、细线）的浅色与深色版本，2160×1440 |
 | [`session/`](session/) | 浅深色切换服务、GDM 明暗同步与 Qt 主题配置 |
-| `build.sh` · `install.sh` · `uninstall.sh` | 生成样式，管理用户级主题、样式导入、Qt 配置、切换服务与 GDM 安装 |
+| `build.sh` · `install.sh` · `uninstall.sh` | 生成样式，管理用户级主题、样式导入、Qt 配置、切换服务、Flatpak 授权与 GDM 安装 |
 | `install-gdm.sh` · `uninstall-gdm.sh` | 安装与卸载 GDM 登录主题（浅色与深色） |
 
 ### 实现要点

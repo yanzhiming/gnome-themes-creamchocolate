@@ -3,11 +3,13 @@
 set -euo pipefail
 
 INSTALL_GDM=1
+INSTALL_FLATPAK=1
 while (( $# )); do
   case "$1" in
     --no-gdm) INSTALL_GDM=0 ;;
+    --no-flatpak) INSTALL_FLATPAK=0 ;;
     -h|--help)
-      printf '用法：./install.sh [--no-gdm]\n\n  --no-gdm  不安装 GDM 登录主题\n'
+      printf '用法：./install.sh [--no-gdm] [--no-flatpak]\n\n  --no-gdm      不安装 GDM 登录主题\n  --no-flatpak  不写入 Flatpak 授权\n'
       exit 0
       ;;
     *)
@@ -62,6 +64,54 @@ else
   install -Dm644 "$staged" "$gtk4_user_css"
   rm -f -- "$staged"
   printf '已在 %s 最前面加入主题导入，原有规则保持不变。\n' "$gtk4_user_css"
+fi
+
+# Flatpak 沙盒看不到主机的用户样式和主题目录，GTK 只能回退到 Adwaita。
+# 全局（不带 APP ID）用户级 override 只读放行三处；用户已有的更宽授权不降级。
+flatpak_covers() {
+  local path="$1" entry="$2"
+  case "$entry" in
+    host) return 0 ;;
+    home) [[ "$path" == "$HOME"/* ]] ;;
+    home/*) entry="$HOME/${entry#home/}"; [[ "$path" == "$entry" || "$path" == "$entry"/* ]] ;;
+    *) [[ "$path" == "$entry" || "$path" == "$entry"/* ]] ;;
+  esac
+}
+
+if (( INSTALL_FLATPAK )); then
+  if ! command -v flatpak >/dev/null 2>&1; then
+    printf '未找到 flatpak，跳过 Flatpak 授权。\n' >&2
+  else
+    flatpak_record="$CONFIG_DIR/cream-chocolate/flatpak-filesystems"
+    install -d "$CONFIG_DIR/cream-chocolate"
+    granted="$(flatpak override --user --show 2>/dev/null |
+               sed -n 's/^filesystems=//p' | tr ';' '\n' || true)"
+    for path in xdg-config/gtk-4.0 xdg-data/themes "$THEME_DIR"; do
+      covered=0
+      while IFS= read -r entry; do
+        [[ -n "$entry" ]] || continue
+        # 否定项（!路径）是撤销留下的拒绝，重新授权会替换它，不能算已覆盖。
+        case "$entry" in
+          !*) continue ;;
+        esac
+        entry="${entry%:ro}"
+        entry="${entry%:create}"
+        entry="${entry%:rw}"
+        if flatpak_covers "$path" "$entry"; then
+          covered=1
+        fi
+      done <<<"$granted"
+      if (( covered )); then
+        printf 'Flatpak 已覆盖 %s，未改动。\n' "$path"
+      elif flatpak override --user --filesystem="$path:ro"; then
+        grep -qxF -- "$path" "$flatpak_record" 2>/dev/null ||
+          printf '%s\n' "$path" >> "$flatpak_record"
+        printf '已写入 Flatpak 只读授权：%s\n' "$path"
+      else
+        printf '未能写入 Flatpak 授权：%s\n' "$path" >&2
+      fi
+    done
+  fi
 fi
 
 # Qt 默认不读 GTK 主题配色，需要 gtk3 平台主题插件桥接。
