@@ -513,15 +513,19 @@ stackswitcher button:hover {
   background-color: rgba(248, 243, 232, 0.1);
 }
 
+/* 菜单项（GtkModelButton）。GTK4 弹出菜单悬停时会同时点亮 :hover 和 :selected，
+   这里跟随 libadwaita：两态都用 10% 文字色叠加，按下用 14%，勾选状态由
+   GtkModelButton 自带的勾选指示器表达。若把 :checked/:selected 铺成实心
+   $selection，悬停项会变成高对比色块，看上去像多出来的背景外框。 */
 modelbutton {
   color: #F8F3E8;
 }
-modelbutton:hover {
+modelbutton:hover, modelbutton:selected {
   background-color: rgba(248, 243, 232, 0.1);
   color: #F8F3E8;
 }
-modelbutton:active, modelbutton:checked, modelbutton:selected {
-  background-color: rgb(105, 92, 79);
+modelbutton:active {
+  background-color: rgba(248, 243, 232, 0.14);
   color: #F8F3E8;
 }
 modelbutton:disabled {
@@ -603,10 +607,11 @@ flowbox flowboxchild:selected {
 .menuitem {
   background-color: rgb(54, 46, 40);
   color: #F8F3E8;
+  /* 只给菜单项上色。容器自身的 :hover 会把整块弹层（含 GTK 为阴影预留的
+     表面边缘）一起铺上 10% 悬停色，菜单项高亮之外就多出一圈半透明外框。 */
 }
-.context-menu menuitem:hover, .context-menu:hover,
-.menuitem menuitem:hover,
-.menuitem:hover {
+.context-menu menuitem:hover,
+.menuitem menuitem:hover {
   background-color: rgba(248, 243, 232, 0.1);
 }
 .context-menu menuitem:disabled, .context-menu:disabled,
@@ -645,6 +650,17 @@ scale.fine-tune > trough > slider {
  * ================================================================== */
 popover.background {
   background-color: transparent;
+}
+
+/* 终端（Ptyxis）右键菜单：它会在 .window-contents 里用自己的 provider
+   （优先级 USER+1）把 popover > contents 涂成终端标题栏色（alpha ≥ 0.85），
+   菜单会透出终端底色。这里用同色的不透明渐变盖住它的 background-color，
+   让菜单底色回到主题卡片色。
+   菜单内容的外沿 padding 不要覆盖：保持 libadwaita 默认的 6px，否则菜单项、
+   高亮和分隔线会直接贴到圆角边缘。悬停时外层那一圈半透明外框来自
+   .context-menu:hover，见 _gtk-controls.scss。 */
+.window-contents popover > contents {
+  background-image: linear-gradient(to bottom, rgb(54, 46, 40), rgb(54, 46, 40));
 }
 
 /* AdwComboRow 的当前值用内嵌列表显示，露出整行的状态背景。 */

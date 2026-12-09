@@ -288,6 +288,7 @@ St 的 `transition-duration` 作用于 `background-color` / `color` / `border-co
 | 3 | 侧边栏分割线是黑线；窗口上下/左右有黑线 | `--sidebar-border-color` / `--secondary-sidebar-border-color` 改为自带透明度（浅 7%、深 36%） | 设置窗口分割线由纯黑 `302822` 变成 `e1dbd1`；窗口四边只剩阴影，没有黑线 |
 | 4 | 设置侧边栏标题上下有浅色线条 | libadwaita 路径不再输出 headerbar/toolbar/sidebar/view 的结构规则（`@mixin colors($libadwaita: true)`） | 标题上下都是均匀的 `eee9de` |
 | 5 | 深色模式只有 GTK 4 窗口和 Chrome 变色 | `install.sh` 安装并启用 `cream-chocolate.service`；`build.sh` 让 `gtk-dark.css` / `gtk-light.css` 指向兄弟主题 | 切到 `prefer-dark` 后 `gtk-theme` 和 Shell 主题都变成 `Cream-Chocolate-Dark`；GTK 4 窗口实测 `302822` / `3e3630` / `362e28`，GTK 3 窗口也是深色 |
+| 6 | 终端（Ptyxis）右键菜单悬停时整行变成实心棕色块，像多出来的背景外框 | `_gtk-controls.scss` 的 `modelbutton` 规则：`:hover, :selected` 改用 `$hover`（10% 文字色），`:active` 用 `$pressed`（14%），`:checked` 不再铺 `$selection`（勾选态由 GtkModelButton 自带的指示器表达） | GTK 4 菜单悬停会同时置 `:hover` + `:selected`；离屏渲染取色：浅色普通行 `(246,241,230)` → 选中 `(226,221,210)`，深色 `(54,46,40)` → `(73,66,59)`；旧实心 `$selection`（深色 `105,92,79`）全图 0 像素 |
 
 顺带修掉的：
 

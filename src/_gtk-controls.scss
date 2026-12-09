@@ -379,10 +379,14 @@
     &:hover { background-color: p.$hover; }
   }
 
+  /* 菜单项（GtkModelButton）。GTK4 弹出菜单悬停时会同时点亮 :hover 和 :selected，
+     这里跟随 libadwaita：两态都用 10% 文字色叠加，按下用 14%，勾选状态由
+     GtkModelButton 自带的勾选指示器表达。若把 :checked/:selected 铺成实心
+     $selection，悬停项会变成高对比色块，看上去像多出来的背景外框。 */
   modelbutton {
     color: p.$text;
-    &:hover { background-color: p.$hover; color: p.$text; }
-    &:active, &:checked, &:selected { background-color: p.$selection; color: p.$on-selection; }
+    &:hover, &:selected { background-color: p.$hover; color: p.$text; }
+    &:active { background-color: p.$pressed; color: p.$text; }
     &:disabled { color: p.$disabled; }
   }
 
@@ -430,7 +434,9 @@
     background-color: p.$card;
     color: p.$text;
 
-    menuitem:hover, &:hover { background-color: p.$hover; }
+    /* 只给菜单项上色。容器自身的 :hover 会把整块弹层（含 GTK 为阴影预留的
+       表面边缘）一起铺上 10% 悬停色，菜单项高亮之外就多出一圈半透明外框。 */
+    menuitem:hover { background-color: p.$hover; }
     menuitem:disabled, &:disabled { color: p.$disabled; }
   }
 
