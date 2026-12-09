@@ -12,7 +12,9 @@
 /* 顶栏与概览 */
 #panel {
   background-color: #302822;
-  box-shadow: none;
+  /* 自带主题用 inset 0 -0.5px 0 0 rgba(34,34,38,.1) 画底部细线；这里按用户
+     要求给足 1px，颜色与面板菜单的 1px 边框统一（$line）。 */
+  box-shadow: inset 0 -1px 0 0 rgba(248, 243, 232, 0.14);
 }
 
 #panel .panel-button,
@@ -294,7 +296,12 @@
   border-color: rgba(248, 243, 232, 0.14);
 }
 
-/* 顶栏面板菜单：贴住顶栏并去掉顶部圆角、上边框和阴影 */
+/* 顶栏面板菜单：贴住顶栏并去掉顶部圆角、上边框和阴影。
+   快捷设置、通知/日历、顶栏菜单三者是**同一个 actor**：PopupMenu 的 box 带
+   popup-menu-content，quickSettings.js / dateMenu.js 再往同一个 box 上加
+   quick-settings / datemenu-popover（不是子节点）。所以边框只有一个来源 ——
+   .popup-menu-content 的 border。
+   试过「去边框改用投影」，实机观感不如一条细边线，已按用户反馈回退。 */
 .popup-menu-boxpointer.panel-menu .popup-menu-content,
 .panel-menu > .popup-menu-boxpointer .popup-menu-content {
   border-radius: 0 0 20px 20px;
@@ -308,6 +315,8 @@
   -arrow-rise: 0px;
 }
 
+/* 快捷设置和通知/日历面板在 .popup-menu-content 之上还各自带一个类，
+   只覆盖圆角和去掉顶边。 */
 .popup-menu-boxpointer.panel-menu .quick-settings,
 .panel-menu > .popup-menu-boxpointer .quick-settings {
   border-radius: 0 0 36px 36px;

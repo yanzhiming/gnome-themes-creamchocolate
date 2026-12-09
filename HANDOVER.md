@@ -230,6 +230,58 @@ St 的 `transition-duration` 作用于 `background-color` / `color` / `border-co
 
 两套主题生成结果各 3 条 `transition-duration: 150ms`。Shell 只在登录时读主题，Wayland 下需注销重登。
 
+### 8. 顶栏三个面板：试过「去边框改阴影」，已回退（本轮最终结论）
+
+用户先要求「将顶栏的快捷操作面板、通知面板、菜单去掉边框，改成阴影」，试了四版投影后用户反馈**观感不如一条细边线**，最终**恢复边框、去掉阴影**。当前实现就是本轮之前的状态：
+
+```scss
+.popup-menu-boxpointer.panel-menu .popup-menu-content,
+.panel-menu > .popup-menu-boxpointer .popup-menu-content {
+  border-radius: 0 0 20px 20px;
+  border-top-width: 0;   /* 贴住顶栏，只留左右和下边 */
+  box-shadow: none;
+}
+```
+
+**结构与结论仍然宝贵，下次别再重查**（从 `libshell-51.so` 的 `.gresource.shell_js_resources` 段里导出 JS 读的，见四）：
+
+- `PopupMenu` 的 box 带 `popup-menu-content`（`popupMenu.js:1013`）。
+- `QuickSettingsMenu` 在**同一个 box** 上 `add_style_class_name('quick-settings')`（`quickSettings.js:760`）。
+- 日期/通知面板同样加 `datemenu-popover`（`dateMenu.js:894`）。
+- `panel-menu` 加在 BoxPointer 上（`panelMenu.js:138`），`popup-menu-boxpointer` 也是 BoxPointer 的类（`popupMenu.js:1021`）。
+
+所以三者是**同一个 actor**，边框只有一条来源 —— 自带主题给 `.popup-menu-content` 的 `border: 1px solid #e6e6eb`。想改边框只需动这一个选择器，给 `.quick-settings` / `.datemenu-popover` 单独写边框是无效的。
+
+**阴影侧的经验**：St 的 `box-shadow` **不支持逗号分隔的多层阴影**（自带主题的多阴影写法全是单层）。试过的四版：
+
+| 版本 | 值 | 反馈 |
+| --- | --- | --- |
+| 1 | `0 8px 20px 0 rgba(0,0,0,.2)` | 太宽，顶部也有阴影 |
+| 2 | `0 16px 10px 0 rgba(0,0,0,.16)` | 顶部没了，但其余三边还是太大 |
+| 3 | `0 8px 6px 0 rgba(0,0,0,.14)` | 再收小一半 |
+| 4 | `0 4px 3px 0 rgba(0,0,0,.14)` | 仍然不如细边线，回退 |
+
+若将来还要做投影：**垂直偏移必须大于模糊半径**，否则投影会从顶边溢出、盖到面板上（St 的模糊扩散约为 blur 的 1~1.5 倍）。
+
+### 9. 顶栏底部 1px 细线（本轮）
+
+用户要求「顶栏底部也加一条 1px 细线」，与面板菜单的 1px 边框呼应。
+
+自带主题靠 `#panel { box-shadow: inset 0 -0.5px 0 0 rgba(34,34,38,.1) }` 画这条线（0.5px 在 2x 下正好 1 个设备像素），本主题原来 `box-shadow: none` 把它去掉了。现改成：
+
+```scss
+#panel {
+  background-color: p.$surface;
+  box-shadow: inset 0 -1px 0 0 p.$line;   /* 浅 rgba(48,40,34,.14) / 深 rgba(248,243,232,.14) */
+}
+```
+
+颜色和面板菜单的边框同为 `$line`，视觉上连成一条。
+
+非顶栏的 popup（上下文菜单、输入法候选窗 `.candidate-popup-content`）不在需求范围，未动。
+
+**没法像素级验证**：Shell 主题改动需要注销重登，且本机抓不到 Shell 截图，只能核对生成的 CSS（两套主题一致）。
+
 ## 二、本轮已完成并实测通过的问题
 
 | # | 问题 | 处理 | 实测结果 |
@@ -266,6 +318,9 @@ St 的 `transition-duration` 作用于 `background-color` / `color` / `border-co
 - **普通 GTK 4 应用装了 `~/.config/gtk-4.0/gtk.css` 后，`gtk-theme-name` 就不再决定配色了。** 想取“原生 Default 基线”必须临时把 `~/.config/gtk-4.0/gtk.css` 移走，否则测出来的基线其实是本主题的。
 - **`Gtk.Widget.do_get_css_name` 在 PyGObject 里覆盖不了**（实测返回的仍是 `box`），没法用伪装 CSS 节点的方式单独测某个选择器；真实 tooltip 窗口在本机也弹不出来（XTest 在 XWayland 下发不进 motion 事件，`trigger_tooltip_query` 需要指针真的在控件上）。这类规则只能靠“选择器与特异性一致 + 用户 CSS 优先级更高”加同类实测来证明。
 - **`xgrab.py` 没给 `XFlush`/`XSync` 设 argtypes**，ctypes 会把 64 位指针截成 `c_int` 直接段错误。要用 XTest（`libXtst.so.6`）必须自己设 `argtypes`。
+- **St 的 `box-shadow` 不支持逗号分隔的多层阴影**（自带主题里没有任何多层写法，`border-width: 0` 这类简写则是支持的）。要「更厚的阴影」只能调 blur / spread / alpha，不能叠层。
+- **想确认 Shell 的控件结构，可以从 `libshell-51.so` 里把 JS 导出来**（不用 `gresource` 命令行工具）：`readelf -S -W` 找到 `.gresource.shell_js_resources` 的 offset/size，`dd` 出来存成文件，再用 `Gio.Resource.load(路径)` + `enumerate_children('/org/gnome/shell/ui')` 读 `quickSettings.js` / `dateMenu.js` / `popupMenu.js` / `panelMenu.js`。注意 `enumerate_children` 返回的是**文件名**，`lookup_data` 要自己拼 `/org/gnome/shell/ui/` 前缀。
+- **顶栏三个面板是同一个 actor**：`popup-menu-content` + `quick-settings` / `datemenu-popover` 都加在 PopupMenu 的同一个 box 上，`panel-menu` / `popup-menu-boxpointer` 加在它的 BoxPointer 上。所以「给 quick-settings 单独写边框」是无效的写法（它就是那个 box 本身），边框只有 `.popup-menu-content` 一条来源。
 - **CSD 窗口阴影画在窗口本体之外，`import -window <xid>` 抓不到。** 早先用按 window id 抓图反复「复现不出来」，不是没有问题，是方法本身看不到 —— 阴影只有全屏截图（合成器输出）里才有。排查窗口边缘的线必须用全屏截图，并且裁图是**设备分辨率**（2x 下 1 CSS px = 2 物理像素，22 CSS px 高的胶囊在裁图里是 44-46 像素）。
 - **`window.csd { box-shadow: none }` 会让 GTK 去掉窗口阴影边距**，表面几何随之变化，Nautilus 的 `Adw.OverlaySplitView` 会自动收起侧边栏（还有窗口变小、位置跳动）。做这类诊断时别把这个当成「主题把侧栏弄丢了」。
 - **libadwaita 的 `window.csd` 阴影带 spread（`0 0 5px 2px`、`0 0 14px 5px`）和 1px 硬环（`0 0 0 1px`）**，边界处是满 alpha 起步，2x 下最内那 1 个设备像素实测 `#75736e`（≈53% 黑），亮色浅底窗上就是一条可见黑线，暗色下看不出来。改成单层无 spread 的大模糊 `0 0 16px 0 rgba(0,0,0,.18)` 可消除台阶且保留阴影。
