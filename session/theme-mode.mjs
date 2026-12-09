@@ -6,6 +6,7 @@ const BASE = 'Cream-Chocolate';
 const THEMES = [BASE, `${BASE}-Dark`];
 const USER_THEMES = 'user-theme@gnome-shell-extensions.gcampax.github.com';
 const THEME_SCHEMA = 'org.gnome.shell.extensions.user-theme';
+const GDM_STATE = '/var/lib/cream-chocolate/color-scheme';
 
 function shellSettings() {
     const defaults = Gio.SettingsSchemaSource.get_default();
@@ -32,9 +33,17 @@ function updateTheme(settings, key, theme) {
 const desktop = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
 const shell = shellSettings();
 function sync() {
-    const theme = desktop.get_string('color-scheme') === 'prefer-dark' ? THEMES[1] : THEMES[0];
+    const scheme = desktop.get_string('color-scheme');
+    const theme = scheme === 'prefer-dark' ? THEMES[1] : THEMES[0];
     updateTheme(shell, 'name', theme);
     updateTheme(desktop, 'gtk-theme', theme);
+
+    // 供 GDM 登录界面读取；未安装登录主题时目录不存在，写入失败可忽略。
+    try {
+        GLib.file_set_contents(GDM_STATE, `${scheme}\n`);
+    } catch (error) {
+        // 忽略：登录主题不是必装项。
+    }
 }
 
 desktop.connect('changed::color-scheme', sync);

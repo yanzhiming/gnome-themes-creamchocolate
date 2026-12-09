@@ -8,10 +8,7 @@ trap 'rm -rf -- "$temp_dir"' EXIT
 
 inputs=()
 for variant in cream chocolate; do
-  modules=(shell gtk3 gtk4 gtk4-colors)
-  if [[ "$variant" == cream ]]; then
-    modules+=(gdm)
-  fi
+  modules=(shell gtk3 gtk4 gtk4-colors gdm)
   for module in "${modules[@]}"; do
     path="$temp_dir/$variant-$module"
     {
@@ -26,6 +23,7 @@ done
 npx --yes sass@1.97.3 --load-path=src --no-source-map --no-charset "${inputs[@]}"
 
 install -Dm644 "$temp_dir/cream-gdm.css" themes/Cream-Chocolate/gnome-shell/gdm.css
+install -Dm644 "$temp_dir/chocolate-gdm.css" themes/Cream-Chocolate-Dark/gnome-shell/gdm.css
 
 for variant in cream chocolate; do
   theme=Cream-Chocolate

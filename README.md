@@ -1,6 +1,8 @@
 # Cream & Chocolate · 奶油巧克力
 
-为 GNOME Shell 51 制作的双配色主题。桌面、GTK 3、GTK 4 和 libadwaita 共用米黄、巧克力和淡选中色。普通按钮和未展开的应用文件夹在默认状态下为透明底，保留悬停、按下和键盘焦点反馈。
+为 GNOME Shell 51 制作的双配色主题。GNOME Shell、GTK 3、GTK 4 和 libadwaita 共用米黄、巧克力与淡杏色。普通按钮和未展开的应用文件夹默认透明底，保留悬停、按下和键盘焦点反馈。
+
+截图环境：Fedora 45 / GNOME Shell 51.1。
 
 ## 截图
 
@@ -22,77 +24,56 @@
 | --- | --- |
 | ![亮色概览：文件与计算器窗口](screenshots/light-overview-settings.png) | ![深色概览：文本编辑器与文件窗口](screenshots/dark-overview.png) |
 
-## 安装与切换
+## 安装
 
-1. 运行 `./install.sh`，将两套主题安装到 `${XDG_DATA_HOME:-$HOME/.local/share}/themes`。
+### 主题与扩展
+
+1. 运行 `./install.sh`：把两套主题和 `index.theme` 安装到 `${XDG_DATA_HOME:-$HOME/.local/share}/themes`，写入 libadwaita 的样式导入，启用 `cream-chocolate.service`，并默认安装 GDM 登录主题（会单独请求管理员权限）。不需要登录主题时运行 `./install.sh --no-gdm`。
 2. 启用 GNOME 扩展 **User Themes**。在 **GNOME 优化 → 外观** 中，把 **Shell** 和 **旧版应用程序** 设为 `Cream-Chocolate` 或 `Cream-Chocolate-Dark`。
-3. 切换 GNOME 的浅深色模式时，会在已选用的这两套 Shell 和 GTK 主题之间同步切换。`install.sh` 已经安装并启用 `cream-chocolate.service`，不需要再手动执行 `systemctl`。
-4. 在 GNOME 扩展中启用 **Cream & Chocolate Grid**。应用抽屉和展开的文件夹会沿图标行列显示细格线，鼠标移入或移出图标时，整格高亮会淡入淡出。刚安装或更新扩展后，重新登录即可加载新版。如果装过其他绘制应用网格格线的扩展，应保持停用，避免重复绘制并覆盖配色。
+3. 切换系统浅深色时，服务会在两套 Shell 和 GTK 主题之间同步切换，不需要手动执行 `systemctl`。
+4. 安装并启用 **Cream & Chocolate Grid**（[仓库](https://cnb.cool/yanzhiming/gnome-extensions/creamchocolate-grid)）。在扩展仓库运行 `./install.sh`，重新登录后在 GNOME 扩展中启用。应用抽屉和展开的文件夹会显示细格线，悬停时整格高亮淡入淡出；若装过其他绘制格线的扩展，先停用，避免重复绘制。扩展设置中可调格线延伸长度（默认 12 px）和颜色，两项都能恢复默认。
 
-在 **GNOME 扩展 → Cream & Chocolate Grid → 设置** 中可调整格线延伸长度和颜色。默认延伸 8 像素，颜色跟随主题。两项可各自恢复默认值。
+不要用 `sudo` 运行 `install.sh`；需要管理员权限的 GDM 部分会单独请求提权。
 
 ### GDM 登录界面
 
-Fedora 的 GNOME 51 登录界面可以另外安装亮色奶油主题。运行 `sudo ./install-gdm.sh` 后，下次打开 GDM 登录界面时启用。此脚本给 GDM 的 Shell 单独配置样式，两种常规外观都使用米黄背景和巧克力色文字，高对比度模式仍使用系统样式。
+`./install.sh` 默认会安装登录主题，也可以单独运行 `sudo ./install-gdm.sh`。登录界面同时安装浅色和深色样式，并跟随最近一次桌面的明暗设置：切换深浅色后，下次进入登录界面时生效；高对比度模式保持系统样式。需要 `gresource`（glib2 工具）或 `python3-gi` 读取系统样式。
 
-恢复系统登录样式时，运行 `sudo unlink /etc/systemd/user/org.gnome.Shell@gdm.service.d/cream-chocolate.conf`。GNOME Shell 更新后，可重新运行安装脚本，以新版系统样式为基础重新生成登录主题。
+恢复系统样式：运行 `sudo ./uninstall-gdm.sh`。GNOME Shell 更新后可重新运行安装脚本，以新版系统样式重新生成。
 
 ### libadwaita 应用
 
-`install.sh` 会把这条导入写进 `${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0/gtk.css`：文件不存在时直接创建，已存在时插到最前面（`@import` 必须位于文件最前面）。完全退出并重新打开应用一次，之后 GTK 4 会按应用当前的浅深色外观切换。
+`install.sh` 会把下面这条导入插到 `${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0/gtk.css` 最前面（文件不存在则创建）：
 
 ```css
 @import url("/home/用户名/.local/share/themes/Cream-Chocolate/gtk-4.0/adaptive.css");
 ```
 
-这条导入也会影响能读取该用户配置的普通 GTK 4 应用。恢复时移除这条导入。Flatpak 应用使用沙盒中的 GTK 用户配置和可见路径。
+重新打开应用后生效，之后跟随应用当前的浅深色切换。Flatpak 应用使用沙盒中的 GTK 用户配置和可见路径；恢复时移除这条导入。
 
 ### Ptyxis（GNOME 终端）
 
-Ptyxis（Fedora 43 起默认的「GNOME 终端」）的窗口外观**不跟 GTK 主题**，本主题也改不了它。它用自己的色板接管标题栏、标签栏、弹出菜单和终端背景：
-
-- 默认色板 `gnome` 里写死了 Adwaita 的颜色（深色段 `Background=#1c1c1f`、`TitlebarBackground=#2e2e32`）。
-- 这些颜色由 Ptyxis 用 `GtkCssProvider` 注入，优先级**高于**用户 CSS，且直接写 `background-color`，不走 `--window-bg-color` 这类变量。
-
-所以无论主题怎么写 `~/.config/gtk-4.0/gtk.css`，Ptyxis 窗口都不会变色。要让它用奶油/巧克力色，只能给它做一个色板：
+Ptyxis 的窗口外观不跟 GTK 主题：默认 `gnome` 色板写死了 Adwaita 颜色，并以高于用户 CSS 的优先级注入，所以改主题或 `gtk.css` 都无效。只能使用它的色板：
 
 ```bash
-# 写好色板文件后导入
 ptyxis --import-palette Cream-Chocolate.palette
 ```
 
-色板格式与内置的 `gnome.palette` 相同，`[Light]` / `[Dark]` 两段会跟随 Ptyxis 自己的明暗设置切换：
+色板放在 `~/.local/share/org.gnome.Ptyxis/palettes/`，格式同内置 `gnome.palette`：`[Light]` / `[Dark]` 两段跟随 Ptyxis 自己的明暗设置，字段包括 `Foreground`、`Background`、`TitlebarBackground`、`TitlebarForeground`、`Cursor` 和 `Color0`–`Color15`。本主题不附带色板文件。
 
-```ini
-[Palette]
-Name=Cream & Chocolate
-Primary=true
-UseSystemAccent=true
+### 卸载
 
-[Light]
-Foreground=#302822
-Background=#F8F3E8
-TitlebarBackground=#F8F3E8
-TitlebarForeground=#302822
-Cursor=#302822
-Color0=#302822
-...
-
-[Dark]
-Foreground=#F8F3E8
-Background=#302822
-TitlebarBackground=#302822
-TitlebarForeground=#F8F3E8
-Cursor=#F8F3E8
-Color0=#241f31
-...
+```bash
+./uninstall.sh            # 主题、用户样式导入、Qt 配置、切换服务与 GDM 登录主题
+./uninstall.sh --no-gdm   # 保留 GDM 登录主题
+sudo ./uninstall-gdm.sh   # 只卸载 GDM 登录主题
 ```
 
-色板放在 `~/.local/share/org.gnome.Ptyxis/palettes/`，或在 终端 → 首选项 → 外观 里选。本主题不附带色板文件。
+卸载后重新登录，并把 GNOME 优化中的 Shell 和旧版应用程序主题改为其他主题。
 
-## 配色表
+## 配色
 
-在 [`src/_palette.scss`](src/_palette.scss) 中修改三种基础色。两套主题对调米黄和巧克力作为背景与正文。分隔线、抽屉格线、悬停和按钮按下色通过透明度或混色派生。深色主题的选中背景将淡选中色混入巧克力，以便在深色背景下保持柔和。
+在 [`src/_palette.scss`](src/_palette.scss) 中修改三种基色。两套主题对调米黄和巧克力作为背景与正文；分隔线、格线、悬停和按下色由透明度或混色派生，深色主题的选中背景会把淡杏色混入巧克力。
 
 | 参数 | 色值 | 用途 |
 | --- | --- | --- |
@@ -100,40 +81,45 @@ Color0=#241f31
 | `$chocolate` | `#302822` | 深色主背景、浅色正文 |
 | `$highlight` | `#E2CCB0` | 选中项、开启的开关与强调色的基准 |
 
-## 各界面的颜色设置位置
+## 开发
 
-| 界面 | 样式文件 | 可以搜索的选择器或参数 |
-| --- | --- | --- |
-| 顶栏与概览 | [`src/_shell.scss`](src/_shell.scss) | `#panel`、`#overviewGroup` |
-| 登录界面 | [`src/_gdm.scss`](src/_gdm.scss) | `#lockDialogGroup`、`.login-dialog` |
-| 应用网格、文件夹、Dash、工作区 | [`src/_shell.scss`](src/_shell.scss) | `.apps-scroll-view`、`.cream-chocolate-app-grid`、`.app-folder-dialog`、`#dash` |
-| 搜索、菜单与输入法 | [`src/_shell.scss`](src/_shell.scss) | `.search-entry`、`.search-section-content`、`.popup-menu-content`、`.candidate-box` |
-| 日历、通知、快捷设置和滑块 | [`src/_shell.scss`](src/_shell.scss) | `.calendar-day`、`.message`、`.quick-toggle`、`.toggle-switch`、`-barlevel-active-background-color` |
-| 系统对话框、屏上提示与切换器 | [`src/_shell.scss`](src/_shell.scss) | `.modal-dialog`、`.osd-window`、`.switcher-list`、`.screenshot-ui-panel` |
-| GTK 通用控件 | [`src/_gtk-controls.scss`](src/_gtk-controls.scss) | `.background`、`headerbar`、`.sidebar`、`button`、`entry`、`switch` |
-| GTK 3 命名颜色 | [`src/_gtk3.scss`](src/_gtk3.scss) | `@define-color theme_bg_color`、`theme_selected_bg_color` |
-| GTK 4 和 libadwaita | [`src/_gtk4-colors.scss`](src/_gtk4-colors.scss) | `--window-bg-color`、`--headerbar-bg-color`、`--sidebar-bg-color`、`--accent-bg-color` |
+### 构建与安装
 
-全局调色改 `src/_palette.scss`。单独调整某处时，在对应样式里重新映射到所需的配色参数。改完后运行 `./build.sh`（需要 Node.js 和 npm，首次运行会下载 Dart Sass），再运行 `./install.sh`。生成的样式位于 `themes/`；安装现成样式只需运行安装脚本。
+```bash
+./build.sh    # 需要 Node.js 和 npm，首次运行会下载 Dart Sass；生成 themes/
+./install.sh  # 安装生成的样式、index.theme，写入 gtk.css 导入，启用 service 并安装 GDM 登录主题
+```
 
-## 面板与菜单样式
+### 源码结构
 
-面板顶部贴合、圆角和阴影集中在 [`src/_shell.scss`](src/_shell.scss)：
+| 文件 | 内容 |
+| --- | --- |
+| [`src/_shell.scss`](src/_shell.scss) | 顶栏 `#panel`、概览 `#overviewGroup`、应用网格 `.apps-scroll-view`、文件夹 `.app-folder-dialog`、Dash `#dash`、搜索、菜单、日历、通知、快捷设置、对话框与切换器 |
+| [`src/_gdm.scss`](src/_gdm.scss) | 登录界面 `#lockDialogGroup`、`.login-dialog` |
+| [`src/_gtk-controls.scss`](src/_gtk-controls.scss) | GTK 通用控件：`button`、`entry`、`switch`、`headerbar`、`.sidebar` 等 |
+| [`src/_gtk3.scss`](src/_gtk3.scss) | GTK 3 命名颜色：`theme_bg_color`、`theme_selected_bg_color` 等 |
+| [`src/_gtk4-colors.scss`](src/_gtk4-colors.scss) | GTK 4 与 libadwaita 的 CSS 变量、`window.csd` 阴影 |
+| [`src/_palette.scss`](src/_palette.scss) | 基色与派生色 |
+| [`session/`](session/) | 浅深色切换服务、GDM 明暗同步与 Qt 主题配置 |
+| `build.sh` · `install.sh` · `uninstall.sh` | 生成样式，管理用户级主题、样式导入、Qt 配置、切换服务与 GDM 安装 |
+| `install-gdm.sh` · `uninstall-gdm.sh` | 安装与卸载 GDM 登录主题（浅色与深色） |
 
-| 位置 | 选择器 | 作用 |
-| --- | --- | --- |
-| 顶栏面板菜单 | `.popup-menu-boxpointer.panel-menu`、`.panel-menu > .popup-menu-boxpointer` | `-boxpointer-gap: 0`、`-arrow-rise: 0`，菜单顶部贴住顶栏并去掉箭头 |
-| 顶栏面板菜单内容 | `.popup-menu-boxpointer.panel-menu .popup-menu-content`、`.panel-menu > .popup-menu-boxpointer .popup-menu-content` | 顶部直角、去掉上边框和阴影；常规面板菜单底部 20px 圆角 |
-| 快捷设置 | `.panel-menu > .popup-menu-boxpointer .quick-settings` | 顶部直角、底部 36px 圆角 |
-| 时钟通知菜单 | `.popup-menu-boxpointer.panel-menu .datemenu-popover` | 顶部直角、底部 30px 圆角 |
-| 通知横幅 | `.notification-banner` | 顶部贴住顶栏、顶部直角、底部 16px 圆角，无阴影 |
-| 浮动菜单（输入法候选、应用右键菜单） | `.popup-menu-content`、`.candidate-popup-content` | 不套用贴顶规则，保留默认圆角、边框和阴影，只覆盖配色 |
+### 实现要点
 
-St 对四个圆角分别长写的支持在不同版本上不一致，这里统一使用 `border-radius: 左上 右上 右下 左下` 的简写。修改后运行 `./build.sh` 和 `./install.sh` 重新生成并安装。
+- Shell 使用 St CSS：`border-radius` 统一用四角简写；`box-shadow` 不支持逗号分隔的多层阴影。
+- 顶栏面板菜单、快捷设置和通知菜单共用同一个 `.popup-menu-content`：顶部贴住顶栏、顶部直角、底部圆角，规则集中在 `_shell.scss`；浮动菜单保留默认圆角、边框和阴影。
+- libadwaita 应用不读主题目录里的 GTK 4 样式，生效链路是 `~/.config/gtk-4.0/gtk.css` → `adaptive.css` → `user-colors.css`。GTK 的 `@import` 必须位于文件最前面。
+- GTK 3 不支持 `prefers-color-scheme`，深色由 [`session/theme-mode.mjs`](session/theme-mode.mjs) 和 `cream-chocolate.service` 切换 `gtk-theme-name` 实现。
+- GDM 使用独立的 dconf 配置，不会自动读取登录用户的设置。`theme-mode.mjs` 会把当前明暗写入 `/var/lib/cream-chocolate/color-scheme`，GDM 启动脚本在登录界面出现时读取并设置 GDM 的 `color-scheme`；浅色和深色资源分别映射到两份 Shell 样式。
+- Shell 主题只在登录时读取，改动后需要注销重登；Shell 侧只能核对生成的 CSS，无法截图取色。
 
-## 官方参考
+### 已知问题
 
-- GNOME Shell 用 St 读取 CSS。要查某个组件的类名，在 GNOME 中按 `Alt+F2`，输入 `lg`，用 Looking Glass 的检查器选中组件。还可以按版本查看 GNOME 的默认调色和组件样式。[St ThemeNode](https://gnome.pages.gitlab.gnome.org/gnome-shell/st/class.ThemeNode.html) · [Looking Glass](https://github.com/GNOME/gnome-shell/blob/main/docs/looking-glass.md) · [GNOME Shell 51.1 组件样式](https://github.com/GNOME/gnome-shell/tree/51.1/data/theme/gnome-shell-sass/widgets)
-- GTK 3 通过命名颜色和控件选择器配置，GTK 4 会读取用户样式，libadwaita 提供窗口、标题栏、侧栏、弹出层和强调色等 CSS 变量。[GTK 3 CSS](https://docs.gtk.org/gtk3/css-overview.html) · [GTK 4 样式加载](https://docs.gtk.org/gtk4/class.CssProvider.html) · [libadwaita CSS 变量](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html)
+- GTK 3 的 switch 在 2x HiDPI + X11 下可能被拉伸到整行、滑块变扁。用只导入 Adwaita 的最小主题同样能复现，与本主题 CSS 无关，尚待排查 GTK 的图标 gadget 尺寸计算。
+
+## 参考
+
+- [St ThemeNode](https://gnome.pages.gitlab.gnome.org/gnome-shell/st/class.ThemeNode.html) · [Looking Glass](https://github.com/GNOME/gnome-shell/blob/main/docs/looking-glass.md) · [GNOME Shell 51.1 组件样式](https://github.com/GNOME/gnome-shell/tree/51.1/data/theme/gnome-shell-sass/widgets)
+- [GTK 3 CSS](https://docs.gtk.org/gtk3/css-overview.html) · [GTK 4 样式加载](https://docs.gtk.org/gtk4/class.CssProvider.html) · [libadwaita CSS 变量](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html)
 
 项目采用 Apache-2.0 许可。

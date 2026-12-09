@@ -1,0 +1,174 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
+/* switch 的圆点。浅色下不能用 $text：正文色是巧克力 #302822，
+   放在几乎全白的轨道上对比过强、很突兀。libadwaita 用
+   color-mix(in srgb, white 80%, var(--view-bg-color))，这里按同一公式
+   预先算成实色（GTK 3 不认 color-mix）。深色保持 $cream 不变。 */
+/* 禁用态的圆点。GTK 3 没有 filter: Opacity，只能给实色；用 $disabled 的话
+   浅色下会比启用态的白色圆点还深、还显眼，所以往 $knob 方向收浅。
+   深色保持 $disabled 不变。 */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
+#lockDialogGroup {
+  background-color: #302822;
+  color: #F8F3E8;
+}
+
+#panel.login-screen {
+  background-color: #302822;
+}
+#panel.login-screen .panel-button {
+  color: #F8F3E8;
+}
+#panel.login-screen .panel-button:hover, #panel.login-screen .panel-button:focus {
+  box-shadow: inset 0 0 0 100px rgba(248, 243, 232, 0.1);
+}
+#panel.login-screen .panel-button:active, #panel.login-screen .panel-button:checked, #panel.login-screen .panel-button:active:hover, #panel.login-screen .panel-button:checked:hover {
+  box-shadow: inset 0 0 0 100px rgba(248, 243, 232, 0.14);
+}
+#panel.login-screen .panel-button.clock-display:hover .clock, #panel.login-screen .panel-button.clock-display:focus .clock {
+  box-shadow: inset 0 0 0 100px rgba(248, 243, 232, 0.1);
+}
+#panel.login-screen .panel-button.clock-display:active .clock, #panel.login-screen .panel-button.clock-display:checked .clock, #panel.login-screen .panel-button.clock-display:active .clock:hover, #panel.login-screen .panel-button.clock-display:checked .clock:hover {
+  box-shadow: inset 0 0 0 100px rgba(248, 243, 232, 0.14);
+}
+
+.login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item,
+.login-dialog .login-dialog-auth-list-item,
+.login-dialog .login-dialog-auth-list-title,
+.login-dialog .login-button,
+.login-dialog .web-login-prompt-button,
+.login-dialog .login-dialog-not-listed-button,
+StButton.login-dialog-button {
+  background-color: rgba(248, 243, 232, 0.06);
+  color: #F8F3E8;
+}
+.login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:hover,
+.login-dialog .login-dialog-auth-list-item:hover,
+.login-dialog .login-dialog-auth-list-title:hover,
+.login-dialog .login-button:hover,
+.login-dialog .web-login-prompt-button:hover,
+.login-dialog .login-dialog-not-listed-button:hover,
+StButton.login-dialog-button:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+.login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus, .login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected,
+.login-dialog .login-dialog-auth-list-item:focus,
+.login-dialog .login-dialog-auth-list-item:selected,
+.login-dialog .login-dialog-auth-list-title:focus,
+.login-dialog .login-dialog-auth-list-title:selected,
+.login-dialog .login-button:focus,
+.login-dialog .login-button:selected,
+.login-dialog .web-login-prompt-button:focus,
+.login-dialog .web-login-prompt-button:selected,
+.login-dialog .login-dialog-not-listed-button:focus,
+.login-dialog .login-dialog-not-listed-button:selected,
+StButton.login-dialog-button:focus,
+StButton.login-dialog-button:selected {
+  background-color: rgb(105, 92, 79);
+  box-shadow: inset 0 0 0 2px #E2CCB0 !important;
+}
+.login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus:hover, .login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected:hover,
+.login-dialog .login-dialog-auth-list-item:focus:hover,
+.login-dialog .login-dialog-auth-list-item:selected:hover,
+.login-dialog .login-dialog-auth-list-title:focus:hover,
+.login-dialog .login-dialog-auth-list-title:selected:hover,
+.login-dialog .login-button:focus:hover,
+.login-dialog .login-button:selected:hover,
+.login-dialog .web-login-prompt-button:focus:hover,
+.login-dialog .web-login-prompt-button:selected:hover,
+.login-dialog .login-dialog-not-listed-button:focus:hover,
+.login-dialog .login-dialog-not-listed-button:selected:hover,
+StButton.login-dialog-button:focus:hover,
+StButton.login-dialog-button:selected:hover {
+  background-color: rgb(112, 100, 87);
+}
+.login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active, .login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active:hover, .login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active:focus,
+.login-dialog .login-dialog-auth-list-item:active,
+.login-dialog .login-dialog-auth-list-item:active:hover,
+.login-dialog .login-dialog-auth-list-item:active:focus,
+.login-dialog .login-dialog-auth-list-title:active,
+.login-dialog .login-dialog-auth-list-title:active:hover,
+.login-dialog .login-dialog-auth-list-title:active:focus,
+.login-dialog .login-button:active,
+.login-dialog .login-button:active:hover,
+.login-dialog .login-button:active:focus,
+.login-dialog .web-login-prompt-button:active,
+.login-dialog .web-login-prompt-button:active:hover,
+.login-dialog .web-login-prompt-button:active:focus,
+.login-dialog .login-dialog-not-listed-button:active,
+.login-dialog .login-dialog-not-listed-button:active:hover,
+.login-dialog .login-dialog-not-listed-button:active:focus,
+StButton.login-dialog-button:active,
+StButton.login-dialog-button:active:hover,
+StButton.login-dialog-button:active:focus {
+  background-color: rgba(248, 243, 232, 0.14);
+}
+.login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:insensitive,
+.login-dialog .login-dialog-auth-list-item:insensitive,
+.login-dialog .login-dialog-auth-list-title:insensitive,
+.login-dialog .login-button:insensitive,
+.login-dialog .web-login-prompt-button:insensitive,
+.login-dialog .login-dialog-not-listed-button:insensitive,
+StButton.login-dialog-button:insensitive {
+  background-color: rgba(248, 243, 232, 0.03);
+  color: rgb(160, 154, 145);
+}
+
+.login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item .login-dialog-timed-login-indicator {
+  background-color: #E2CCB0;
+}
+.login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:logged-in .user-icon {
+  border-color: #E2CCB0;
+}
+.login-dialog .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:logged-in .user-icon StIcon {
+  background-color: rgba(248, 243, 232, 0.06);
+}
+
+.login-dialog .user-icon {
+  background-color: rgba(248, 243, 232, 0.06);
+  color: #F8F3E8;
+}
+
+.login-dialog .user-widget .user-widget-label {
+  color: #F8F3E8;
+}
+
+.login-dialog .login-dialog-prompt-entry {
+  background-color: rgba(248, 243, 232, 0.06);
+  color: #F8F3E8;
+  caret-color: #F8F3E8;
+  selection-background-color: rgb(105, 92, 79);
+  selected-color: #F8F3E8;
+}
+.login-dialog .login-dialog-prompt-entry:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+}
+.login-dialog .login-dialog-prompt-entry:focus, .login-dialog .login-dialog-prompt-entry:focus:hover {
+  background-color: rgba(248, 243, 232, 0.1);
+  box-shadow: inset 0 0 0 2px #E2CCB0 !important;
+}
+.login-dialog .login-dialog-prompt-entry:insensitive {
+  background-color: rgba(248, 243, 232, 0.03);
+  color: rgb(160, 154, 145);
+}
+.login-dialog .login-dialog-prompt-entry StLabel.hint-text {
+  color: rgb(192, 186, 177);
+}
+
+.login-dialog,
+.login-dialog-not-listed-label,
+.login-dialog-auth-list-item-title,
+.login-dialog-auth-menu-button-popup .login-dialog-auth-menu-item-section-label,
+.login-dialog-auth-menu-button-popup .login-dialog-auth-menu-item-icon,
+.login-dialog-auth-menu-button-popup .login-dialog-auth-menu-item-box-name {
+  color: #F8F3E8;
+}
+
+.login-dialog-banner-view .login-dialog-banner,
+.login-dialog-message,
+.login-dialog-message-hint,
+.login-dialog-auth-list-item-subtitle,
+.login-dialog-auth-menu-button-popup .login-dialog-auth-menu-item-box-description {
+  color: rgb(192, 186, 177);
+}

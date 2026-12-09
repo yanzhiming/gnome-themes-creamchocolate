@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Cream & Chocolate login color scheme
+Comment=Apply the last desktop light or dark preference to GDM
+Exec=/usr/local/share/cream-chocolate/gdm/set-color-scheme.sh
+OnlyShowIn=GNOME;
+NoDisplay=true
+X-GNOME-Autostart-Phase=Initialization
