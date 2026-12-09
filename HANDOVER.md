@@ -263,20 +263,17 @@ St 的 `transition-duration` 作用于 `background-color` / `color` / `border-co
 
 若将来还要做投影：**垂直偏移必须大于模糊半径**，否则投影会从顶边溢出、盖到面板上（St 的模糊扩散约为 blur 的 1~1.5 倍）。
 
-### 9. 顶栏底部 1px 细线（本轮）
+### 9. 顶栏底部 1px 细线（已按用户反馈去掉）
 
-用户要求「顶栏底部也加一条 1px 细线」，与面板菜单的 1px 边框呼应。
+用户先要求「顶栏底部也加一条 1px 细线」，与面板菜单的 1px 边框呼应；加上后反馈「有点丑」，最终**去掉**，`#panel` 回到 `box-shadow: none`。
 
-自带主题靠 `#panel { box-shadow: inset 0 -0.5px 0 0 rgba(34,34,38,.1) }` 画这条线（0.5px 在 2x 下正好 1 个设备像素），本主题原来 `box-shadow: none` 把它去掉了。现改成：
+自带主题靠 `#panel { box-shadow: inset 0 -0.5px 0 0 rgba(34,34,38,.1) }` 画这条线（0.5px 在 2x 下正好 1 个设备像素）。试过的写法：
 
 ```scss
-#panel {
-  background-color: p.$surface;
-  box-shadow: inset 0 -1px 0 0 p.$line;   /* 浅 rgba(48,40,34,.14) / 深 rgba(248,243,232,.14) */
-}
+#panel { box-shadow: inset 0 -1px 0 0 p.$line; }   /* 已回退 */
 ```
 
-颜色和面板菜单的边框同为 `$line`，视觉上连成一条。
+结论：`inset` 阴影画的「细线」在实机上和一道阴影难以区分，不如不加。**想加真正的 1px 硬线不能用 `border-bottom`**（Shell 里 border 会占布局空间、把顶栏内容顶上去），只能靠 inset 阴影，而 inset 阴影在 2x 下会有一条渐变过渡，观感不干净。
 
 非顶栏的 popup（上下文菜单、输入法候选窗 `.candidate-popup-content`）不在需求范围，未动。
 
