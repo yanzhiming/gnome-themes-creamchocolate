@@ -1,8 +1,10 @@
 # Cream & Chocolate · 奶油巧克力
 
-为 GNOME Shell 51 制作的双配色主题。GNOME Shell、GTK 3、GTK 4 和 libadwaita 共用米黄、巧克力与淡杏色。普通按钮和未展开的应用文件夹默认透明底，保留悬停、按下和键盘焦点反馈。
+为 GNOME Shell 51 制作的双配色主题。
 
-截图环境：Fedora 45 / GNOME Shell 51.1。
+- GNOME Shell、GTK 3、GTK 4 和 libadwaita 共用米黄、巧克力与淡杏色
+- 普通按钮和未展开的应用文件夹默认透明底，保留悬停、按下和键盘焦点反馈
+- 截图环境：Fedora 45 / GNOME Shell 51.1
 
 ## 截图
 
@@ -42,63 +44,83 @@
 
 ### 主题与扩展
 
-1. 运行 `./install.sh`：把两套主题和 `index.theme` 安装到 `${XDG_DATA_HOME:-$HOME/.local/share}/themes`，写入 libadwaita 的样式导入，启用 `cream-chocolate.service`，安装两组壁纸并把默认背景设为第一组，并默认安装 GDM 登录主题（会单独请求管理员权限）。不需要登录主题时运行 `./install.sh --no-gdm`。
-2. 启用 GNOME 扩展 **User Themes**。在 **GNOME 优化 → 外观** 中，把 **Shell** 和 **旧版应用程序** 设为 `Cream-Chocolate` 或 `Cream-Chocolate-Dark`。
-3. 切换系统浅深色时，服务会在两套 Shell 和 GTK 主题之间同步切换，不需要手动执行 `systemctl`。
-4. 安装并启用 **Cream & Chocolate Grid**（[仓库](https://cnb.cool/yanzhiming/gnome-extensions/creamchocolate-grid)）。在扩展仓库运行 `./install.sh`，重新登录后在 GNOME 扩展中启用。应用抽屉和展开的文件夹会显示细格线，悬停时整格高亮淡入淡出；若装过其他绘制格线的扩展，先停用，避免重复绘制。扩展设置中可调格线延伸长度（默认 12 px）和颜色，两项都能恢复默认。
+`./install.sh` 会完成下面这些（不要用 `sudo`；GDM 部分会单独请求提权）：
 
-不要用 `sudo` 运行 `install.sh`；需要管理员权限的 GDM 部分会单独请求提权。
+- 把两套主题和 `index.theme` 装到 `${XDG_DATA_HOME:-$HOME/.local/share}/themes`
+- 写入 libadwaita 的样式导入
+- 启用 `cream-chocolate.service`
+- 安装两组壁纸，并把默认背景设为第一组
+- 安装 GDM 登录主题；加 `--no-gdm` 可跳过
+
+装完之后：
+
+1. 启用 GNOME 扩展 **User Themes**。在 **GNOME 优化 → 外观** 中，把 **Shell** 和 **旧版应用程序** 设为 `Cream-Chocolate` 或 `Cream-Chocolate-Dark`。
+2. 切换系统浅深色时，服务会在两套 Shell 和 GTK 主题之间同步切换，不需要手动执行 `systemctl`。
+3. 安装并启用 **Cream & Chocolate Grid**（[仓库](https://cnb.cool/yanzhiming/gnome-extensions/creamchocolate-grid)）：在扩展仓库运行 `./install.sh`，重新登录后在 GNOME 扩展中启用。
+   - 应用抽屉和展开的文件夹会显示细格线，悬停时整格高亮、淡入淡出
+   - 若装过其他绘制格线的扩展，先停用，避免重复绘制
+   - 扩展设置可调格线延伸长度（默认 12 px）和颜色，两项都能恢复默认
 
 ### 壁纸安装
 
-`install.sh` 把 `wallpapers/` 里的两组壁纸装到 `${XDG_DATA_HOME:-$HOME/.local/share}/backgrounds/cream-chocolate/`，并在 `gnome-background-properties` 写入描述文件（GNOME 设置只从这个目录读壁纸列表），所以 **GNOME 设置 → 背景** 里可以直接选到：
+`install.sh` 把 `wallpapers/` 里的两组壁纸装到用户背景目录，并写入 `gnome-background-properties` 描述文件（GNOME 设置只从这个目录读壁纸列表），所以 **GNOME 设置 → 背景** 里可以直接选到：
 
 | 组 | 浅色 | 深色 |
 | --- | --- | --- |
 | 柔和（默认） | `cream-chocolate-soft-light.png` | `cream-chocolate-soft-dark.png` |
 | 细线 | `cream-chocolate-lines-light.png` | `cream-chocolate-lines-dark.png` |
 
-默认背景是第一组：`picture-uri` 用浅色版，`picture-uri-dark` 用深色版，系统切换浅深色时 GNOME 自动换图。安装前的背景设置记录在 `${XDG_CONFIG_HOME:-$HOME/.config}/cream-chocolate/wallpaper-previous`；`uninstall.sh` 只在背景仍指向本主题壁纸时恢复它，随后删除壁纸和描述文件。
+- 壁纸目录：`${XDG_DATA_HOME:-$HOME/.local/share}/backgrounds/cream-chocolate/`
+- 背景列表：`${XDG_DATA_HOME:-$HOME/.local/share}/gnome-background-properties/cream-chocolate.xml`
+- 默认背景：第一组；`picture-uri` 用浅色版，`picture-uri-dark` 用深色版，系统切换浅深色时 GNOME 自动换图
+- 卸载：背景仍指向本主题时才恢复安装前的记录 `${XDG_CONFIG_HOME:-$HOME/.config}/cream-chocolate/wallpaper-previous`，随后删除壁纸和描述文件
 
 ### GDM 登录界面
 
-`./install.sh` 默认会安装登录主题，也可以单独运行 `sudo ./install-gdm.sh`。登录界面同时安装浅色和深色样式，并跟随最近一次桌面的明暗设置：切换深浅色后，下次进入登录界面时生效；高对比度模式保持系统样式。需要 `gresource`（glib2 工具）或 `python3-gi` 读取系统样式。
-
-恢复系统样式：运行 `sudo ./uninstall-gdm.sh`。GNOME Shell 更新后可重新运行安装脚本，以新版系统样式重新生成。
+- `./install.sh` 默认安装登录主题，也可以单独运行 `sudo ./install-gdm.sh`
+- 同时安装浅色和深色样式，跟随最近一次桌面的明暗设置：切换深浅色后，下次进入登录界面时生效
+- 高对比度模式保持系统样式
+- 需要 `gresource`（glib2 工具）或 `python3-gi` 读取系统样式
+- 恢复系统样式：`sudo ./uninstall-gdm.sh`；GNOME Shell 更新后重跑安装脚本，按新版系统样式重新生成
 
 ### libadwaita 应用
 
-`install.sh` 会把下面这条导入插到 `${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0/gtk.css` 最前面（文件不存在则创建）：
+`install.sh` 把下面这条导入插到 `${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0/gtk.css` 最前面（文件不存在则创建）：
 
 ```css
 @import url("/home/用户名/.local/share/themes/Cream-Chocolate/gtk-4.0/adaptive.css");
 ```
 
-重新打开应用后生效，之后跟随应用当前的浅深色切换。Flatpak 应用使用沙盒中的 GTK 用户配置和可见路径；恢复时移除这条导入。
+- 重新打开应用后生效，之后跟随应用当前的浅深色切换
+- Flatpak 应用使用沙盒中的 GTK 用户配置和可见路径
+- 恢复时移除这条导入
 
 ### Ptyxis（GNOME 终端）
 
-Ptyxis 的窗口外观不跟 GTK 主题：默认 `gnome` 色板写死了 Adwaita 颜色，并以高于用户 CSS 的优先级注入，所以改主题或 `gtk.css` 都无效。只能使用它的色板：
+Ptyxis 的窗口外观不跟 GTK 主题：默认 `gnome` 色板写死了 Adwaita 颜色，并以高于用户 CSS 的优先级注入，所以改主题或 `gtk.css` 都无效，只能用它的色板：
 
 ```bash
 ptyxis --import-palette Cream-Chocolate.palette
 ```
 
-色板放在 `~/.local/share/org.gnome.Ptyxis/palettes/`，格式同内置 `gnome.palette`：`[Light]` / `[Dark]` 两段跟随 Ptyxis 自己的明暗设置，字段包括 `Foreground`、`Background`、`TitlebarBackground`、`TitlebarForeground`、`Cursor` 和 `Color0`–`Color15`。本主题不附带色板文件。
+- 色板放在 `~/.local/share/org.gnome.Ptyxis/palettes/`，格式同内置 `gnome.palette`
+- `[Light]` / `[Dark]` 两段跟随 Ptyxis 自己的明暗设置
+- 字段：`Foreground`、`Background`、`TitlebarBackground`、`TitlebarForeground`、`Cursor`、`Color0`–`Color15`
+- 本主题不附带色板文件
 
 ### 卸载
 
-```bash
-./uninstall.sh            # 主题、用户样式导入、Qt 配置、切换服务与 GDM 登录主题
-./uninstall.sh --no-gdm   # 保留 GDM 登录主题
-sudo ./uninstall-gdm.sh   # 只卸载 GDM 登录主题
-```
+| 命令 | 作用 |
+| --- | --- |
+| `./uninstall.sh` | 主题、用户样式导入、Qt 配置、切换服务、壁纸与 GDM 登录主题 |
+| `./uninstall.sh --no-gdm` | 同上，保留 GDM 登录主题 |
+| `sudo ./uninstall-gdm.sh` | 只卸载 GDM 登录主题 |
 
-卸载后重新登录，并把 GNOME 优化中的 Shell 和旧版应用程序主题改为其他主题。
+- 卸载后重新登录，并在 GNOME 优化中把 Shell 和旧版应用程序主题改为其他主题
 
 ## 配色
 
-在 [`src/_palette.scss`](src/_palette.scss) 中修改三种基色。两套主题对调米黄和巧克力作为背景与正文；分隔线、格线、悬停和按下色由透明度或混色派生，深色主题的选中背景会把淡杏色混入巧克力。
+在 [`src/_palette.scss`](src/_palette.scss) 中修改三种基色：
 
 | 参数 | 色值 | 用途 |
 | --- | --- | --- |
@@ -106,13 +128,17 @@ sudo ./uninstall-gdm.sh   # 只卸载 GDM 登录主题
 | `$chocolate` | `#302822` | 深色主背景、浅色正文 |
 | `$highlight` | `#E2CCB0` | 选中项、开启的开关与强调色的基准 |
 
+- 两套主题对调米黄和巧克力作为背景与正文
+- 分隔线、格线、悬停和按下色由透明度或混色派生
+- 深色主题的选中背景会把淡杏色混入巧克力
+
 ## 开发
 
 ### 构建与安装
 
 ```bash
 ./build.sh    # 需要 Node.js 和 npm，首次运行会下载 Dart Sass；生成 themes/
-./install.sh  # 安装生成的样式、index.theme，写入 gtk.css 导入，启用 service 并安装 GDM 登录主题
+./install.sh  # 安装主题、壁纸与登录主题，步骤见上文
 ```
 
 ### 源码结构
@@ -133,10 +159,15 @@ sudo ./uninstall-gdm.sh   # 只卸载 GDM 登录主题
 ### 实现要点
 
 - Shell 使用 St CSS：`border-radius` 统一用四角简写；`box-shadow` 不支持逗号分隔的多层阴影。
-- 顶栏面板菜单、快捷设置和通知菜单共用同一个 `.popup-menu-content`：顶部贴住顶栏、顶部直角、底部圆角，规则集中在 `_shell.scss`；浮动菜单保留默认圆角、边框和阴影。
-- libadwaita 应用不读主题目录里的 GTK 4 样式，生效链路是 `~/.config/gtk-4.0/gtk.css` → `adaptive.css` → `user-colors.css`。GTK 的 `@import` 必须位于文件最前面。
+- 顶栏面板菜单、快捷设置和通知菜单共用同一个 `.popup-menu-content`，规则集中在 `_shell.scss`：
+  - 顶部贴住顶栏、顶部直角、底部圆角
+  - 浮动菜单保留默认圆角、边框和阴影
+- libadwaita 应用不读主题目录里的 GTK 4 样式，生效链路是 `~/.config/gtk-4.0/gtk.css` → `adaptive.css` → `user-colors.css`；GTK 的 `@import` 必须位于文件最前面。
 - GTK 3 不支持 `prefers-color-scheme`，深色由 [`session/theme-mode.mjs`](session/theme-mode.mjs) 和 `cream-chocolate.service` 切换 `gtk-theme-name` 实现。
-- GDM 使用独立的 dconf 配置，不会自动读取登录用户的设置。`theme-mode.mjs` 会把当前明暗写入 `/var/lib/cream-chocolate/color-scheme`，GDM 启动脚本在登录界面出现时读取并设置 GDM 的 `color-scheme`；浅色和深色资源分别映射到两份 Shell 样式。
+- GDM 使用独立的 dconf 配置，不会自动读取登录用户的设置：
+  - `theme-mode.mjs` 把当前明暗写入 `/var/lib/cream-chocolate/color-scheme`
+  - GDM 启动脚本在登录界面出现时读取它并设置 GDM 的 `color-scheme`
+  - 浅色和深色资源分别映射到两份 Shell 样式
 - Shell 主题只在登录时读取，改动后需要注销重登；Shell 侧只能核对生成的 CSS，无法截图取色。
 
 ### 已知问题
@@ -145,7 +176,9 @@ sudo ./uninstall-gdm.sh   # 只卸载 GDM 登录主题
 
 ## 参考
 
-- [St ThemeNode](https://gnome.pages.gitlab.gnome.org/gnome-shell/st/class.ThemeNode.html) · [Looking Glass](https://github.com/GNOME/gnome-shell/blob/main/docs/looking-glass.md) · [GNOME Shell 51.1 组件样式](https://github.com/GNOME/gnome-shell/tree/51.1/data/theme/gnome-shell-sass/widgets)
-- [GTK 3 CSS](https://docs.gtk.org/gtk3/css-overview.html) · [GTK 4 样式加载](https://docs.gtk.org/gtk4/class.CssProvider.html) · [libadwaita CSS 变量](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html)
+| 主题 | 参考 |
+| --- | --- |
+| GNOME Shell | [St ThemeNode](https://gnome.pages.gitlab.gnome.org/gnome-shell/st/class.ThemeNode.html) · [Looking Glass](https://github.com/GNOME/gnome-shell/blob/main/docs/looking-glass.md) · [GNOME Shell 51.1 组件样式](https://github.com/GNOME/gnome-shell/tree/51.1/data/theme/gnome-shell-sass/widgets) |
+| GTK | [GTK 3 CSS](https://docs.gtk.org/gtk3/css-overview.html) · [GTK 4 样式加载](https://docs.gtk.org/gtk4/class.CssProvider.html) · [libadwaita CSS 变量](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html) |
 
 项目采用 Apache-2.0 许可。
