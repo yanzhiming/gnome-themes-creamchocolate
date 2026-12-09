@@ -56,10 +56,51 @@
 
 1. 启用 GNOME 扩展 **User Themes**。在 **GNOME 优化 → 外观** 中，把 **Shell** 和 **旧版应用程序** 设为 `Cream-Chocolate` 或 `Cream-Chocolate-Dark`。
 2. 切换系统浅深色时，服务会在两套 Shell 和 GTK 主题之间同步切换，不需要手动执行 `systemctl`。
-3. 安装并启用 **Cream & Chocolate Grid**（[仓库](https://cnb.cool/yanzhiming/gnome-extensions/creamchocolate-grid)）：在扩展仓库运行 `./install.sh`，重新登录后在 GNOME 扩展中启用。
-   - 应用抽屉和展开的文件夹会显示细格线，悬停时整格高亮、淡入淡出
-   - 若装过其他绘制格线的扩展，先停用，避免重复绘制
-   - 扩展设置可调格线延伸长度（默认 12 px）和颜色，两项都能恢复默认
+3. 按需安装搭配的扩展：Grid、Icon Normalizer 和 Retray，见下一节。
+
+### 搭配的扩展
+
+主题本身不依赖扩展，但下面三个配合使用才是截图里的效果：
+
+| 扩展 | 作用 | 仓库 |
+| --- | --- | --- |
+| Cream & Chocolate Grid | 在应用抽屉和展开的文件夹里绘制细格线，悬停时整格高亮并淡入淡出 | [creamchocolate-grid](https://cnb.cool/yanzhiming/gnome-extensions/creamchocolate-grid) |
+| Icon Normalizer | 把第三方应用图标的图案占比统一（默认 88%），让网格里的图标看起来一样大；系统图标不动 | [icon-normalizer](https://cnb.cool/yanzhiming/gnome-extensions/icon-normalizer) |
+| Retray | 在顶栏显示 AppIndicator、KStatusNotifierItem 和旧式托盘图标 | [retray](https://cnb.cool/yanzhiming/gnome-extensions/retray) |
+
+Wayland 下新装的扩展要注销重登才会被 Shell 加载，重登后在「扩展」应用里启用，或用 `gnome-extensions enable <uuid>`。
+
+#### Cream & Chocolate Grid
+
+- 在扩展仓库运行 `./install.sh`，重新登录后启用
+- 若装过其他绘制格线的扩展，先停用，避免重复绘制
+- 扩展设置可调格线延伸长度（默认 12 px）和颜色，两项都能恢复默认
+
+#### Icon Normalizer
+
+```bash
+git clone https://cnb.cool/yanzhiming/gnome-extensions/icon-normalizer \
+  ~/.local/share/gnome-shell/extensions/icon-normalizer@yanzhiming.com
+cd ~/.local/share/gnome-shell/extensions/icon-normalizer@yanzhiming.com
+./build.sh
+gnome-extensions enable icon-normalizer@yanzhiming.com
+```
+
+- 结果写入用户级图标目录，不需要 sudo
+- 新装应用、图标更新后自动处理
+- 设置面板可改目标占比（60%~100%）、立即扫描、恢复原始图标
+
+#### Retray
+
+```bash
+git clone https://cnb.cool/yanzhiming/gnome-extensions/retray.git
+meson setup retray-build retray
+meson install -C retray-build
+gnome-extensions enable retray@yanzhiming.com
+```
+
+- X11 下装完可能要重启 Shell（<kbd>Alt</kbd>+<kbd>F2</kbd> → <kbd>r</kbd>），Wayland 下注销重登
+- 很多应用靠 libappindicator 提供托盘图标，没装这个库就不会显示图标
 
 ### 壁纸安装
 
