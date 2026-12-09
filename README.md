@@ -222,6 +222,7 @@ ptyxis --import-palette Cream-Chocolate.palette
   - 浮动菜单保留默认圆角、边框和阴影
 - libadwaita 应用不读主题目录里的 GTK 4 样式，生效链路是 `~/.config/gtk-4.0/gtk.css` → `adaptive.css` → `user-colors.css`；GTK 的 `@import` 必须位于文件最前面。
 - GTK 3 不支持 `prefers-color-scheme`，深色由 [`session/theme-mode.mjs`](session/theme-mode.mjs) 和 `cream-chocolate.service` 切换 `gtk-theme-name` 实现。
+- Window List 的覆盖样式放在 Cream & Chocolate Grid 扩展的 `stylesheet-light.css` / `stylesheet-dark.css`（手写维护，配色取自主题调色板）：扩展样式表会压过主题样式，写在主题里不生效。该扩展会把自己排到扩展表末尾，保证样式表最后加载。
 - GDM 使用独立的 dconf 配置，不会自动读取登录用户的设置：
   - `theme-mode.mjs` 把当前明暗写入 `/var/lib/cream-chocolate/color-scheme`
   - GDM 启动脚本在登录界面出现时读取它并设置 GDM 的 `color-scheme`

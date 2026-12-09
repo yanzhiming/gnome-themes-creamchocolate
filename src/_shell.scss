@@ -1168,3 +1168,7 @@ StEntry {
 #unlockDialogNotifications > .hhandle:active {
   background-color: color.change(p.$cream, $alpha: .5);
 }
+
+/* Window List 的覆盖样式不在主题里：扩展样式表会压过主题样式，这里写不生效。
+   覆盖放在 Cream & Chocolate Grid 扩展的 stylesheet-light.css / stylesheet-dark.css。 */
+
