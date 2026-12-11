@@ -845,6 +845,34 @@ filechooser placesview > stack > scrolledwindow list {
   --accent-color: #E2CCB0;
 }
 
+/* B4 侧栏拖放目标（文件管理器把文件拖到侧边栏）。libadwaita 1.10 的
+   `placessidebar .navigation-sidebar > row:drop(active)` 把 --accent-bg-color
+   同时当文字色和描边色；浅色端的 accent-bg 是浅米色，压在侧栏上几乎看不见，
+   暗色端因为 accent-bg 本身是中调所以还正常。这里改用正文色写文字、$accent
+   画描边，并铺一层半透明米色底，与选中态的实色米色区分开。 */
+.navigation-sidebar > row:drop(active):not(:disabled) {
+  background-color: rgba(105, 92, 79, 0.5);
+  color: #F8F3E8;
+  box-shadow: inset 0 0 0 1px #E2CCB0;
+}
+
+/* 拖动经过侧栏条目时 GtkListBox 自己也会进入 :drop(active)，_gtk-controls.scss
+   里通用的 `list:drop(active)` 底色会把整条侧栏铺上一层 $drop-bg。侧栏底色本来
+   由外层容器绘制，这里把列表自身恢复成透明，只保留行上的拖放高亮。 */
+.navigation-sidebar:drop(active) {
+  background-color: transparent;
+}
+
+/* B5 拖到路径栏按钮等扁平按钮上（把文件拖到上一级目录）。libadwaita 的
+   `button:drop(active)` 同样把 --accent-bg-color 当文字和描边色，浅色端不可见。
+   选择器沿用 _gtk-controls.scss 扁平按钮规则的排除项、再加 :drop，特异性
+   高于那条 `transparent` 底色 + `box-shadow: none`，才能盖回去。 */
+button:drop(active):not(.suggested-action):not(.destructive-action):not(.raised):not(.opaque):not(.entry-tag) {
+  background-color: rgba(105, 92, 79, 0.5);
+  color: #F8F3E8;
+  box-shadow: inset 0 0 0 2px #E2CCB0;
+}
+
 /* 不使用 libadwaita 的普通 GTK 4 应用读不到那些变量，需要完整的控件规则。 */
 /* 窗口、工具栏、侧栏与内容区。
    libadwaita 通过 --headerbar-*、--sidebar-*、--view-* 变量接管这些背景，
