@@ -53,21 +53,6 @@ StButton.login-dialog-button {
 
 .login-dialog .user-icon { background-color: p.$control; color: p.$text; }
 .login-dialog .user-widget .user-widget-label { color: p.$text; }
-.login-dialog .login-dialog-prompt-entry {
-  background-color: p.$control;
-  color: p.$text;
-  caret-color: p.$text;
-  selection-background-color: p.$selection;
-  selected-color: p.$on-selection;
-
-  &:hover { background-color: p.$hover; }
-  &:focus, &:focus:hover {
-    background-color: p.$hover;
-    box-shadow: inset 0 0 0 2px p.$accent !important;
-  }
-  &:insensitive { background-color: p.$tint; color: p.$disabled; }
-  StLabel.hint-text { color: p.$secondary; }
-}
 
 .login-dialog,
 .login-dialog-not-listed-label,

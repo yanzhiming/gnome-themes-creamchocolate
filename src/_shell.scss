@@ -11,7 +11,8 @@
 }
 
 #panel .panel-button,
-#panel:overview .panel-button {
+#panel:overview .panel-button,
+#panel.unlock-screen .panel-button {
   color: p.$text;
   &:hover, &:focus { box-shadow: inset 0 0 0 100px p.$hover; }
   &:active, &:checked, &:active:hover, &:checked:hover {
@@ -339,7 +340,14 @@
 .world-clocks-button .world-clocks-header,
 .world-clocks-button .world-clocks-grid,
 .weather-button .weather-header,
-.weather-button .weather-forecast-time {
+.weather-button .weather-forecast-time,
+/* 自带主题给这些时间文字写了更长的选择器，单靠上面几条压不住：
+   用同样的特异性补一遍，日历弹框里的次要时间才跟主题一致。 */
+.events-button .events-box .events-list .event-box .event-time,
+.events-button .events-box .events-list .event-placeholder,
+.world-clocks-button .world-clocks-grid .world-clocks-time,
+.world-clocks-button .world-clocks-grid .world-clocks-timezone,
+.world-clocks-button .world-clocks-header.no-world-clocks {
   color: p.$secondary;
 }
 
@@ -365,7 +373,9 @@
     &:focus { box-shadow: inset 0 0 0 2px p.$accent; }
   }
   .calendar-day.calendar-weekend,
-  .calendar-day.calendar-other-month { color: p.$secondary; }
+  .calendar-day.calendar-other-month,
+  /* 自带主题对「上/下月且周末」的组合写了四级选择器，单条三级压不住。 */
+  .calendar-day.calendar-other-month.calendar-weekend { color: p.$secondary; }
   .calendar-day.calendar-day-with-events {
     background-image: url("resource:///org/gnome/shell/theme/#{if(sass(p.$variant == 'cream'): 'calendar-today-light'; else: 'calendar-today')}.svg");
   }
@@ -625,6 +635,47 @@
       color: p.$on-selection;
     }
   }
+}
+
+/* 登录 / 解锁对话框底部的返回、会话、无障碍等圆形按钮：自带主题按
+   .login-dialog-button.<variant> 逐类写死冷灰底色（#fafafb 与 #2e2e33
+   的 9% 混合），单类选择器压不住，这里用同样的特异性重绘成主题控件色。 */
+.login-dialog-button.next-button,
+.login-dialog-button.a11y-button,
+.login-dialog-button.cancel-button,
+.login-dialog-button.switch-user-button,
+.login-dialog-button.login-dialog-auth-menu-button,
+.login-dialog-button.login-dialog-session-list-button {
+  background-color: p.$control;
+  color: p.$text;
+
+  &:hover { background-color: p.$hover; }
+  &:focus {
+    background-color: p.$selection;
+    &:hover { background-color: p.$selection-hover; }
+  }
+  &:active, &:checked, &:selected,
+  &:active:hover, &:checked:hover, &:selected:hover { background-color: p.$pressed; }
+  &:insensitive { background-color: p.$tint; color: p.$disabled; }
+}
+
+/* 锁屏 / 登录界面的密码输入框：自带主题写死冷灰底与白字白环，主题的
+   StEntry 规则特异性不够，这里按输入框配色重绘，GDM 与锁屏共用。 */
+.unlock-dialog .login-dialog-prompt-entry,
+.login-dialog .login-dialog-prompt-entry {
+  background-color: p.$control;
+  color: p.$text;
+  caret-color: p.$text;
+  selection-background-color: p.$selection;
+  selected-color: p.$on-selection;
+
+  &:hover { background-color: p.$hover; }
+  &:focus, &:focus:hover {
+    background-color: p.$hover;
+    box-shadow: inset 0 0 0 2px p.$accent !important;
+  }
+  &:insensitive { background-color: p.$tint; color: p.$disabled; }
+  StLabel.hint-text { color: p.$secondary; }
 }
 
 /* ================================================================== *

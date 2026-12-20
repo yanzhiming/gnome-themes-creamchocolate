@@ -20,59 +20,82 @@
 }
 
 #panel .panel-button,
-#panel:overview .panel-button {
+#panel:overview .panel-button,
+#panel.unlock-screen .panel-button {
   color: #302822;
 }
 #panel .panel-button:hover, #panel .panel-button:focus,
 #panel:overview .panel-button:hover,
-#panel:overview .panel-button:focus {
+#panel:overview .panel-button:focus,
+#panel.unlock-screen .panel-button:hover,
+#panel.unlock-screen .panel-button:focus {
   box-shadow: inset 0 0 0 100px rgba(48, 40, 34, 0.1);
 }
 #panel .panel-button:active, #panel .panel-button:checked, #panel .panel-button:active:hover, #panel .panel-button:checked:hover,
 #panel:overview .panel-button:active,
 #panel:overview .panel-button:checked,
 #panel:overview .panel-button:active:hover,
-#panel:overview .panel-button:checked:hover {
+#panel:overview .panel-button:checked:hover,
+#panel.unlock-screen .panel-button:active,
+#panel.unlock-screen .panel-button:checked,
+#panel.unlock-screen .panel-button:active:hover,
+#panel.unlock-screen .panel-button:checked:hover {
   box-shadow: inset 0 0 0 100px rgba(48, 40, 34, 0.14);
 }
 #panel .panel-button.screen-recording-indicator, #panel .panel-button.screen-sharing-indicator,
 #panel:overview .panel-button.screen-recording-indicator,
-#panel:overview .panel-button.screen-sharing-indicator {
+#panel:overview .panel-button.screen-sharing-indicator,
+#panel.unlock-screen .panel-button.screen-recording-indicator,
+#panel.unlock-screen .panel-button.screen-sharing-indicator {
   color: #F8F3E8;
 }
 #panel .panel-button,
-#panel:overview .panel-button {
+#panel:overview .panel-button,
+#panel.unlock-screen .panel-button {
   /* 自带主题的 #panel .panel-button.clock-display 是 1-2-0，压过上面的
      #panel .panel-button（1-1-0）：文字变成 #222226，外层按钮还会再叠一层
      rgba(34,34,38,0.17) 的悬浮阴影，和内层 .clock 的 $hover 叠成双重变暗。
      这里按同样的特异性把外层压回主题色，悬浮反馈只留内层 .clock 一层。 */
 }
 #panel .panel-button.clock-display,
-#panel:overview .panel-button.clock-display {
+#panel:overview .panel-button.clock-display,
+#panel.unlock-screen .panel-button.clock-display {
   color: #302822;
 }
 #panel .panel-button.clock-display:hover, #panel .panel-button.clock-display:focus,
 #panel:overview .panel-button.clock-display:hover,
-#panel:overview .panel-button.clock-display:focus {
+#panel:overview .panel-button.clock-display:focus,
+#panel.unlock-screen .panel-button.clock-display:hover,
+#panel.unlock-screen .panel-button.clock-display:focus {
   box-shadow: none;
 }
 #panel .panel-button.clock-display:active, #panel .panel-button.clock-display:checked, #panel .panel-button.clock-display:active:hover, #panel .panel-button.clock-display:checked:hover,
 #panel:overview .panel-button.clock-display:active,
 #panel:overview .panel-button.clock-display:checked,
 #panel:overview .panel-button.clock-display:active:hover,
-#panel:overview .panel-button.clock-display:checked:hover {
+#panel:overview .panel-button.clock-display:checked:hover,
+#panel.unlock-screen .panel-button.clock-display:active,
+#panel.unlock-screen .panel-button.clock-display:checked,
+#panel.unlock-screen .panel-button.clock-display:active:hover,
+#panel.unlock-screen .panel-button.clock-display:checked:hover {
   box-shadow: none;
 }
 #panel .panel-button.clock-display:hover .clock, #panel .panel-button.clock-display:focus .clock,
 #panel:overview .panel-button.clock-display:hover .clock,
-#panel:overview .panel-button.clock-display:focus .clock {
+#panel:overview .panel-button.clock-display:focus .clock,
+#panel.unlock-screen .panel-button.clock-display:hover .clock,
+#panel.unlock-screen .panel-button.clock-display:focus .clock {
   box-shadow: inset 0 0 0 100px rgba(48, 40, 34, 0.1);
 }
 #panel .panel-button.clock-display:active .clock, #panel .panel-button.clock-display:checked .clock, #panel .panel-button.clock-display:active .clock:hover, #panel .panel-button.clock-display:checked .clock:hover,
 #panel:overview .panel-button.clock-display:active .clock,
 #panel:overview .panel-button.clock-display:checked .clock,
 #panel:overview .panel-button.clock-display:active .clock:hover,
-#panel:overview .panel-button.clock-display:checked .clock:hover {
+#panel:overview .panel-button.clock-display:checked .clock:hover,
+#panel.unlock-screen .panel-button.clock-display:active .clock,
+#panel.unlock-screen .panel-button.clock-display:checked .clock,
+#panel.unlock-screen .panel-button.clock-display:active .clock:hover,
+#panel.unlock-screen .panel-button.clock-display:checked .clock:hover {
   box-shadow: inset 0 0 0 100px rgba(48, 40, 34, 0.14);
 }
 
@@ -578,7 +601,12 @@
 .world-clocks-button .world-clocks-header,
 .world-clocks-button .world-clocks-grid,
 .weather-button .weather-header,
-.weather-button .weather-forecast-time {
+.weather-button .weather-forecast-time,
+.events-button .events-box .events-list .event-box .event-time,
+.events-button .events-box .events-list .event-placeholder,
+.world-clocks-button .world-clocks-grid .world-clocks-time,
+.world-clocks-button .world-clocks-grid .world-clocks-timezone,
+.world-clocks-button .world-clocks-header.no-world-clocks {
   color: rgb(104, 97, 89);
 }
 
@@ -619,7 +647,8 @@
   box-shadow: inset 0 0 0 2px rgb(89, 78, 67);
 }
 .calendar .calendar-day.calendar-weekend,
-.calendar .calendar-day.calendar-other-month {
+.calendar .calendar-day.calendar-other-month,
+.calendar .calendar-day.calendar-other-month.calendar-weekend {
   color: rgb(104, 97, 89);
 }
 .calendar .calendar-day.calendar-day-with-events {
@@ -1056,6 +1085,115 @@
 .screenshot-ui-window-selector-window:checked .screenshot-ui-window-selector-check {
   background-color: #E2CCB0;
   color: #302822;
+}
+
+/* 登录 / 解锁对话框底部的返回、会话、无障碍等圆形按钮：自带主题按
+   .login-dialog-button.<variant> 逐类写死冷灰底色（#fafafb 与 #2e2e33
+   的 9% 混合），单类选择器压不住，这里用同样的特异性重绘成主题控件色。 */
+.login-dialog-button.next-button,
+.login-dialog-button.a11y-button,
+.login-dialog-button.cancel-button,
+.login-dialog-button.switch-user-button,
+.login-dialog-button.login-dialog-auth-menu-button,
+.login-dialog-button.login-dialog-session-list-button {
+  background-color: rgba(48, 40, 34, 0.06);
+  color: #302822;
+}
+.login-dialog-button.next-button:hover,
+.login-dialog-button.a11y-button:hover,
+.login-dialog-button.cancel-button:hover,
+.login-dialog-button.switch-user-button:hover,
+.login-dialog-button.login-dialog-auth-menu-button:hover,
+.login-dialog-button.login-dialog-session-list-button:hover {
+  background-color: rgba(48, 40, 34, 0.1);
+}
+.login-dialog-button.next-button:focus,
+.login-dialog-button.a11y-button:focus,
+.login-dialog-button.cancel-button:focus,
+.login-dialog-button.switch-user-button:focus,
+.login-dialog-button.login-dialog-auth-menu-button:focus,
+.login-dialog-button.login-dialog-session-list-button:focus {
+  background-color: #E2CCB0;
+}
+.login-dialog-button.next-button:focus:hover,
+.login-dialog-button.a11y-button:focus:hover,
+.login-dialog-button.cancel-button:focus:hover,
+.login-dialog-button.switch-user-button:focus:hover,
+.login-dialog-button.login-dialog-auth-menu-button:focus:hover,
+.login-dialog-button.login-dialog-session-list-button:focus:hover {
+  background-color: rgb(217, 196, 169);
+}
+.login-dialog-button.next-button:active, .login-dialog-button.next-button:checked, .login-dialog-button.next-button:selected, .login-dialog-button.next-button:active:hover, .login-dialog-button.next-button:checked:hover, .login-dialog-button.next-button:selected:hover,
+.login-dialog-button.a11y-button:active,
+.login-dialog-button.a11y-button:checked,
+.login-dialog-button.a11y-button:selected,
+.login-dialog-button.a11y-button:active:hover,
+.login-dialog-button.a11y-button:checked:hover,
+.login-dialog-button.a11y-button:selected:hover,
+.login-dialog-button.cancel-button:active,
+.login-dialog-button.cancel-button:checked,
+.login-dialog-button.cancel-button:selected,
+.login-dialog-button.cancel-button:active:hover,
+.login-dialog-button.cancel-button:checked:hover,
+.login-dialog-button.cancel-button:selected:hover,
+.login-dialog-button.switch-user-button:active,
+.login-dialog-button.switch-user-button:checked,
+.login-dialog-button.switch-user-button:selected,
+.login-dialog-button.switch-user-button:active:hover,
+.login-dialog-button.switch-user-button:checked:hover,
+.login-dialog-button.switch-user-button:selected:hover,
+.login-dialog-button.login-dialog-auth-menu-button:active,
+.login-dialog-button.login-dialog-auth-menu-button:checked,
+.login-dialog-button.login-dialog-auth-menu-button:selected,
+.login-dialog-button.login-dialog-auth-menu-button:active:hover,
+.login-dialog-button.login-dialog-auth-menu-button:checked:hover,
+.login-dialog-button.login-dialog-auth-menu-button:selected:hover,
+.login-dialog-button.login-dialog-session-list-button:active,
+.login-dialog-button.login-dialog-session-list-button:checked,
+.login-dialog-button.login-dialog-session-list-button:selected,
+.login-dialog-button.login-dialog-session-list-button:active:hover,
+.login-dialog-button.login-dialog-session-list-button:checked:hover,
+.login-dialog-button.login-dialog-session-list-button:selected:hover {
+  background-color: rgba(48, 40, 34, 0.14);
+}
+.login-dialog-button.next-button:insensitive,
+.login-dialog-button.a11y-button:insensitive,
+.login-dialog-button.cancel-button:insensitive,
+.login-dialog-button.switch-user-button:insensitive,
+.login-dialog-button.login-dialog-auth-menu-button:insensitive,
+.login-dialog-button.login-dialog-session-list-button:insensitive {
+  background-color: rgba(48, 40, 34, 0.03);
+  color: rgb(136, 129, 121);
+}
+
+/* 锁屏 / 登录界面的密码输入框：自带主题写死冷灰底与白字白环，主题的
+   StEntry 规则特异性不够，这里按输入框配色重绘，GDM 与锁屏共用。 */
+.unlock-dialog .login-dialog-prompt-entry,
+.login-dialog .login-dialog-prompt-entry {
+  background-color: rgba(48, 40, 34, 0.06);
+  color: #302822;
+  caret-color: #302822;
+  selection-background-color: #E2CCB0;
+  selected-color: #302822;
+}
+.unlock-dialog .login-dialog-prompt-entry:hover,
+.login-dialog .login-dialog-prompt-entry:hover {
+  background-color: rgba(48, 40, 34, 0.1);
+}
+.unlock-dialog .login-dialog-prompt-entry:focus, .unlock-dialog .login-dialog-prompt-entry:focus:hover,
+.login-dialog .login-dialog-prompt-entry:focus,
+.login-dialog .login-dialog-prompt-entry:focus:hover {
+  background-color: rgba(48, 40, 34, 0.1);
+  box-shadow: inset 0 0 0 2px rgb(89, 78, 67) !important;
+}
+.unlock-dialog .login-dialog-prompt-entry:insensitive,
+.login-dialog .login-dialog-prompt-entry:insensitive {
+  background-color: rgba(48, 40, 34, 0.03);
+  color: rgb(136, 129, 121);
+}
+.unlock-dialog .login-dialog-prompt-entry StLabel.hint-text,
+.login-dialog .login-dialog-prompt-entry StLabel.hint-text {
+  color: rgb(104, 97, 89);
 }
 
 /* ================================================================== *

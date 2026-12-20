@@ -51,6 +51,7 @@
 - 启用 `cream-chocolate.service`
 - 安装两组壁纸，并把默认背景设为第一组
 - 写入 Flatpak 只读授权，让沙盒里的 GTK 3 与 GTK 4 应用跟随主题；加 `--no-flatpak` 可跳过
+- 把主题作为 Shell 的默认样式覆盖，锁屏界面也保持主题外观
 - 安装 GDM 登录主题；加 `--no-gdm` 可跳过
 
 装完之后：
@@ -125,6 +126,15 @@ gnome-extensions enable retray@yanzhiming.com
 - 需要 `gresource`（glib2 工具）或 `python3-gi` 读取系统样式
 - 恢复系统样式：`sudo ./uninstall-gdm.sh`；GNOME Shell 更新后重跑安装脚本，按新版系统样式重新生成
 
+### 锁屏界面
+
+GNOME Shell 锁屏时会切到 `unlock-dialog` 会话模式，只保留声明了该模式的扩展，User Themes 不在其中：主题样式会被卸载，解锁界面回落到默认样式。因此 `install.sh` 不走扩展，而是把主题追加到发行版 Shell 样式后面，通过 `G_RESOURCE_OVERLAYS` 作为用户 Shell 的默认样式装进 `org.gnome.Shell@.service`：
+
+- 生成的样式在 `${XDG_DATA_HOME:-$HOME/.local/share}/cream-chocolate/shell`，浅色、深色各一份
+- 单元覆盖写入 `${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/org.gnome.Shell@.service.d/cream-chocolate.conf`
+- 重新登录后生效；`./uninstall.sh` 会一并移除
+- 高对比度模式仍使用系统样式（只覆盖普通浅色与深色变体）
+
 ### libadwaita 应用
 
 `install.sh` 把下面这条导入插到 `${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0/gtk.css` 最前面（文件不存在则创建）：
@@ -168,7 +178,7 @@ ptyxis --import-palette Cream-Chocolate.palette
 
 | 命令 | 作用 |
 | --- | --- |
-| `./uninstall.sh` | 主题、用户样式导入、Qt 配置、切换服务、壁纸、Flatpak 授权与 GDM 登录主题 |
+| `./uninstall.sh` | 主题、用户样式导入、Qt 配置、切换服务、锁屏样式覆盖、壁纸、Flatpak 授权与 GDM 登录主题 |
 | `./uninstall.sh --no-gdm` | 同上，保留 GDM 登录主题 |
 | `./uninstall.sh --no-flatpak` | 同上，保留 Flatpak 授权 |
 | `sudo ./uninstall-gdm.sh` | 只卸载 GDM 登录主题 |
@@ -226,6 +236,7 @@ ptyxis --import-palette Cream-Chocolate.palette
 - 登录界面固定深色，不跟随桌面明暗：
   - GDM 使用独立的 dconf 配置，启动脚本在登录界面出现时把它的 `color-scheme` 设为 `prefer-dark`
   - 浅色与深色资源都映射到同一份深色 Shell 样式
+- 锁屏界面不依赖扩展：锁屏时 GNOME Shell 会禁用 User Themes，主题改由 `G_RESOURCE_OVERLAYS` 作为默认样式提供，见[锁屏界面](#锁屏界面)。
 - Shell 主题只在登录时读取，改动后需要注销重登；Shell 侧只能核对生成的 CSS，无法截图取色。
 
 ### 已知问题

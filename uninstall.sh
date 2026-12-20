@@ -37,10 +37,14 @@ fi
 
 rm -f -- "$CONFIG_DIR/systemd/user/cream-chocolate.service"
 rm -f -- "$CONFIG_DIR/cream-chocolate/theme-mode.mjs"
+rm -f -- "$CONFIG_DIR/systemd/user/org.gnome.Shell@.service.d/cream-chocolate.conf"
+rmdir --ignore-fail-on-non-empty "$CONFIG_DIR/systemd/user/org.gnome.Shell@.service.d" 2>/dev/null || true
+rm -rf -- "$DATA_DIR/cream-chocolate/shell"
+rmdir --ignore-fail-on-non-empty "$DATA_DIR/cream-chocolate" 2>/dev/null || true
 if command -v systemctl >/dev/null 2>&1; then
   systemctl --user daemon-reload >/dev/null 2>&1 || true
 fi
-printf '已移除 cream-chocolate.service 与 theme-mode.mjs。\n'
+printf '已移除 cream-chocolate.service、theme-mode.mjs 与锁屏样式覆盖。\n'
 
 # 壁纸：先恢复安装前的背景设置，再删除壁纸与背景描述文件。
 background_dir="$DATA_DIR/backgrounds/cream-chocolate"

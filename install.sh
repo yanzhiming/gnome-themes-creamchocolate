@@ -45,6 +45,57 @@ for theme in "${THEMES[@]}"; do
   printf '已安装 %s → %s\n' "$theme" "$THEME_DIR/$theme"
 done
 
+# 锁屏会切到 unlock-dialog 会话模式，GNOME Shell 只保留声明了该模式的扩展，
+# user-theme 不在其中，主题样式随之被撤掉，解锁界面回落到默认样式。这里把
+# 主题追加到发行版 Shell 样式之后，通过资源覆盖作为 Shell 的默认样式，锁屏时
+# 也能保持主题外观；扩展正常时加载的是同一份样式，不冲突。
+shell_resource=/usr/share/gnome-shell/gnome-shell-theme.gresource
+shell_overlay_dir="$DATA_DIR/cream-chocolate/shell"
+shell_overlay_unit="$CONFIG_DIR/systemd/user/org.gnome.Shell@.service.d/cream-chocolate.conf"
+
+extract_shell_css() {
+  local path="$1"
+  local dest="$2"
+  if command -v gresource >/dev/null 2>&1; then
+    gresource extract "$shell_resource" "$path" > "$dest"
+  else
+    python3 - "$shell_resource" "$path" "$dest" <<'PY'
+import sys
+from gi.repository import Gio
+
+resource = Gio.Resource.load(sys.argv[1])
+data = resource.lookup_data(sys.argv[2], Gio.ResourceLookupFlags.NONE)
+with open(sys.argv[3], 'wb') as output:
+    output.write(data.get_data())
+PY
+  fi
+}
+
+if [[ ! -f "$shell_resource" ]]; then
+  printf '未找到 GNOME Shell 主题资源，跳过锁屏样式覆盖。\n' >&2
+elif ! command -v gresource >/dev/null 2>&1 &&
+     ! python3 -c 'import gi' >/dev/null 2>&1; then
+  printf '未找到 gresource 或 python3-gi，跳过锁屏样式覆盖。\n' >&2
+else
+  for variant in light dark; do
+    theme=Cream-Chocolate
+    [[ "$variant" == dark ]] && theme=Cream-Chocolate-Dark
+    staged_shell="$(mktemp)"
+    extract_shell_css "/org/gnome/shell/theme/gnome-shell-$variant.css" "$staged_shell"
+    printf '\n' >> "$staged_shell"
+    cat "$THEME_DIR/$theme/gnome-shell/gnome-shell.css" >> "$staged_shell"
+    install -Dm644 "$staged_shell" "$shell_overlay_dir/gnome-shell-$variant.css"
+    rm -f -- "$staged_shell"
+  done
+  install -d "$(dirname "$shell_overlay_unit")"
+  cat > "$shell_overlay_unit" <<EOF
+[Service]
+# 锁屏时 user-theme 扩展会被禁用，这里把主题作为 Shell 的默认样式资源覆盖。
+Environment="G_RESOURCE_OVERLAYS=/org/gnome/shell/theme/gnome-shell-light.css=$shell_overlay_dir/gnome-shell-light.css:/org/gnome/shell/theme/gnome-shell-dark.css=$shell_overlay_dir/gnome-shell-dark.css"
+EOF
+  printf '已写入锁屏样式覆盖，重新登录后生效。\n'
+fi
+
 # libadwaita 应用把 gtk-theme-name 固定为 Adwaita-empty，只读取用户样式；
 # 这条 @import 必须位于 gtk.css 最前面，放在其他规则之后会解析失败。
 gtk4_user_css="$CONFIG_DIR/gtk-4.0/gtk.css"
