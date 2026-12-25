@@ -250,4 +250,4 @@ ptyxis --import-palette Cream-Chocolate.palette
 | GNOME Shell | [St ThemeNode](https://gnome.pages.gitlab.gnome.org/gnome-shell/st/class.ThemeNode.html) · [Looking Glass](https://github.com/GNOME/gnome-shell/blob/main/docs/looking-glass.md) · [GNOME Shell 51.1 组件样式](https://github.com/GNOME/gnome-shell/tree/51.1/data/theme/gnome-shell-sass/widgets) |
 | GTK | [GTK 3 CSS](https://docs.gtk.org/gtk3/css-overview.html) · [GTK 4 样式加载](https://docs.gtk.org/gtk4/class.CssProvider.html) · [libadwaita CSS 变量](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html) |
 
-项目采用 Apache-2.0 许可。
+项目采用 MITNC-1.0（MIT + NO CLAUDE License）许可。

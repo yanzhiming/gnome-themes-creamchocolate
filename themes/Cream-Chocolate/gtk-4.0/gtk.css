@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0 */
 /* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
 @import url("resource:///org/gtk/libgtk/theme/Default/Default-light.css");
 /* switch 的圆点。浅色下不能用 $text：正文色是巧克力 #302822，
@@ -10,11 +10,11 @@
    深色保持 $disabled 不变。 */
 /* 锁屏和 GDM 登录界面恒定深底，警告色不能跟着变体走：浅色端的琥珀压在壁纸上
    几乎看不见。这里固定取深色端的琥珀，深色变体的 $warning 直接复用它。 */
-/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0 */
 /* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
-/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0 */
 /* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
-/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0 */
 /* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
 /* switch 的圆点。浅色下不能用 $text：正文色是巧克力 #302822，
    放在几乎全白的轨道上对比过强、很突兀。libadwaita 用
@@ -25,7 +25,7 @@
    深色保持 $disabled 不变。 */
 /* 锁屏和 GDM 登录界面恒定深底，警告色不能跟着变体走：浅色端的琥珀压在壁纸上
    几乎看不见。这里固定取深色端的琥珀，深色变体的 $warning 直接复用它。 */
-/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0 */
 /* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
 @define-color accent_color rgb(89, 78, 67);
 @define-color accent_bg_color #E2CCB0;

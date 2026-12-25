@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0 */
 /* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
 @import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css");
 /* switch 的圆点。浅色下不能用 $text：正文色是巧克力 #302822，
@@ -10,9 +10,9 @@
    深色保持 $disabled 不变。 */
 /* 锁屏和 GDM 登录界面恒定深底，警告色不能跟着变体走：浅色端的琥珀压在壁纸上
    几乎看不见。这里固定取深色端的琥珀，深色变体的 $warning 直接复用它。 */
-/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0 */
 /* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
-/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0 */
 /* 由 build.sh 生成，调色请编辑 src/_palette.scss。 */
 /* 传统 GTK 应用读取的命名颜色 */
 @define-color theme_bg_color #F8F3E8;
